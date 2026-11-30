@@ -39,11 +39,11 @@ Eight complementary text utilities covering **format conversion → content clea
 
 ### 🔧 JSON Tools
 
-Seven complementary JSON tools covering **read → edit → add → cross-dataset sync**, all JSONPath-based.
+Seven complementary JSON tools covering **read → edit → add → cross-dataset sync**, all built as live workbenches that discover fields and preview results as you configure.
 
 - [**JSON Value Extractor**](/en/guide/json/json-value-extractor.md) — read: auto-discover and extract fields with multiple output formats
 - [**JSON Node Edit**](/en/guide/json/json-node-edit.md) — edit: batch prefix/suffix, replace, overwrite
-- [**JSON Node Inserter**](/en/guide/json/json-node-inserter.md) — add: insert fields after a target node
+- [**JSON Node Inserter**](/en/guide/json/json-node-inserter.md) — add: insert fields before / after / at start / end of objects
 - [**JSON Match & Update**](/en/guide/json/json-match-update.md) — sync: merge values across datasets by ID
 
 [→ Enter JSON Tools (all 7)](/en/guide/json.md)
@@ -2434,6 +2434,7 @@ Upcoming features: add AI polishing for translated subtitles.
 - **Multi-language**: one result card with language tabs, ZIP download in one go, and the source language is skipped automatically.
 - **Subtitle translation**: choose translation only, bilingual, or both, with configurable order and format; seven ASS style presets; the bilingual review panel supports search, an edited-only filter and per-row reset.
 - **Batch tools**: the data batch workbench now dedupes and extracts columns as you type, with text and table previews and automatic TSV / CSV detection.
+- **JSON workbenches rebuilt**: all seven JSON tools now use live workbenches — fields / arrays / objects are discovered automatically and chips build rules with a click; configure on the left and preview on the right with no Start button. Extraction offers Lines / Comma / SQL IN / JSON array output, while edit, insert, swap, map and match all show before/after comparisons plus missing-key and unmatched warnings.
 - **Safer by default**: settings export comes in shareable and with-credentials versions; subtitles, Markdown and JSON each have format protection so a bad model reply never lands in your output; JSON protects placeholders like `{name}` and `{{count}}`; switching to your own endpoint no longer replays old translations.
 - **Providers and languages**: the DeepL / Nvidia NIM built-in proxy moved to a new domain; 133 languages are now available.
 
@@ -3484,7 +3485,7 @@ url: /en/guide/json/index.md
 
 # JSON Tools
 
-Seven complementary tools that take you from **read** → **edit** → **add** → **cross-dataset sync**, and they chain naturally on one page. Each tool locates data its own way: extraction, editing, and mapping use JSONPath; insertion, swapping, and matching work on field names.
+Seven complementary tools that take you from **read** → **edit** → **add** → **cross-dataset sync**, chaining naturally on one page. All seven now use a **live workbench**: paste JSON and every actionable field is discovered automatically — configure on the left, preview on the right, and results refresh the moment you change anything. Each tool locates data its own way: extraction, editing, and mapping use JSONPath; insertion, swapping, and matching work on field names.
 
 ## Pick the Right Tool
 
@@ -3492,9 +3493,9 @@ Seven complementary tools that take you from **read** → **edit** → **add** �
 | ------------------------------------------------ | -------------------------------------------------------------------------------------- |
 | Discover and extract fields from complex JSON    | [**JSON Field Value Extractor**](/en/guide/json/json-value-extractor.md)               |
 | Batch add prefix/suffix, find-replace, overwrite | [**JSON Node Bulk Edit**](/en/guide/json/json-node-edit.md)                            |
-| Insert new fields after a specific node          | [**JSON Node Bulk Insert**](/en/guide/json/json-node-inserter.md)                      |
+| Insert fields before / after / at start / end    | [**JSON Node Bulk Insert**](/en/guide/json/json-node-inserter.md)                      |
 | Sort JSON arrays (with optional grouping)        | [**JSON Sort & Group**](/en/guide/json/json-sort-classify.md)                          |
-| Swap values of two keys                          | [**JSON Value Swapper**](/en/guide/json/json-value-swapper.md)                         |
+| Swap two field values (with missing-key policy)  | [**JSON Value Swapper**](/en/guide/json/json-value-swapper.md)                         |
 | Copy fields across JSON / key remap              | [**JSON Field Value Mapper**](/en/guide/json/json-value-transformer.md)                |
 | Sync two JSON datasets by ID                     | [**JSON Match Update**](/en/guide/json/json-match-update.md)                           |
 | Translate i18n JSON into multiple languages      | [JSON Translate](/en/guide/translation/json-translate/index.md) (in Translation Tools) |
@@ -3502,14 +3503,14 @@ Seven complementary tools that take you from **read** → **edit** → **add** �
 ## Shared Capabilities
 
 - **Browser-local processing**: JSON parsing, field targeting, and every edit run in your browser — source never uploads to a server
-- **One input/output panel across tools**: the input area accepts pasted JSON or a full-card drop of `.json` / `.txt` files, with `Upload` and `Clear all` in its header; results offer `Copy` and `Export`, and most tools also offer `Copy node` (strips the outer `{}` / `[]`)
+- **One live workbench pattern**: the input area accepts pasted JSON or a full-card drop of `.json` / `.txt` files; after pasting, fields / arrays / objects are discovered and listed as chips — click one to create a rule. Results preview live with `Copy` and `Export`, and several tools add `Copy node` (strips the outer `{}` / `[]`) plus result-view switching
 - **Lenient parsing**: JSON5 syntax is accepted (comments, trailing commas, single quotes, unquoted keys); fragments missing the outer `{}` / `[]` are wrapped automatically
 - **Path and field validation**: wrong paths and missing fields produce specific messages; when only some paths match, valid results are still written out along with the invalid paths
 - **Number precision**: integers beyond JavaScript's safe range (snowflake IDs, for example) may lose precision once parsed; string IDs are safe. Some tools warn up front, others only show it in the output
 - **Chainable**: pull fields with Extractor, batch-edit with Node Bulk Edit, regroup with Sort & Group — a full pipeline without writing a script
 
-:::tip Mostly four-part layout
-Most tools follow "input area → configuration → Start processing → result". Field Value Extractor is now a live workbench: pick the fields and output format and the result updates immediately, no Start click. The input area accepts a whole-card file drop, and the result panel always offers copy and export.
+:::tip All seven are live workbenches
+There is no Start button: paste JSON and the discovered fields appear as chips — click one to configure. The result pane refreshes instantly as you edit or change options, with preview-view switching plus copy and export. The input area accepts a whole-card file drop.
 :::
 
 ## Common Combinations
@@ -3658,60 +3659,153 @@ url: /en/guide/json/json-node-edit.md
 
 # JSON Node Bulk Edit
 
-[JSON Node Bulk Edit](https://tools.newzone.top/en/json-node-edit) targets JSON nodes by path and applies bulk operations to their string values — add prefixes/suffixes, find-replace, or overwrite — a good fit for i18n copy cleanup and field rewrites.
+[JSON Node Bulk Edit](https://tools.newzone.top/en/json-node-edit) edits the string nodes inside JSON with JSONPath, live. The redesigned workbench first scans and lists every string field - click a chip to add its path and the right pane instantly shows the rewritten JSON plus a node-by-node before/after diff. Prefixes, suffixes, find and replace, regex, full overwrite, and language-code replacement all happen on one screen, with no Start button.
 
 ![JSON Node Bulk Edit Interface](/img/json-node-edit-en.webp "JSON Node Bulk Edit Interface")
 
 :::tip 30-second quickstart
 
-1. Paste or upload your JSON data
-2. Enter node paths in **JSON paths** (e.g. `title`, `zh.title,en.title` — comma-separated)
-3. Fill in operations: **Add prefix** / **Add suffix** / **Find text → Replace text** / **Replace node value**
-4. Click **Start processing** — matching string nodes are rewritten at once
+1. Paste or drop JSON (an empty input shows example cards: CDN prefix/suffix, HTTPS upgrade, language variables)
+2. Click a chip under Discovered string fields, or type comma-separated JSONPaths
+3. Add find and replace or prefixes under Edit operation, or switch to Overwrite
+4. Watch the live result on the right and review the Changes view
+5. Copy, export, or click Result to Source to continue editing
+   :::
 
-:::
+## Workbench at a glance
 
-## Configuration
+- **Left**: input area → JSON paths (with Discovered string fields) → Edit operation → Advanced settings
+- **Right**: result area with a JSON / Changes switch plus Result to Source, Copy, Copy node, and Export
+- **Top**: Format JSON, Upload, Clear all; the whole left card accepts dropped files
+- **Live results**: there is no Start button anymore - editing the input, the paths, or any operation recalculates instantly
+- **Layout**: two side-by-side panes on wide screens, stacked on narrow ones
 
-| Setting                  | What it does                                                                                                                   |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| JSON paths               | Node paths to edit, comma-separated; commas inside brackets belong to the same path                                            |
-| Add prefix / Add suffix  | Append text before/after matching values                                                                                       |
-| Find text / Replace text | Replace text inside matching values                                                                                            |
-| Replace node value       | Overwrite the whole node value with a fixed value; when filled, find-replace and prefixes are ignored                          |
-| Capitalize first letter  | Advanced setting; upper-cases the first letter (only for strings starting with a lowercase letter)                             |
-| Language code → name     | Advanced setting; turns the language code in the path (zh, en, ja…) into the language name, replacing the "Find text" contents |
+## How to use
 
-Path syntax:
+### 1. Input JSON data
 
-- **Bare field names** are recursive: `title` equals `$..title` and matches the field at any depth
-- **Paths starting with `$`** are absolute: `$.products[*].name`, `$.products[0].name`
-- Separate multiple paths with commas (English or Chinese); existing field paths are suggested as you type
-- Numeric keys are distinguished between object properties and array indexes; malformed or missing paths are reported as invalid
+- Paste JSON into the left input area, or drop a `.json` / `.txt` file onto the left card; Upload works too
+- Format JSON re-indents the input with two spaces (disabled while the JSON is invalid); Clear all wipes the input, paths, and operation fields (advanced switches stay as they are)
+- Invalid JSON shows "Invalid JSON format" under the input and in the result pane, and the input header shows an "Invalid JSON" pill
+- Input is pre-processed loosely, so JSON5-style comments, single quotes, and trailing commas are accepted
+- A top-level `null` shows "Top-level JSON is null - it is valid JSON, but there is no object or array to work on"
+- Long integers beyond the safe range trigger a precision warning (see Strings only and number precision)
+- The badge in the input header counts the strings found, e.g. "6 strings"
+- With an empty input the right pane offers three example cards - **Add CDN prefix & extension** (Prefix + Suffix), **Upgrade links to HTTPS** (Regex), and **Language variable replace** (en → English) - clicking one loads the JSON, paths, and operations at once
 
-## Order of operations
+### 2. Pick the field paths to edit
 
-1. If "Replace node value" is filled: it overwrites the whole value and nothing else applies
-2. Otherwise "language code → name" (when enabled) or "find text → replace text" runs first
-3. Then prefix and suffix are added
-4. Finally "Capitalize first letter" is applied
+**From Discovered string fields**
+
+- Once the JSON is valid, this row lists every string field path; the number on each chip is how many string values that path matches
+- Hover a chip to see "path - sample value"; click to add / remove the path in JSON paths, with selected chips highlighted
+- With more than 8 fields a filter box appears (filters by path or sample value); the first 12 are shown by default with Show all N fields / Show fewer fields
+- Huge documents are scanned up to 20,000 nodes and at most 200 paths are listed; past that the tool asks you to type the full JSONPath
+- With 20 fields or fewer and not everything selected, Select all appears in the header; Clear wipes all paths
+- If the JSON has no editable string nodes, a notice tells you so
+
+**Type a JSONPath**
+
+- Enter paths directly in the JSON paths box, comma-separated for several; discovered paths are suggested as you type and clicking one appends it
+- Commas inside brackets belong to the same path (such as `tags[0,2]`) and are not split
+- Supported forms are listed in Path syntax below
+
+### 3. Configure the edit operation
+
+Edit operation has two modes: **Modify** (default) and **Overwrite**.
+
+**Modify**
+
+- **Find & replace**: Find text → Replace text; `.*` toggles the regular expression (off by default) and `Aa` toggles case sensitivity (on by default)
+- With regex off the search is literal; with regex on Find text is compiled and Replace text can use `$1`, `$2` capture groups
+- **Language code → name**: when on, the Replace text input is swapped for an auto-replace notice and the placeholder in Find text is replaced with the English name of each node's language code (e.g. `zh` → `Chinese`)
+- With the toggle on and Find text empty, a hint asks for a placeholder; matched languages appear as "Detected path languages: zh → Chinese"
+- **Prefix & suffix**: Add prefix and Add suffix are applied after find and replace; leave them empty when not needed
+- Order in Modify mode: Find text → Replace text (or language replacement) → Add prefix → Add suffix → Trim whitespace → Capitalize first letter
+
+**Overwrite**
+
+- Overwrite value replaces every matched string node with the fixed text; prefix, suffix, and find and replace do not participate
+- While the input is empty and Allow empty overwrite is off, matched values stay unchanged
+- Overwritten values still pass through Trim whitespace and Capitalize first letter when those are on
+
+**Advanced settings**
+
+The collapsed header shows the current summary (e.g. "2 spaces"). Expanding it reveals:
+
+- **Capitalize first letter**: upper-cases the first character when it is a lowercase letter
+- **Trim whitespace**: trims each edited value
+- **JSON indentation**: `2 spaces` / `4 spaces` / `Compact`
+- After changing any advanced option a Reset defaults button appears at the bottom
+- Regex, case sensitivity, capitalize, trim, indentation, and Allow empty overwrite are remembered locally and survive a reload; paths, affixes, and find / replace / overwrite text live only in the current page and reset on reload or Clear all
+
+### 4. Check the changes in the result pane
+
+- The right header shows "N changed" live, or "0 changes" when nothing was altered
+- The JSON view holds the full rewritten JSON; Changes lists path, before, and after per node
+- Notices above the results explain invalid paths and non-string nodes; see Result area below
+
+### 5. Copy, export, or apply back to source
+
+- Copy copies the current JSON result; Copy node strips the outer `{}` / `[]` first
+- Export saves `json_node_edit.json`
+- Result to Source writes the result back into the input area and clears the affixes, find and replace, and overwrite values so you can keep editing
+- The result footer shows character and line counts
+
+## Result area: JSON and change diff
+
+Results recalculate as you type. The badges in the right header:
+
+- **N changed**: how many nodes this pass actually modified
+- **0 changes**: nodes matched, but the current rules altered none of them
+
+**JSON view**: the complete rewritten JSON, read-only, ready to copy or export.
+
+**Changes**: one row per match with `#`, **path**, **before**, and **after** columns; unchanged rows are dimmed and tagged Unchanged.
+
+- The toolbar switches between Changed (N) and All matched (N); it defaults to Changed
+- With more than 5 matches a search box appears, filtering by path, before, or after
+- The table previews at most 300 rows; past that, the notice points you to the JSON view, copy, or export
+
+Notices you may see above or in the result area:
+
+- **Invalid path or key**: lists the paths that matched nothing; the other paths still produce output, and nothing is output when every path is invalid
+- **Matched nodes are not string values; nothing was modified**: object / array or non-string matches are skipped
+- **N non-string nodes were left untouched**: only part of this pass was non-string
+- **Invalid regular expression: ...**: fix the pattern and the result recovers automatically
+- **No matched values changed under current rules**: shown when Changed is empty; switch to All matched to inspect the nodes
+
+## Path syntax
+
+| Form                   | Meaning                                                     | Example                          |
+| ---------------------- | ----------------------------------------------------------- | -------------------------------- |
+| Bare field name        | Recursive match at any depth (equivalent to `$..fieldName`) | `title`, `user.name`             |
+| Path starting with $   | Absolute path from the root                                 | `$.products[*].name`             |
+| Array wildcard / index | Every array element, or one at a given position             | `$.items[*].id`, `$.items[0].id` |
+| Bracket notation       | For keys containing special characters                      | `$['data']['title']`             |
+| Comma-separated list   | Edit several locations at once, merged in path order        | `title,description`              |
+
+Forms can be mixed in the same box; when several paths point at the same node it is edited only once.
+
+## Strings only and number precision
 
 :::warning Strings only
-Numbers, booleans, objects, and arrays are left untouched, so types are preserved. If every matching node is non-string, the tool says "Matched nodes are not string values; nothing was modified"; when only some paths are invalid, valid nodes are still rewritten and the invalid paths are listed in one warning.
+Numbers, booleans, objects, and arrays are never edited and keep their types. Non-string matches are skipped with a notice, and when every match is non-string nothing is modified.
 :::
 
 :::warning Number precision
-JSON numbers are parsed as floating point in the browser; integers beyond the safe range (18-digit snowflake IDs, for example) may lose precision in the output. The tool warns before processing — keep such IDs as strings when exactness matters.
+JSON numbers are parsed as floating point in the browser, so integer literals beyond the safe range (18-digit snowflake IDs, for example) may already lose precision while parsing, and the edited output inherits that loss. The tool never touches the source input - store such IDs as strings when exactness matters.
 :::
 
-## Results
+## Pairing with other JSON tools
 
-- The result panel offers `Copy`, `Copy node` (strips the outer `{}` / `[]`), and `Export` (JSON file)
-- The output keeps the original JSON structure and indentation
+- Add empty field placeholders in bulk: [JSON Node Bulk Insert](/en/guide/json/json-node-inserter.md)
+- Pull values into a list or SQL clause: [JSON Field Value Extractor](/en/guide/json/json-value-extractor.md)
+- Map or swap one field's value into another: [JSON Field Value Mapper](/en/guide/json/json-value-transformer.md), [JSON Value Swapper](/en/guide/json/json-value-swapper.md)
+- Sort or group fields before editing: [JSON Sort & Group](/en/guide/json/json-sort-classify.md)
+- Translate i18n JSON into multiple languages: [JSON Multi-Language Translator](/en/guide/translation/json-translate/index.md)
 
-## Supported language codes
-
-"Language code → name" recognizes the language codes zh, en, ja, ko, es, fr, de, it, ru, pt, hi, ar, bn in node paths.
+Every tool runs locally in your browser - input never leaves your machine.
 
 
 
@@ -3723,50 +3817,149 @@ url: /en/guide/json/json-node-inserter.md
 
 # JSON Node Bulk Insert
 
-[JSON Node Bulk Insert](https://tools.newzone.top/en/json-node-inserter) inserts one or more new fields after a reference field, recursing into nested objects while preserving the original field order.
+[JSON Node Bulk Insert](https://tools.newzone.top/en/json-node-inserter) inserts new fields into JSON objects, live. The redesigned workbench first scans and lists every object key - click a chip to make that field the insertion anchor and the right pane instantly shows the new JSON. Insert before or after a reference field, or at the start or end of an object, add several fields at once, and give them text, JSON values, or copies of the reference value.
 
 ![JSON Node Bulk Insert Interface](/img/json-node-inserter-en.webp "JSON Node Bulk Insert Interface")
 
-## Features
+:::tip 30-second quickstart
 
-- Precisely insert multiple new fields after the reference field
-- Reference-field suggestions: field names found in the source JSON are offered as you type
-- Recursive processing of nested objects and arrays
-- Existing same-name fields are skipped, never overwritten
-- New fields start as empty strings; original structure and field order are preserved
+1. Paste or drop JSON (an empty input shows example cards: locale keys, status field, copy reference, array field)
+2. Pick an insert position and click a reference field under Discovered object keys
+3. Enter comma-separated new field names
+4. Choose the initial value (text / JSON value / copy reference), adjust the conflict strategy if needed
+5. Watch the live result, review Preview, then copy or export
+   :::
+
+## Workbench at a glance
+
+- **Left**: input area → Position and reference field → Insert new fields (with key order preview) → Initial value → Advanced settings
+- **Right**: result area with a JSON / Preview switch plus Result to Source, Copy, Copy node, and Export
+- **Top**: Format JSON, Upload, Clear all; the whole left card accepts dropped files
+- **Live results**: there is no Start button anymore - editing the input, the reference field, the new field names, or the initial value recalculates instantly
+- **Layout**: two side-by-side panes on wide screens, stacked on narrow ones
 
 ## How to use
 
 ### 1. Input JSON data
 
-- Drag a `.json` / `.txt` file into the upload area, or paste JSON directly into the input area
-- For large files, prefer the file upload to avoid rendering a huge text value
+- Paste JSON into the left input area, or drop a `.json` / `.txt` file onto the left card; Upload works too
+- Format JSON re-indents the input with two spaces (disabled while the JSON is invalid); Clear all wipes the input, reference field, new field names, and initial value
+- Invalid JSON shows "Invalid JSON format" under the input and in the result pane, and the input header shows an "Invalid JSON" pill
+- Input is pre-processed loosely, so JSON5-style comments, single quotes, and trailing commas are accepted
+- The badge in the input header counts every object in the document, e.g. "2 objects"
+- If the JSON has no objects (or a top-level `null`), a notice says "No JSON objects found to insert fields into"
+- Long integers beyond the safe range trigger a precision warning (see Notes and number precision)
+- With an empty input the right pane offers four example cards - **Add missing locale keys** (After · ""), **Append nullable status field** (End · null), **Clone reference field as draft** (After · Copy), and **Insert array before field** (Before · \[]) - clicking one loads the JSON, position, reference field, and new fields at once
 
-### 2. Set the insertion parameters
+### 2. Choose the insert position and reference field
 
-- **Reference field**: a field name (not a JSONPath); new fields are inserted right after it, and field names in the JSON are suggested
-- **Insert new fields**: the field names to add, comma-separated (English or Chinese commas)
+- Position and reference field starts with four options: **Before** / **After** (default) / **Start** / **End**
+- Once a reference field is filled in, the header shows "N target objects" so you know how many objects this run will touch
+- Discovered object keys lists every key found in the JSON; the number on each chip is how many objects contain that key
+- Hover a chip to see "key: sample value"; click to set it as the reference field, click again to clear it, and the active chip stays highlighted
+- With more than 8 keys a filter box appears (filters by key or sample value); the first 12 are shown by default with Show all N keys / Show fewer
+- Huge documents are scanned up to 20,000 nodes and at most 200 keys are listed, past which a notice appears
+- Reference field takes a field name, not a JSONPath; discovered keys are suggested as you type, and Clear empties it
+- With Before or After selected and no reference field, the right pane invites you to pick one from the discovered keys
+- If the reference field does not exist in the JSON, the tool reports "Invalid path or key"
+- With Start or End the reference field may be empty; see Reference field and insert scope for the exact behaviour
 
-### 3. Process and export
+### 3. Enter the new field names
 
-- Click "Start processing" to insert
-- The result panel offers `Copy`, `Copy node` (strips the outer `{}` / `[]`), and `Export` (JSON file)
+- Comma-separate several field names (English or Chinese commas) and the fields are inserted in the order you typed them
+- Each name becomes a chip with an x button so it can be removed individually; Clear empties the whole list
+- Duplicate names are ignored automatically with an "Ignored N duplicate field names" notice
+- The **key order preview** below the input marks the insert point with `+fieldName: value` while `...` stands for the other existing keys
+- While no new field name is entered the right pane asks for one and offers four quick templates - "en, ja", "status", "tags", and "updatedAt" - one click fills them in
 
-## Usage tips
+### 4. Set the initial value
 
-- The input JSON must be parseable
-- The reference field must exist in the JSON, otherwise an error is shown
-- New fields are inserted after the reference field in the order entered
-- Purely numeric field names are sorted by value and placed first when serialized
-- Number precision: JSON numbers are parsed as floating point; integers beyond the safe range may lose precision in the output, and the tool warns beforehand
-- Back up the original data before processing
+Initial value has three modes: **Text** (default), **JSON value**, and **Copy reference**.
 
-## Use cases
+- Quick presets: `""`, `null`, `0`, `false`, `true`, `[]`, `{}` - clicking one switches the mode and fills the value, and the active preset is highlighted
+- **Text**: whatever you type becomes the value of every new field; leave it blank to insert an empty string
+- **JSON value**: enter a valid JSON literal (such as `null`, `0`, `false`, `[]`, `{}`); a syntax error turns the input red and the result pane switches to an "Invalid JSON initial value ..." error
+- **Copy reference**: copies each target object's own reference value; without a reference field the tool asks you to pick one first
 
-- Optimize JSON configuration file structure
-- Adjust API response data formats
-- Batch add new attributes to existing data structures
-- Quickly reorder system configuration parameters
+**Advanced settings** shows a summary in its collapsed header (e.g. "Skip existing · 2 spaces"). Expanding it reveals:
+
+- **When field already exists**: `Skip & keep` (default) / `Overwrite`
+- **JSON indentation**: `2 spaces` / `4 spaces` / `Compact`
+- After changing any advanced option a Reset defaults button appears at the bottom
+- Insert position, conflict strategy, and JSON indentation are remembered locally; the reference field, new field names, and initial value are not saved
+
+### 5. Copy, export, or apply back to source
+
+- Copy copies the current JSON result; Copy node strips the outer `{}` / `[]` first
+- Export saves `json_node_inserter.json`
+- Result to Source writes the result back into the input area and clears the new field names so you can run another insertion
+- The result footer shows character and line counts
+
+## Result area: JSON and insertion preview
+
+Results recalculate as you type. The badges in the right header:
+
+- **N added**: how many new fields this run inserted
+- **N overwritten**: how many existing fields were replaced under the Overwrite strategy
+- **N skipped**: how many same-name fields were skipped by the current strategy
+- **0 added**: shown when nothing was inserted or overwritten
+
+**JSON view**: the complete JSON after insertion, read-only, with character and line counts at the bottom.
+
+- When every field already existed and was skipped, a notice says the output matches the input JSON
+- When only some were skipped, a warning notes how many existing fields were skipped automatically
+
+**Preview**: one row per target object with `#`, **object path**, **inserted fields**, and **key order context** columns.
+
+- Inserted fields are pills: `+fieldName` for added (green), `~fieldName → value` for overwritten (yellow), and `=fieldName skipped` for skipped
+- Key order context lists the keys in their real order - inserted keys show as `+key`, overwritten keys as `~key` - with the anchor and ellipses marking the position
+- The toolbar switches between Changed (N) and All objects (N); it defaults to Changed, and once more than 5 objects match, a search box filters by object path or field name
+- Preview shows the first 300 objects; past that a notice points you to the JSON view, copy, or export
+- When all target fields already existed and were skipped, the empty Changed view suggests switching to All objects
+
+The result pane also guides you when:
+
+- Before or After is selected but the reference field is empty - pick a reference field
+- The reference field is set but matches no object - "Invalid path or key" is shown
+- No new field name has been entered yet - the pane asks for one and offers quick templates
+
+## Reference field and insert scope
+
+| Position | Insert point                              | Reference field |
+| -------- | ----------------------------------------- | --------------- |
+| Before   | Right before the reference field          | Required        |
+| After    | Right after the reference field (default) | Required        |
+| Start    | Before the first key of the object        | Optional        |
+| End      | After the last key of the object          | Optional        |
+
+- The reference field matches by exact field name (case-sensitive), not JSONPath; several new fields are inserted consecutively at the anchor in the order typed
+- With a reference field filled in, the whole JSON is walked recursively (including objects inside arrays) and every object containing that key gets the new fields; nested objects are handled too
+- Empty reference field with Start or End applies only to the root object, or to each object directly inside a root array - deeper nested objects are left alone
+- New fields start as empty strings by default; to fill them in bulk, use "Overwrite value" in JSON Node Bulk Edit
+
+## Notes and number precision
+
+:::warning Field names and key order
+Purely numeric field names are hoisted to the front and sorted numerically when JavaScript serializes an object - prefix the numbers with a non-digit (such as `k_001` or `k_002`) to keep the order you typed. Same-name keys are skipped by default and never overwrite existing data.
+:::
+
+:::warning Number precision
+JSON numbers are parsed as floating point in the browser, so integer literals beyond the safe range (18-digit snowflake IDs, for example) may already lose precision while parsing, and the inserted output inherits that loss. The tool never touches the source input - store such IDs as strings when exactness matters.
+:::
+
+- The input JSON must be parseable; a top-level `null` or a document without objects cannot receive new fields
+- Results only appear in the right pane - the original input is not overwritten automatically, so copy, export, or click Result to Source to keep them
+- Everything runs locally in your browser; input is never uploaded
+
+## Pairing with other JSON tools
+
+- Fill the newly inserted empty fields in bulk: "Overwrite value" in [JSON Node Bulk Edit](/en/guide/json/json-node-edit.md)
+- Copy one field's value into another field: [JSON Field Value Mapper](/en/guide/json/json-value-transformer.md)
+- Swap the values of two fields: [JSON Value Swapper](/en/guide/json/json-value-swapper.md)
+- Pull field values out of JSON: [JSON Field Value Extractor](/en/guide/json/json-value-extractor.md)
+- Translate i18n JSON into multiple languages: [JSON Multi-Language Translator](/en/guide/translation/json-translate/index.md)
+
+Every tool runs locally in your browser - input never leaves your machine.
 
 
 
@@ -3778,89 +3971,159 @@ url: /en/guide/json/json-sort-classify.md
 
 # JSON Sort & Group
 
-[JSON Sort & Group](https://tools.newzone.top/en/json-sort-classify) reshuffles a JSON array by rules you pick. At its core is one single-field sort; optionally, a **group field** buckets items first and the same sort strategy runs inside each bucket — **you learn one thing, use it in two places**.
+[JSON Sort & Group](https://tools.newzone.top/en/json-sort-classify) reshuffles a JSON array by rules you pick. The redesigned workbench first scans and lists the **target array** and its **fields**: click a chip to set the sort or group field and the result updates live on the right. Sorting supports numeric values, natural text and drag-and-drop custom order; grouping offers flat-array and grouped-object output plus a structural preview for checking the result row by row.
 
-![JSON Sort & Group interface](/img/json-sort-classify-en.webp "JSON Sort & Group interface")
+![JSON Sort & Group Interface](/img/json-sort-classify-en.webp "JSON Sort & Group Interface")
 
 :::tip 30-second quickstart
 
-1. Paste or upload your JSON array
-2. Pick a **sort type** (Custom order / Numeric ascending / Numeric descending)
-3. Fill in the **sort field** (which field to sort by, e.g. `name`, `price`)
-4. **Group field** is optional — fill it to bucket first and sort within each group; the button then reads **Group**
-5. Click **Sort** / **Group** — the array is reshuffled per your rules
+1. Paste or drop JSON (an array, or an object that contains one)
+2. Click a field chip under Discovered fields — after picking Sort or Group as the click target
+3. Choose the sort strategy: Numeric / Text / Custom
+4. Optionally fill in Group field and pick the output shape and group order
+5. Copy or export the live result on the right
+   :::
 
-:::
+## Workbench at a glance
 
-## How it works
+- **Left**: input area → Target array → Discovered fields → Group field → Sort field / Custom order → Advanced settings
+- **Right**: result area with a JSON / Preview switch plus Copy, Copy node and Export
+- **Input header**: Format JSON, Upload and Clear all; the whole input card accepts dropped files
+- **Live results**: there is no Start button — editing the JSON, clicking a field or changing an option recalculates instantly
 
-**Group field (optional)**
+## How to use
 
-- Empty: sorts the whole array once, and the button reads "Sort"
-- Filled: buckets items by this field (buckets ordered by first appearance), then sorts inside each bucket; the button reads "Group"
+### 1. Input JSON data
 
-**Sort type + sort field** always apply, whether or not you grouped. Three types:
+- Paste JSON, or drop a `.json` / `.txt` file anywhere on the input card; Upload works too
+- JSON5 syntax is accepted (comments, trailing commas, single quotes, unquoted keys)
+- Format JSON re-indents the input with two spaces (disabled while the JSON is invalid)
+- Clear all wipes the source, the target array, the field selection and the custom order
+- Invalid JSON shows "Invalid JSON format" under the input and in the result pane
+- When the JSON contains no sortable array, the tool reports "No sortable array found in this JSON. Provide an array or an object containing an array."
+- With an empty input, the right pane offers three example cards — **Sort by price descending**, **Group by category & sort by rating** and **Custom priority sequence** — clicking one loads the JSON plus the whole configuration
 
-| Type               | What it does                                                                                                                                |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Custom order       | Write the desired order line-by-line under "Sort order". **Values not in the list — and an empty list — keep their first-appearance order** |
-| Numeric ascending  | Smallest to largest by the sort field; missing or unparseable values go last                                                                |
-| Numeric descending | Largest to smallest by the sort field; missing or unparseable values also go last                                                           |
+### 2. Pick the target array and fields
 
-:::tip Within-group sorting
-With a group field set, the labels change to "Within-group sort" and "Within-group sort field" — same three types and the same field input, just scoped to each bucket.
-:::
+**Target array**
 
-## Example 1: single-field custom order
+- When the top level is an array, it is the sort target directly (path `$`) and no selector is shown
+- When the top level is an object, the tool scans it for arrays and lists them in the Target array selector (path + item count), preferring arrays whose elements are objects
+- A nested array such as `$.products` is replaced in place: the wrapper object is preserved in the output
+- An empty target array is reported as "Target array is empty" in the preview
 
-```json
-[{ "name": "Apple" }, { "name": "Banana" }, { "name": "Orange" }]
-```
+**From Discovered fields**
 
-To show them as "Banana, Apple, Orange":
+- When the target array's elements are objects, their scalar fields (strings, numbers, booleans) are listed automatically; objects are expanded up to four levels, while arrays and null are not listed
+- The badge on the left of each chip shows the field type: `Aa` text, `#` number, `T/F` boolean, `*` mixed; the number on the right is how many distinct values the field has
+- Hover a chip to see its path and sample values. Switch the click target between Sort and Group above the chips, then click: the sort field shows a Sort role tag and the group field shows a Group tag; click again to clear it
+- With more than 8 fields a search box appears (filters by path or sample value); the first 12 are shown by default with Show all N fields / Show fewer fields
+- Very wide documents are scanned up to 5,000 records and at most 150 field paths are listed; past that the tool asks you to type the full path in the input box
+- The first time you pick a sort field without having chosen a strategy manually, the tool auto-selects Numeric ascending or Text ascending based on the field's numeric ratio so results appear immediately
+- Before a field is picked, the right pane shows "Pick a field to sort or group" with quick-pick cards for the first 8 fields; click Sort by this or Group by this to start
+- When no fields can be discovered, type a field name or path directly (see Field and path syntax below)
 
-- Group field: leave empty
-- Sort type: Custom order
-- Sort field: `name`
-- Sort order:
+### 3. Configure grouping (optional)
 
-```
-Banana
-Apple
-Orange
-```
+- An empty Group field means sort only; fill it to bucket items by that value and the header shows "N groups"
+- The input accepts field names, dot paths or JSONPath and suggests discovered paths; its tooltip reads "Bucket items by this field (leave empty to sort only). Supports field names, dot paths, or JSONPath"
+- Once a group field is set, two settings appear:
+  - **Output shape**: Flat array / Grouped object
+  - **Group order**: First appearance / Group name A→Z / Group name Z→A / Largest group first
+- Records missing the group field (or holding null / an empty string) go into the "Ungrouped" bucket, with a count shown below
+- Invalid path syntax shows "Invalid path syntax — check brackets or quotes" and grouping is not applied
 
-## Example 2: group first, sort each group by value
+### 4. Configure sorting
 
-```json
-[
-  { "type": "Fruit", "price": 5 },
-  { "type": "Drink", "price": 3 },
-  { "type": "Fruit", "price": 2 },
-  { "type": "Drink", "price": 8 }
-]
-```
+- The sort field input accepts field names, dot paths or JSONPath; once a group field is set, its title and label become Within-group sort field
+- Sort strategy has three choices: **Numeric** / **Text** / **Custom** (labelled Within-group sort when grouping)
+- Numeric and text strategies then need a direction: Low to high / High to low for numeric, A → Z / Z → A for text
+- Custom strategy opens the Custom order editor:
+  - In List mode drag rows to reorder, or use the up / down / remove buttons; type a value below and press Enter or click Add
+  - Fill field values appends every distinct value of the sort field in first-appearance order
+  - Values not yet in the list are shown below (up to 24); click one to append it
+  - Switch to Text mode to edit one value per line; it stays in sync with the list
+  - Unlisted values stay at the end in their original order; an empty list preserves the original order entirely
+- Expand Advanced settings:
+  - **Missing values**: Nulls last (default) / Nulls first — applies to numeric and text sorting
+  - **JSON indentation**: 2 spaces (default) / 4 spaces / Compact
+  - **Case-sensitive text sort**: off by default; when on, `A` and `a` compare differently
+  - A Reset defaults button appears after any change
 
-Group by `type`, then sort each group by `price` ascending:
+### 5. Review, copy and export
 
-- Group field: `type`
-- Within-group sort: Numeric ascending
-- Within-group sort field: `price`
+- Results recalculate live; the header badge shows the item count, or "N groups · N items" when grouping
+- When a sort field is set and missing values exist, a "N missing" badge is added
+- The JSON view shows the complete output in a read-only box with character and line counts at the bottom
+- The Preview view lists the reordered rows; when grouping, each bucket gets a card (group name + count + table) with columns for `#`, **Origin**, the highlighted sort field (when one is set) and up to four other fields
+- When grouping, the JSON view also shows a row of group pills (up to 12) above the output; click one to jump to the preview
+- Copy copies the full output, Copy node strips the outer `{}` / `[]`, and Export saves `json_sort_classify.json`
+- The preview shows at most the first 300 rows (300 across buckets when grouping); Copy and Export always include everything
 
-Result: Fruit comes first (it appeared first), its items ordered by price asc; then all Drink items, also asc.
+## Sort strategies and group output
 
-## Three common patterns
+### Numeric sorting
 
-- **Group only, preserve original within groups**: Group field = category key; sort type = Custom order with an empty list.
-- **Group then sort by another field**: Group field = category key; within-group sort = numeric ascending/descending, within-group sort field = numeric key.
-- **Custom order across the whole array**: Leave group field empty; sort type = Custom order with the full list under "Sort order".
+- Orders by the numeric value of the sort field; `,`, `$`, `¥`, `€`, `£` and spaces are stripped before parsing, so `$1,234.50` and `¥ 99` are recognized
+- `0` is a valid value; missing, empty or unparseable values count as missing and go last by default (flip to first in Advanced settings)
+- Ascending and descending both preserve the relative order of missing values
 
-## Other features
+### Text sorting
 
-- **Input**: drag and drop a `.json` / `.txt` file, or paste JSON
-- **Field suggestions**: group and sort field inputs suggest field paths from the current JSON
-- **Export**: copy, copy node, or download the JSON result
-- **Number precision**: JSON numbers are parsed as floating point; integers beyond the safe range may lose precision in the output, and the tool warns beforehand
+- Natural sorting: `item-2` comes before `item-10`, not character-by-character
+- Case-insensitive by default; enable Case-sensitive text sort for a case-sensitive comparison
+- Missing, null and empty strings count as missing and follow the Missing values setting
+
+### Custom order
+
+- The list order is the desired order; values match exactly after trimming, case-sensitively, and the number `3` is the same as the string `"3"`
+- Unlisted values go to the end in their original relative order
+- An empty Custom order list preserves the original order (the usual "group only, keep in-group order" setup)
+
+### Grouping and group output
+
+- Records are bucketed by Group field first, then the same sort strategy and sort field run inside every bucket; an empty sort field keeps the in-bucket order
+- **Flat array**: all buckets are concatenated in group order into one array that replaces the target array
+- **Grouped object**: emits an object keyed by group name whose values are the in-group arrays, also replacing the target array
+- **Group order**: First appearance follows the first record of each bucket; group name A→Z / Z→A uses the same natural collation as text sorting; Largest group first sorts by bucket size and breaks ties by first appearance
+- Records missing the group field go into "Ungrouped"; with group-name ascending / descending or largest-group-first ordering it is pinned last, while first-appearance ordering keeps the position of its first record
+- A wrapper object (for example `{ "products": [...] }`) is preserved; only the target array is replaced
+
+## Field and path syntax
+
+| Form                       | Meaning                                                     | Example                      |
+| -------------------------- | ----------------------------------------------------------- | ---------------------------- |
+| Bare field name            | Reads that key from each record                             | `price`                      |
+| Dot path                   | Walks into nested objects                                   | `meta.score`, `zh.name`      |
+| JSONPath starting with `$` | Resolves from the record itself, with wildcards and indexes | `$.tags[0]`, `$.items[*].id` |
+| Bracket notation           | For keys containing special characters                      | `$['unit price']`            |
+
+- Sort and group fields are evaluated per record; write the path relative to the record and do not include the target array itself
+- When a literal key contains dots, the literal key is tried first and the dot path second
+- Inputs autocomplete the field paths discovered in the current JSON
+
+## Result views: JSON and Preview
+
+- **JSON**: the complete output in a read-only text area with character and line counts, ready to copy
+- **Preview**: a table of the reordered result; when grouping, each bucket gets its own card with the group name and count in the header
+- Columns are `#` (new index), **Origin** (original index with an `↑` / `↓` delta), the highlighted sort field (when one is set), and up to four other fields chosen by frequency
+- When the preview is truncated the footer reads "Preview shows the first 300 of N items. Copy or export for the full output."
+
+## Things to know
+
+- **Live results**: there is no Start button — any input or option change recalculates immediately, and Copy / Export always take the current complete output
+- **Field sorting applies to object elements**: non-object elements (numbers, strings, null) stay in the array untouched, but field discovery and field-based sorting do not apply to them; if the array has no objects, convert it to an array of objects first
+- **Missing-value placement only affects numeric / text sorting**: unlisted values in custom order always go last
+- **Number precision**: JSON numbers are parsed as floating point, so integers beyond the safe range (snowflake IDs, for example) may lose precision while parsing and in the output; the tool warns you. Store such IDs as strings when exactness matters
+- **Remembered settings**: sort strategy, group output shape, group order, missing-value placement, case sensitivity and indentation are saved in your browser; the target array, field names and custom order are not kept after a page reload
+- Everything runs locally in your browser — input never leaves your machine
+
+## Pairing with other JSON tools
+
+- To slim a complex JSON down to a few fields before sorting: [JSON Field Value Extractor](/en/guide/json/json-value-extractor.md)
+- To batch prefix/suffix, find-replace or overwrite values after sorting: [JSON Node Bulk Edit](/en/guide/json/json-node-edit.md)
+- To swap two field values: [JSON Value Swapper](/en/guide/json/json-value-swapper.md)
+- To translate i18n JSON into multiple languages: [JSON Translate](/en/guide/translation/json-translate/index.md)
 
 
 
@@ -3872,51 +4135,153 @@ url: /en/guide/json/json-value-swapper.md
 
 # JSON Value Swapper
 
-[JSON Value Swapper](https://tools.newzone.top/en/json-value-swapper) swaps the values of two top-level fields across every item of a JSON array, and checks which items are missing either field.
+[JSON Value Swapper](https://tools.newzone.top/en/json-value-swapper) swaps the values of two fields across JSON objects in bulk. The redesigned workbench auto-detects the target array or object and lists its swappable fields: two clicks pair Field A with Field B, and the result updates live on the right. Multiple pairs, missing-key policies and indentation are all adjustable, and a Swap preview shows every change row by row.
 
 ![JSON Value Swapper Interface](/img/json-value-swapper-en.webp "JSON Value Swapper Interface")
 
-## Features
+:::tip 30-second quickstart
 
-- Lists the array objects' available fields as clickable "Available fields" buttons
-- Swaps the two chosen top-level fields in every array item
-- Preserves all other fields and the overall structure
-- Missing-field detection with an item count
+1. Paste or drop JSON (an array of objects, or an object containing an array / a single object)
+2. Click the first field under Discovered fields for Field A, then a second field for Field B
+3. Optionally click Add swap pair to handle several pairs at once
+4. Optionally expand Advanced settings to pick a missing-key policy and JSON indentation
+5. Read the live result: JSON / Swap preview, copy, export, or use Result ➔ Source to write it back
+   :::
 
-## Usage steps
+## Workbench at a glance
 
-### 1. Input a JSON array
+- **Left**: input area → Target data → Discovered fields → Swap pairs → Advanced settings
+- **Right**: result area with a JSON / Swap preview switch plus Result ➔ Source, Copy, Copy node and Export
+- **Input header**: Format JSON, Upload and Clear all; the whole input card accepts dropped files
+- **Live results**: there is no Start button — editing the JSON, pairing fields or changing a policy recalculates instantly
 
-Paste a JSON array into the input area, or drag a `.json` / `.txt` file into the upload area.
+## How to use
 
-### 2. Choose the fields to swap
+### 1. Input JSON data
 
-- The "Available fields" row lists every first-level key found in the array objects; click the buttons to fill "Swap fields 1" and "Swap fields 2"
-- You can also type the two field names manually (case-sensitive)
-- Click "Start swap" once both are filled; with only one filled, the tool asks for two field names
+- Paste JSON, or drop a `.json` / `.txt` file anywhere on the input card; Upload works too
+- JSON5 syntax is accepted (comments, trailing commas, single quotes, unquoted keys)
+- Format JSON re-indents the input with two spaces (disabled while the JSON is invalid)
+- Clear all wipes the source, the target data, the swap pairs and the preview filters
+- Invalid JSON shows "Invalid JSON format" under the input and in the result pane
+- When no usable objects exist, the tool reports "No objects with swappable fields were found in this JSON. Provide an array of objects or a JSON object."
+- With an empty input, the right pane offers three example cards — **Swap first & last name**, **Fix swapped prices** and **Swap multiple pairs** — clicking one loads the JSON, target data and pairs at once
 
-### 3. Run the swap
+### 2. Pick the target data
 
-Click "Start swap". Only objects containing both fields are swapped; items missing either field stay unchanged and "Some items missing specified fields" reports the count.
+- A top-level array of objects is the target directly (path `$`): every object has its field values swapped, while non-object elements are skipped
+- A top-level object is scanned for arrays, which are listed in the Target data selector (path + object count); the objects inside the array are the unit of work
+- When the object contains no usable array, the top-level object itself becomes the target and the badge reads "1 object"
+- The selector only appears when there are several targets or the path is not `$`; once chosen, the badge shows how many objects can be processed (e.g. "N items")
+- A wrapper object is preserved; only field values inside the target array / object are modified
 
-### 4. Manage the result
+### 3. Click Field A and Field B
 
-The result panel offers `Copy`, `Copy node` (strips the outer `{}` / `[]`), and `Export`; exported files are named `json_swapped_<timestamp>.json`.
+- Discovered fields lists the top-level keys of the target objects; the chip badge shows the value type: `Aa` string, `#` number, `T/F` boolean, `null`, `{}` object, `[]` array, `*` mixed
+- The coverage number on the right (e.g. `2/3`) means 2 of 3 objects carry that key; chips with incomplete coverage are dimmed
+- Clicking the first field fills Field A and moves the active slot to Field B; clicking a second field fills Field B and the result appears immediately
+- You can also type key names directly into the Field A / Field B inputs, with discovered keys suggested as you type; field names are case-sensitive
+- Before a pair is complete, the right pane shows "Pick two fields to swap" with quick-pick cards for the first 8 fields; click one to fill the active slot
+- A pair with only one side filled shows Incomplete; filling the same field on both sides shows Same field and blocks the swap
 
-:::warning First-level fields only
-Nested object fields are out of scope. If the top level is not an array, the tool reports "This tool needs a JSON array; the top level is not an array."
-:::
+### 4. Set the missing-key policy (optional)
 
-:::warning Number precision
-JSON numbers are parsed as floating point; integers beyond the safe range (snowflake IDs, for example) may lose precision in the output, and the tool warns before processing.
-:::
+- Expand Advanced settings and choose one of **Skip item** (default) / **Move value** / **Fill null** under Missing key handling
+- Each policy has a one-line explanation; it only affects objects that have just one side, while objects missing both fields never change
+- The same panel also changes JSON indentation: 2 spaces (default) / 4 spaces / Compact; a Reset defaults button appears after any change
+- The policy and indentation are remembered in your browser for next time
 
-## Notes
+### 5. Review, copy and export
 
-- Field names are case-sensitive
-- Non-object array elements are left as-is
-- Back up important data before processing
-- `Clear all` in the input card header clears the entered field names and the result too
+- Results recalculate live; the header badge shows "N swapped" (swap + move + fill-null operations, including same-value cases); when no pair can run the result pane shows an error hint instead of output
+- When missing keys exist, a "N missing key" badge is added
+- The JSON view shows the complete output in a read-only box with character and line counts; missing keys or unmatched pairs raise yellow notices
+- The Swap preview lists each object's before and after values for every pair, with Swapped / Missing key / All filters and a search box
+- Result ➔ Source overwrites the input area with the result (only enabled when values actually changed); Copy copies the full output, Copy node strips the outer `{}` / `[]`, and Export saves `json_value_swapper.json`
+
+## Target data and field discovery
+
+### Target detection
+
+- **Top-level array**: used as the target when it has at least one object element; only the objects are processed, while numbers, strings and null stay untouched
+- **Top-level object**: the tool first scans object keys for arrays whose elements include objects and lists those arrays; if none exist it falls back to the top-level object itself
+- A top-level empty array, a top-level array made only of scalars, an empty object and top-level scalars produce no target, and the result pane says no objects with swappable fields were found
+- A nested array such as `$.products` is replaced in place: the wrapper object is preserved in the output
+
+### Discovered fields
+
+- Only the **first-level keys** of the target objects are counted; nested object fields are not listed separately, but their values can be swapped as a whole
+- The coverage number shows how many objects carry the key (displayed as `count/total` when there is more than one object); the sample comes from the first occurrence, with long text and containers shortened to a summary
+- With more than 8 fields a search box appears; the first 12 are shown by default with Show all N fields / Show fewer fields
+- Very wide data is scanned up to 5,000 objects and at most 150 keys are listed; past that the tool asks you to type the key in the input box
+
+### Two-step click-to-pair
+
+- A click fills the currently active slot; after Field A is filled the active slot moves to Field B
+- A second click fills Field B and completes the pair
+- Clicking the field already in the current slot again clears that slot; once every pair is full, clicking another field starts a new pair with that field in Field A
+- The hint above the fields reads Click to fill Field A or Click to fill Field B, telling you where the next click will land
+
+## Swap pairs and multiple pairs
+
+- Each pair is a card: the index and status badge sit top-left, with duplicate and delete actions on the right (delete is disabled when only one pair remains)
+- The card holds the Field A / Field B inputs, with a ⇄ button between them to flip the two fields
+- Below the inputs a sample shows Field A's old → new value and Field B's old → new value, so you can confirm the swap direction at a glance
+- Add swap pair appends a row; Clear pairs resets to a single empty pair
+- Multiple pairs run top to bottom, and later pairs see the result of earlier ones; for example `a ⇄ b` then `b ⇄ c` ends with `a` holding the original `b`, `b` the original `c` and `c` the original `a`
+- A pair with only one side filled shows Incomplete and is skipped; identical fields show Same field; a pair whose fields exist nowhere shows Neither field found
+
+## Missing-key policies
+
+| Policy                  | Object has only one side                                            | Object has neither side            |
+| ----------------------- | ------------------------------------------------------------------- | ---------------------------------- |
+| **Skip item** (default) | Left untouched                                                      | Left untouched, counted as missing |
+| **Move value**          | Value moves to the other side and the original key is deleted       | Left untouched, counted as missing |
+| **Fill null**           | Value moves to the other side and the original field is set to null | Left untouched, counted as missing |
+
+- **Skip item**: only objects containing both Field A and Field B are swapped; objects missing either side stay unchanged. If no object has both sides, the whole pair fails with a missing-field error
+- **Move value**: when an object has one side, its value moves to the other side and the original key is removed; the pair runs as long as at least one object has one side
+- **Fill null**: when an object has one side, its value moves to the other side and the original field becomes null; it also runs as long as one side exists somewhere
+- Swap preview row statuses: **Swapped** (both sides present with different values), **Same value** (both sides present with equal values), **Missing key**, **Moved**, **Filled null**
+- The header count "N swapped" is the number of processed operations (swap + move + fill null), including same-value cases
+
+## Result views: JSON and swap preview
+
+- **JSON**: the complete output, read-only; with missing keys a notice reads "N items are missing one or both fields" and its View preview button jumps to the missing rows; unmatched pairs add a separate "N pair(s) matched no fields and were skipped" notice
+- **Swap preview**: shows before and after values row by row
+  - Filters: **Swapped (N)** (hides missing rows), **Missing key (N)** (only shown when missing keys exist), **All (N)**
+  - A search box appears when there are more than 5 rows and filters by field names or before / after values
+  - Columns: `#`, **Pair** (only when more than one pair succeeded), Field A, Field B and **Status**; with a single pair the headers show the actual field names
+  - Each cell shows "old → new"; same-value and missing rows are dimmed
+  - The table shows the first 300 rows only — use the JSON view or copy / export for the full output
+
+## Field syntax and limits
+
+| Form                         | Supported | Notes                                                                                                |
+| ---------------------------- | --------- | ---------------------------------------------------------------------------------------------------- |
+| Top-level key name           | Yes       | e.g. `firstName`, `originalPrice`; exact and case-sensitive                                          |
+| Keys with special characters | Yes       | Type them as-is, e.g. `unit price`                                                                   |
+| Dot path / JSONPath          | No        | Only first-level keys; for nested fields use [JSON Node Bulk Edit](/en/guide/json/json-node-edit.md) |
+
+- Field A and Field B must be direct keys of the target objects; values can be any JSON type (string, number, boolean, null, object, array) and are moved as a whole
+- Paths in the Target data selector use the `$` / `$.products` / `$['special-list']` form and only choose the data scope — they cannot be typed into the field inputs
+- Leading and trailing spaces are trimmed from field names, so two keys cannot be distinguished by whitespace
+
+## Things to know
+
+- **Live results**: there is no Start button — any input, pairing or policy change recalculates immediately, and Copy / Export always take the current complete output
+- **The input is not rewritten automatically**: swapping happens in the result only; click Result ➔ Source to write it back
+- **Number precision**: JSON numbers are parsed as floating point, so integers beyond the safe range (snowflake IDs, for example) may lose precision while parsing and in the output; the tool warns you. Store such IDs as strings when exactness matters
+- **Non-object elements**: numbers, strings and null inside the array stay as-is and take no part in field discovery or swapping
+- **Remembered settings**: the missing-key policy and JSON indentation are saved in your browser; the target data, pairs and preview filters only live on the current page and are not kept after a reload
+- Everything runs locally in your browser — input never leaves your machine
+
+## Pairing with other JSON tools
+
+- To copy one field's value into another field instead of swapping: [JSON Field Value Mapper](/en/guide/json/json-value-transformer.md)
+- To edit fields inside nested objects: [JSON Node Bulk Edit](/en/guide/json/json-node-edit.md)
+- To sort or group by fields before swapping: [JSON Sort & Group](/en/guide/json/json-sort-classify.md)
+- To translate i18n JSON into multiple languages: [JSON Translate](/en/guide/translation/json-translate/index.md)
 
 
 
@@ -3928,58 +4293,142 @@ url: /en/guide/json/json-value-transformer.md
 
 # JSON Field Value Mapper
 
-[JSON Field Value Mapper](https://tools.newzone.top/en/json-value-transformer) copies a field's value into a target field **in the same record**, with JSONPath batch targeting. Target fields must already exist — the tool never creates new fields.
+[JSON Field Value Mapper](https://tools.newzone.top/en/json-value-transformer) copies the value at one JSON path into a target path **in the same record**. The redesigned workbench first scans and lists every path in the JSON; click chips to pair source and target fields and the result updates live on the right. Besides row-by-row custom mappings, it ships a Preset template · AIShort for one-click multilingual field copying, two target write modes (Always overwrite / Only fill empty targets) and a per-mapping comparison.
 
 ![JSON Field Value Mapper Interface](/img/json-value-transformer-en.webp "JSON Field Value Mapper Interface")
 
-## When to use it
+:::tip 30-second quickstart
 
-- **Multilingual templates**: copy `en.prompt` into each language field, then let a translator fill them in
-- **Batch array filling**: `items[*].en` → `items[*].ja`, copied record by record
-- **Structure reorganization**: migrate values into another set of existing field names
+1. Paste or drop JSON (an empty input shows example cards: fill missing locale prompts, migrate legacy field, clone nested object)
+2. Click a source chip under Discovered paths, then a target chip
+3. Add more rules with Add mapping, or type source / target paths directly
+4. Expand Advanced settings as needed: write mode, skip empty source, JSON indentation
+5. Review the live result, switch to Mappings for a row-by-row check, then copy or export
+   :::
+
+## Workbench at a glance
+
+- **Left**: input area → Discovered paths → Mapping rules → Advanced settings
+- **Right**: result area with a JSON / Mappings switch plus Result ➔ Source, Copy, Copy node and Export
+- **Top**: Format JSON, Upload, Clear all; the whole input card accepts dropped files
+- **Live results**: there is no Start button — editing the JSON, a rule or the write mode recalculates instantly
 
 ## How to use
 
-### 1. Input JSON
+### 1. Input JSON data
 
-Paste JSON content, or drag a `.json` / `.txt` file into the upload area. The top level must be an object or an array.
+- Paste JSON, or drop a .json / .txt file anywhere on the input card; Upload works too
+- Format JSON re-indents the input with two spaces (disabled while the JSON is invalid); Clear all wipes the source, the mapping rules and the path filter
+- The top level must be an object or an array. Invalid JSON shows "Invalid JSON format" under the input and in the result pane, with an "Invalid JSON" pill next to the title; a top level that is null or a primitive shows "Top-level JSON is null — it is valid JSON, but there is no object or array to work on."
+- With an empty input, the right pane offers three example cards — **Fill missing locale prompts** (en → ja, ko), **Migrate legacy field** ($\[\*].a → b) and **Clone nested object** (Object clone) — clicking one loads the JSON, the mappings and the write settings at once
 
-### 2. Choose a mode
+### 2. Pick the source field
 
-- **Custom mapping**: add source and target fields row by row; use `Add mapping` / `Delete mapping`
-- **Preset template · AIShort**: one click copies `en.prompt` into 11 language fields (see the table below); the target field names are listed once selected, and they must already exist
+- Once the JSON is valid, Discovered paths lists every path (strings, numbers, booleans, null, objects and arrays all appear), with an "N paths" badge next to the title; each chip shows its path, value type and occurrence count, and hovering shows "path (type) — sample"
+- Array paths use \[\*]; keys that are not valid identifiers use \['key'] notation
+- The hint next to the title tells you which slot the next click fills: "Click to fill source" or "Click to fill target". Chips already used as a source get a solid highlight; chips used as a target get a dashed highlight
+- With more than 8 paths a filter box appears (filters by path, sample or type); the first 12 are shown by default, with Show all N paths / Show fewer
+- Huge documents are scanned up to 20,000 nodes and at most 200 paths are listed; past that the tool says "Showing first 200 paths"
+- If the JSON has no nested paths at all, the result pane says "No nested paths found to map in this JSON"
 
-### 3. Fill in mappings
+### 3. Pick the target field
 
-- Fields are JSONPath expressions such as `en.prompt` or `items[*].en`
-- A source field can be a bare field name (recursive) or an absolute path starting with `$`
-- Existing field paths are suggested as you type — click one to fill it in
+- After the source field is filled the focus jumps to the target field of the same row; click another chip to complete the rule and the result appears live
+- You can also type a path directly into the Source field / Target field inputs; suggestions come from the discovered paths
+- Target fields must already exist: an unmatched target path marks the rule "Invalid target field (target field must already exist)" and that rule is excluded from the output
+- Each rule card has Duplicate rule and Delete mapping actions; the arrow button between the two slots swaps source and target
+- Add mapping appends a rule; Clear rules resets to a single empty rule; a rule can only be deleted while more than one exists
 
-### 4. Start processing
+### 4. Choose the preset template or custom mapping
 
-Click "Start processing"; the result panel offers `Copy`, `Copy node`, and `Export` (JSON file).
+- The rule area switches between Custom mapping and Preset template · AIShort, and the two states are kept independently: switching to the preset and back does not lose your custom rules
+- The preset bundles 11 mappings that copy en.prompt into the prompt fields of ar, bn, de, es, fr, hi, it, ja, ko, pt and ru; those target fields must already exist in the JSON
+- In preset mode the 11 target paths are listed as chips: matched ones are highlighted with their paired count, missing ones fade out
+- Copy to custom clones the 11 preset rules into editable custom rules (**replacing the current custom mapping**)
+- Discovered path chips are not clickable in preset mode; switch to custom editing before fine-tuning individual rules
 
-## Pairing rules
+### 5. Adjust the write mode and review results
 
-- **Record-level pairing**: source and target fields inside the same parent object are paired directly; arrays are paired by their `[*]` record identity, so values never cross records
-- Object/array values are deep-copied before writing, so multiple mappings don't affect each other
-- If input and output node counts can't be paired one-to-one, the tool processes the matching pairs and warns "Some input and output node counts don't match"
+- Expand Advanced settings: Target write mode offers Always overwrite (default) or Only fill empty targets; Skip empty source values controls whether empty sources are skipped; JSON indentation offers 2 spaces (default), 4 spaces or Compact
+- After changing anything a Reset defaults button appears at the bottom; when collapsed, the header summarizes the current setup (e.g. "Overwrite · 2 spaces · Skip empty source")
+- The result header shows "N updated" or "0 changes", plus "N skipped" when some rows were skipped
+- Results can be copied, copied as a node, or exported as json_value_transformer.json; Result ➔ Source is enabled once something was updated and overwrites the input with the result for further processing
 
-## Preset template details
+## Discovered paths and click-to-fill
 
-Preset mode configures the following mappings:
+- **Scan scope**: the whole document is walked from the root; every object key and every array element is visited, and arrays use the \[\*] wildcard, so object and array nodes appear in the list as well (handy for cloning a whole object)
+- **Chip anatomy**: path, value type (string / number / boolean / null / object / array / mixed) and occurrence count — how many nodes share that path
+- **Click priority**: if an input currently has focus (you just clicked it), the chip fills that slot; otherwise it fills the first rule missing a source field, then the first rule missing a target field; if nothing is missing it adds a rule and focuses its target field
+- **Automatic hand-off**: after a source field is filled the focus moves to the target field of the same row, so the usual two clicks (source, then target) complete one rule
+- **Autocomplete**: typing a path offers suggestions from the discovered list
+- **Keys outside the list**: keys containing brackets, quotes or backslashes are skipped during discovery; enter them manually with the \['key'] bracket notation
+- **Scan limits**: first 20,000 nodes and first 200 paths; past that the tool asks you to type the full JSONPath into the rule
 
-- `en.prompt` → `ar.prompt` (Arabic)
-- `en.prompt` → `bn.prompt` (Bengali)
-- `en.prompt` → `de.prompt` (German)
-- `en.prompt` → `es.prompt` (Spanish)
-- `en.prompt` → `fr.prompt` (French)
-- `en.prompt` → `hi.prompt` (Hindi)
-- `en.prompt` → `it.prompt` (Italian)
-- `en.prompt` → `ja.prompt` (Japanese)
-- `en.prompt` → `ko.prompt` (Korean)
-- `en.prompt` → `pt.prompt` (Portuguese)
-- `en.prompt` → `ru.prompt` (Russian)
+## Mapping rules, pairing and write mode
+
+**Execution and pairing**
+
+- Rules run from top to bottom, and later rules can read values written by earlier ones, so a → b → c chained mappings work
+- Pairing is record-level: the two paths keep their common prefix (including \[_] wildcard segments) and only the differing trailing field names are stripped. For example en.prompt → ja.prompt pairs within the same object, while items\[_].en → items\[\*].ja matches item by item and never crosses records
+- Object and array values are deep-cloned before writing, so multiple rules do not affect each other
+- Two paths pointing into separate arrays cannot be paired and the rule is marked "Cross-array mismatch"; if some records lack the target field the rule shows "N paired (partial)" together with "Some input and output node counts don't match; only the matching pairs were processed"
+
+**Preset template details**
+
+| Target path | Language   |
+| ----------- | ---------- |
+| ar.prompt   | Arabic     |
+| bn.prompt   | Bengali    |
+| de.prompt   | German     |
+| es.prompt   | Spanish    |
+| fr.prompt   | French     |
+| hi.prompt   | Hindi      |
+| it.prompt   | Italian    |
+| ja.prompt   | Japanese   |
+| ko.prompt   | Korean     |
+| pt.prompt   | Portuguese |
+| ru.prompt   | Russian    |
+
+The source path is en.prompt for every row. Preset mode runs the built-in mappings and ignores your custom rules; use Copy to custom to edit them one by one.
+
+**Write mode**
+
+| Mode                              | Behavior                                                                                                 |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Always overwrite (default)        | Writes whenever a record pairs; existing values such as 0 or false are overwritten too                   |
+| Only fill empty targets           | Writes only when the target is an empty string or null; existing content stays                           |
+| Skip empty source values (switch) | Skips the write when the source value is an empty string or null; can be combined with either mode above |
+
+**Rule status**
+
+Each rule card shows a live status pill: Incomplete, N paired, N paired (partial), Invalid source field, Invalid target field (target field must already exist), Invalid path or key, or Cross-array mismatch. Failed rules are skipped while the other valid rules still produce output, with the notice "N other rules matched no nodes and were skipped" above the result; when every rule fails, only a hint is shown and no output is produced.
+
+## Result views: JSON and mapping comparison
+
+**JSON view (default)**
+
+- The complete output is shown read-only, with character and line counts at the bottom
+- When pairing is partial, a warning reads "Some input and output node counts don't match; only the matching pairs were processed"; failed rules add "N other rules matched no nodes and were skipped"
+- Copy copies the full result; Copy node strips the outer braces / brackets; Export saves json_value_transformer.json
+
+**Mappings view**
+
+- The toolbar switches between "Updated (N)" and "All paired (N)"
+- Columns are: index, source path, target path, previous target value and mapped value; unchanged rows are tagged "Unchanged" and policy-skipped rows are tagged "Skipped"
+- With more than 5 paired items a search box appears (filters by path, previous or new value)
+- If no target value changed under the current rules, a hint suggests switching to "All paired" to inspect every item
+- The table previews at most 300 rows; use the JSON view, Copy or Export for the full output
+
+## Path syntax
+
+| Form                   | Meaning                                                   | Example                                   |
+| ---------------------- | --------------------------------------------------------- | ----------------------------------------- |
+| Bare field name        | Recursive match at any depth (equivalent to $..fieldName) | en.prompt, title                          |
+| Path starting with $   | Absolute path from the root                               | $.workspace.theme                         |
+| Array wildcard / index | Every array element, or one at a given position           | items\[\*].en, items\[0].en               |
+| Bracket notation       | For keys containing dots or special characters            | $\['data']\['title'], $\[\*]\['source.a'] |
+
+Pairing relies on the common prefix of the two paths to identify the same record; only nodes that can be paired record by record are written.
 
 ## Notes
 
@@ -3987,11 +4436,20 @@ Preset mode configures the following mappings:
 This tool never creates fields. An unmatched target path reports "Invalid target field (target field must already exist)"; to add fields, use [JSON Node Bulk Insert](/en/guide/json/json-node-inserter.md) first.
 :::
 
-- **Empty source/target field**: "Source and target fields cannot be empty"
-- **Malformed path**: "Invalid path or key"
-- **Wrong top-level type**: a top level that is neither an object nor an array reports "Invalid JSON format"
-- **Number precision**: JSON numbers are parsed as floating point; integers beyond the safe range (snowflake IDs, for example) may lose precision in the output, and the tool warns beforehand
-- **Performance**: for large files, drop them into the upload area instead of pasting huge text; everything runs locally in your browser
+- **Keys are case-sensitive**: paths follow JSONPath semantics, so a different case will not match
+- **Copy to custom replaces your custom rules**: it writes the 11 preset rules into the custom mapping, so check whether you still need existing custom rows first
+- **0 and false are not empty**: Only fill empty targets treats only an empty string or null as empty; the numbers 0 and booleans false count as existing values
+- **Number precision**: JSON numbers are parsed as floating point, so integers beyond the safe range (18-digit snowflake IDs, for example) may already lose precision; the tool warns "Integers beyond the safe range detected; the output may lose precision". Store such IDs as strings when exactness matters
+- **Relaxed parsing**: input is parsed JSON5-style (single quotes, unquoted keys and trailing commas are fine) and output is always standard JSON
+- **Performance**: for large files use Upload or drag-and-drop instead of pasting huge text into the box
+- Everything runs locally in your browser — input never leaves your machine
+
+## Pairing with other JSON tools
+
+- Extract field values before counting or joining: [JSON Field Value Extractor](/en/guide/json/json-value-extractor.md)
+- Find/replace, add prefixes/suffixes or overwrite whole values in the target fields: [JSON Node Bulk Edit](/en/guide/json/json-node-edit.md)
+- Hand the mapped multilingual fields to a translator: [JSON Translate](/en/guide/translation/json-translate/index.md)
+- Backfill values from another dataset by ID: [JSON Match Update](/en/guide/json/json-match-update.md)
 
 
 
@@ -4003,98 +4461,164 @@ url: /en/guide/json/json-match-update.md
 
 # JSON Match Update
 
-[JSON Match Update](https://tools.newzone.top/en/json-match-update) matches two JSON arrays by field and writes one target field's value into the matching source records, reporting how many entries were actually updated. It's commonly used to backfill fresh counts, ratings, or any per-row attribute into a canonical dataset.
+[JSON Match Update](https://tools.newzone.top/en/json-match-update) matches records by key and backfills values from a **lookup JSON** into the matching **source JSON** records in real time, with a row-by-row preview of every change. The redesigned workbench has two tiers: the top tier takes both datasets side by side and auto-discovers nested arrays and fields, while the bottom tier holds the match condition and multiple field mappings, with a live result on the right.
 
 ![JSON Match Update Interface](/img/json-match-update-en.webp "JSON Match Update Interface")
 
-## Usage steps
+:::tip 30-second quickstart
 
-### 1. Prepare your data
+1. Paste the source JSON (to update) on the left and the lookup JSON (value source) on the right
+2. If arrays are nested or there are several, pick the one to process under Target array
+3. Click a suggested join key (e.g. id = card_id), or enter both match fields manually
+4. Pick a lookup value field → source write field under Update mappings; add more rules as needed
+5. Check the Match preview row by row, then copy or export the full JSON
+   :::
 
-- **Source data**: the full JSON array to be updated (input area on the left)
-- **Target data**: the JSON array providing new values ("Input target JSON" on the right)
+## Workbench at a glance
 
-### 2. Input data
+- **Top tier**: source JSON (to update) on the left and lookup JSON (value source) on the right, with a round swap button between them
+- **Bottom left**: Match and update rules — 1. match condition, 2. update mappings, Advanced settings
+- **Bottom right**: result area with a JSON / Match preview switch
+- **Each input**: its own Format JSON, Upload and Clear all actions; the whole input card accepts dropped files
+- **Live results**: there is no Start button — editing the data, the match keys or a mapping recalculates instantly
 
-- The input area accepts pasted JSON or a `.json` / `.txt` file dropped into the upload area
-- The target data is a plain text area — paste JSON directly (no file upload)
+## How to use
 
-### 3. Configure fields
+### 1. Input the source JSON
 
-| Setting             | Default   | Purpose                                          |
-| ------------------- | --------- | ------------------------------------------------ |
-| Source match field  | `id`      | Field in the source data used for matching       |
-| Target match field  | `card_id` | Field in the target data used for matching       |
-| Source update field | `weight`  | Field in the source data to be written           |
-| Target update field | `count`   | Field in the target data providing the new value |
+- The source JSON is the base data to update, placed in the top-left pane; paste it or drop a .json / .txt file
+- It needs to contain an "object array" (an array whose elements are objects): the array may be at the top level or nested inside an object
+- Invalid JSON shows "Source JSON is invalid. Please check syntax."; no object array shows "No object array was found in the source JSON. Provide an array of objects."
+- A precision warning appears when integers beyond the safe range are detected, and a badge next to the title shows the selected array's item count (e.g. "3 items")
+- If only one dataset is present, the right pane asks for the missing one and offers a "Try with sample data" button
 
-None of the four field names may be empty; field suggestions from the corresponding dataset appear as you type.
+### 2. Input the lookup JSON and pick the target array
 
-### 4. Process data
+- The lookup JSON is the value source, placed in the top-right pane; pasting and file drops work the same way, with the same validation messages
+- When arrays are nested (for example `{"users": [...]}` wrapped in an object) or a dataset contains several arrays, a Target array picker appears under the input listing every object-containing array path with its count, such as $.users (2); the selected array supplies the records to match
+- No picker appears when the top level is itself an array; the source and lookup selections are independent
+- At any time the round "Swap source and lookup datasets" button exchanges both JSON texts, their selected target arrays and both match fields; update mappings are not swapped, so re-check rule directions afterwards
 
-Click "Start processing". The tool matches and backfills, then reports "Updated entries" in the toast; a count of 0 is shown as a warning.
+### 3. Set the match keys
 
-### 5. View results
+- Under 1. Match condition (join keys) fill in the field used on each side; the layout reads "source match field = lookup match field", for example id and card_id
+- When both datasets are valid but the keys are still empty, the right pane offers suggestions: each card shows "source field = lookup field" and "N shared keys"; clicking one fills both match fields and focuses the first incomplete update rule
+- Suggestions are scored by overlapping values and prefer same-named and ID-like fields (id / uid / sku / code and so on); when no overlap is detected the right pane asks you to specify both fields manually
+- Once set, a diagnostics strip updates live: "N / M matched", "Missing 'x' in source", "Missing 'y' in lookup", "0 matched (check both match fields)" or "N duplicate lookup keys"
 
-The result panel offers `Copy`, `Copy node` (strips the outer `{}` / `[]`), and `Export` (JSON file).
+### 4. Configure update mappings
 
-## Matching rules
+- Under 2. Update mappings (Lookup ➔ Source) each rule is "lookup value field → source write field": read one field from the lookup record and write it into another field of the source record
+- The direction is lookup → source: the left slot comes from the lookup JSON and the right slot from the source JSON, so do not fill them the other way round
+- Clicking a lookup field chip fills the value field; when the source JSON has a same-named field the write field is paired automatically, otherwise click a source field chip
+- Use Add update field to update several fields in one run; every rule is evaluated independently and reports its own status
+- Rule statuses: Incomplete, Missing 'x' in lookup, No match, No change, N updated / N added; rules skipped by the write policy also show "N skipped"
+- A sample record at the bottom of each card shows the match key, the write field and the previous → new value, with new fields tagged "New"
+- Duplicate mapping and Delete mapping manage rules; Clear rules resets to a single empty rule
 
-- Both inputs must be JSON arrays of objects; otherwise the tool reports "This tool needs a JSON array"
-- Match keys are compared as strings: `12345` and `"12345"` are treated as the same
-- Duplicate match values in the target data: the last record containing the update field wins
-- Target rows missing the update field, or whose match field is `null`, are skipped
-- Source entries with no match stay unchanged
-- Each run updates one field; values are written as-is (numbers, strings, booleans keep their types)
+### 5. Review the result and match preview
 
-:::warning Private-dataset rule
-If a source entry's `zh.title` contains "失效", its weight is forced to 0, taking precedence over matched values. This rule is kept for a specific card/SKU dataset — clean up such titles beforehand if you don't want it.
+- The result header shows "N updated" or "0 changes", plus "N unmatched"
+- The JSON view holds the complete source dataset result with its outer wrapper preserved; Copy, Copy node and Export (json_match_update.json) are available
+- Match preview lists every source record with its match key, field changes (write field previous → new) and status (Updated / Unmatched / Unchanged)
+- The preview toolbar filters by Updated / Unmatched / Unchanged / All (a filter only appears when its count is above zero), and a search box appears when there are more than 5 rows
+- When unmatched records exist, the JSON view shows a warning with a "View preview" button that jumps straight to them
+- Result ➔ Source is enabled once at least one row was updated and writes the result back into the source JSON input
+
+## Two datasets and field roles
+
+- **Source JSON (to update)**: the dataset that is finally output; matched records get their write fields updated and unmatched records stay exactly as they were
+- **Lookup JSON (value source)**: a read-only lookup table; the tool reads values from the matching lookup records
+- **Swap**: the round button exchanges both datasets, their target arrays and both match fields; update mapping rules are not swapped
+- **Field roles**: chips of discovered fields are tagged with their role so the direction is obvious
+- Source side: the match field is tagged "Match", written fields are tagged "Write", and a field that is both shows "Match/Write"
+- Lookup side: the match field is tagged "Match", value fields are tagged "Read", and a field that is both shows "Match/Read"
+- Chips also carry a value-type badge (Aa string / # number / T/F boolean / null / `{}` object / `[]` array / \* mixed) and coverage (number of records containing the field / total records); chips with partial coverage fade out
+- With more than 8 fields a filter box appears (filters by field name or sample); the first 8 are shown by default with Show all N fields / Show fewer
+- Discovery scans up to the first 5,000 records and shows at most 150 fields per array; when the field limit is hit it says "Showing the first 150 fields"
+
+## Match keys, suggestions and write policy
+
+**Suggested join keys**
+
+- When both datasets are valid but the match keys are empty, up to 4 suggestions appear, ranked by overlap plus bonuses for same names and ID-like names (id / uid / sku / code and so on)
+- The "N shared keys" badge is the number of distinct values present on both sides; clicking a card fills both match fields and focuses the first incomplete update rule
+
+**Key comparison**
+
+- Match keys are compared as strings: 12345 on the source and "12345" on the lookup are the same key, and booleans and numbers are converted to strings
+- Empty strings, null, objects and arrays never participate; field names themselves are case-sensitive
+- Exact match is the default; Ignore whitespace and case trims and lowercases both sides before comparing
+
+**Duplicate keys**
+
+- When the same match key appears several times in the lookup data, Keep last row is the default (the last row containing that value field), and it can be switched to Keep first row
+- Lookup rows missing the value field, or whose match field is null or an empty string, are skipped
+- The diagnostics strip reports "N duplicate lookup keys"
+
+**Write policy**
+
+| Policy               | Behavior                                                                                                               |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Overwrite (default)  | Writes on every match and adds the field if it is missing                                                              |
+| Fill missing only    | Writes only when the source field is absent, null or an empty string; existing values (including 0 and false) are kept |
+| Update existing only | Updates only fields already present on the source object and never adds missing ones                                   |
+
+**Multi-field mappings**
+
+- Every update rule is independent: one source record can receive several fields at once
+- Values are written as-is; numbers / strings / booleans / objects / arrays keep their types, and objects and arrays are deep-cloned
+- Each run only processes the selected source and lookup arrays; the surrounding structure is output unchanged
+
+**Indentation**
+
+- Advanced settings offer 2 spaces (default), 4 spaces or Compact; this only affects the output format, not the data
+- After changing any advanced option a Reset defaults button appears; when collapsed, the header summarizes the setup (e.g. "Overwrite · Exact · Last wins · 2 spaces")
+
+## Result views: JSON and match preview
+
+**JSON view**
+
+- The complete result is shown read-only with the outer wrapper preserved, plus character and line counts at the bottom
+- When nothing was updated it says "No rows were updated (see the 'Match preview' view)." and offers View preview
+- When some records did not match it says "N source rows did not match any lookup record (see the 'Match preview' view)." and offers View preview
+- Copy copies the full result; Copy node strips the outer braces / brackets; Export saves json_match_update.json
+
+**Match preview**
+
+- Columns are: index, match key, field changes and status
+- Each field change shows the write field, the previous value and the new value; newly added fields are tagged "New" and rows hit by the "失效" rule are tagged "Deprecated rule". Unmatched records have no field changes and show "—"
+- Statuses: Updated / Unmatched / Unchanged; a missing match key is displayed as "—"
+- The table previews at most 300 rows, while Copy and Export still include every record
+- When the current filter has no rows, "No match" is shown
+
+## Field names and target arrays
+
+- Match fields, lookup value fields and source write fields are all **top-level key names of a record**, such as id, card_id, count or weight; they are not JSONPath expressions and dots are not interpreted as nesting
+- Only target arrays are paths: the top-level array is $, nested arrays appear as $.users or $.metrics, and they are chosen from the Target array picker rather than typed
+- To match a field inside a nested object, either flatten the object beforehand or point at an array that contains that field
+- Field names are case-sensitive; Ignore whitespace and case only affects the values of match keys, not field names
+- When a lookup field has the same name as the source field you want to write, clicking the lookup chip pairs the write field automatically
+
+## Notes
+
+:::warning Private-dataset rule: zh.title containing "失效" is forced to zero
+When a source record has zh.title containing "失效", the tool sets the write field of the first complete mapping to 0 before matching, taking precedence over the match result — even when no lookup record matched — and tags the row "Deprecated rule" in the preview. This rule is kept for a specific card/SKU dataset — clean up such titles beforehand if you do not want it.
 :::
 
-:::tip Number precision
-JSON numbers are parsed as floating point; integers beyond the safe range (snowflake IDs, for example) may lose precision in the output, and the tool warns beforehand.
-:::
+- **Both datasets need an object array**: an array with at least one object; non-object elements are ignored. Without one the source pane says "No object array was found in the source JSON. Provide an array of objects." and the lookup pane says "No object array was found in the lookup JSON. Provide an array of objects."
+- **Unmatched records stay unchanged**: source records with no lookup match are left untouched; only the selected arrays are processed and the surrounding structure is output as-is
+- **Missing match fields**: if a dataset does not contain the configured match field at all, the diagnostics strip reports it and the matched count is 0
+- **Number precision**: JSON numbers are parsed as floating point, so integers beyond the safe range (18-digit snowflake IDs, for example) may lose precision; the tool warns when it detects them. Store such IDs as strings when exactness matters
+- **Relaxed parsing**: input is parsed JSON5-style (single quotes, unquoted keys and trailing commas are fine) and output is always standard JSON
+- **Performance**: for large files use Upload or drag-and-drop; all matching runs locally in your browser and data is never uploaded
 
-## Data format examples
+## Pairing with other JSON tools
 
-Original data format:
-
-```json
-[
-  {
-    "id": 12345,
-    "weight": 10,
-    "zh": {
-      "title": "Example Title"
-    }
-  }
-]
-```
-
-Target data format:
-
-```json
-[
-  {
-    "card_id": 12345,
-    "count": 25
-  }
-]
-```
-
-Result data:
-
-```json
-[
-  {
-    "id": 12345,
-    "weight": 25,
-    "zh": {
-      "title": "Example Title"
-    }
-  }
-]
-```
+- Copy field values across paths (by path, not by ID) in the same record: [JSON Field Value Mapper](/en/guide/json/json-value-transformer.md)
+- Prefix/suffix, find-replace or full-value overwrite in place: [JSON Node Bulk Edit](/en/guide/json/json-node-edit.md)
+- Add empty fields to the source before backfilling: [JSON Node Bulk Insert](/en/guide/json/json-node-inserter.md)
+- Pull out the fields that will participate in matching: [JSON Field Value Extractor](/en/guide/json/json-value-extractor.md)
 
 
 

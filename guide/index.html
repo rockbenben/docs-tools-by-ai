@@ -6,13 +6,13 @@
 <script>{;var defaultLang = "zh", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location['replace'](newPathname + trailingSlash + search);};};};}</script>
 <script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
 <link href="/static/css/styles.108df18aec.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-d8a8fb540bd8.45338d564e.js" as="script">
+<link rel="preload" href="/static/js/async/route-d8a8fb540bd8.1a01b80cbf.js" as="script">
 <script defer src="https://s.newzone.top/tracker.js" data-website-id="fde645a1-fe64-4434-9edb-6923dbcd3614"></script>
 <script defer src="/static/js/styles.7e9cd6d5ca.js"></script>
 <script defer src="/static/js/lib-react.d9ba9eeff8.js"></script>
 <script defer src="/static/js/lib-router.3e134246c6.js"></script>
 <script defer src="/static/js/2.637385e84d.js"></script>
-<script defer src="/static/js/index.a0a8813a8a.js"></script>
+<script defer src="/static/js/index.646d07a35e.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.23">
 <meta name="author" content="rockbenben">
@@ -71,11 +71,11 @@
 </ul>
 <p><a href="/guide/text.html" class="rp-link">→ 进入文本工具集</a></p>
 <h3 class="rp-toc-include" id="-json-工具"><a href="#-json-工具" class="rp-header-anchor rp-link" aria-hidden="true">#</a>🔧 JSON 工具</h3>
-<p>七款互补的 JSON 处理工具，覆盖<strong>读取 → 改值 → 加字段 → 跨数据集</strong>，全部基于 JSONPath。</p>
+<p>七款互补的 JSON 处理工具，覆盖<strong>读取 → 改值 → 加字段 → 跨数据集</strong>，全部采用实时工作台：粘贴 JSON 自动发现字段，边配置边预览。</p>
 <ul>
 <li><a href="/guide/json/json-value-extractor.html" class="rp-link"><strong>JSON Value Extractor</strong></a> — 读取：自动发现字段并提取，内置多种输出格式</li>
 <li><a href="/guide/json/json-node-edit.html" class="rp-link"><strong>JSON Node Edit</strong></a> — 改值：批量加前后缀、替换、覆盖</li>
-<li><a href="/guide/json/json-node-inserter.html" class="rp-link"><strong>JSON Node Inserter</strong></a> — 加字段：在指定节点后插入新字段</li>
+<li><a href="/guide/json/json-node-inserter.html" class="rp-link"><strong>JSON Node Inserter</strong></a> — 加字段：在对象前后 / 首尾批量插入新字段</li>
 <li><a href="/guide/json/json-match-update.html" class="rp-link"><strong>JSON Match &amp; Update</strong></a> — 跨集同步：按 ID 字段合并两份数据</li>
 </ul>
 <p><a href="/guide/json.html" class="rp-link">→ 进入 JSON 工具集（共 7 款）</a></p>

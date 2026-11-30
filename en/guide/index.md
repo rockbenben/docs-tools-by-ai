@@ -35,11 +35,11 @@ Eight complementary text utilities covering **format conversion → content clea
 
 ### 🔧 JSON Tools
 
-Seven complementary JSON tools covering **read → edit → add → cross-dataset sync**, all JSONPath-based.
+Seven complementary JSON tools covering **read → edit → add → cross-dataset sync**, all built as live workbenches that discover fields and preview results as you configure.
 
 - [**JSON Value Extractor**](/en/guide/json/json-value-extractor.md) — read: auto-discover and extract fields with multiple output formats
 - [**JSON Node Edit**](/en/guide/json/json-node-edit.md) — edit: batch prefix/suffix, replace, overwrite
-- [**JSON Node Inserter**](/en/guide/json/json-node-inserter.md) — add: insert fields after a target node
+- [**JSON Node Inserter**](/en/guide/json/json-node-inserter.md) — add: insert fields before / after / at start / end of objects
 - [**JSON Match & Update**](/en/guide/json/json-match-update.md) — sync: merge values across datasets by ID
 
 [→ Enter JSON Tools (all 7)](/en/guide/json.md)

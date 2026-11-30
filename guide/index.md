@@ -35,11 +35,11 @@
 
 ### 🔧 JSON 工具
 
-七款互补的 JSON 处理工具，覆盖**读取 → 改值 → 加字段 → 跨数据集**，全部基于 JSONPath。
+七款互补的 JSON 处理工具，覆盖**读取 → 改值 → 加字段 → 跨数据集**，全部采用实时工作台：粘贴 JSON 自动发现字段，边配置边预览。
 
 - [**JSON Value Extractor**](/guide/json/json-value-extractor.md) — 读取：自动发现字段并提取，内置多种输出格式
 - [**JSON Node Edit**](/guide/json/json-node-edit.md) — 改值：批量加前后缀、替换、覆盖
-- [**JSON Node Inserter**](/guide/json/json-node-inserter.md) — 加字段：在指定节点后插入新字段
+- [**JSON Node Inserter**](/guide/json/json-node-inserter.md) — 加字段：在对象前后 / 首尾批量插入新字段
 - [**JSON Match & Update**](/guide/json/json-match-update.md) — 跨集同步：按 ID 字段合并两份数据
 
 [→ 进入 JSON 工具集（共 7 款）](/guide/json.md)

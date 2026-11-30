@@ -6,13 +6,13 @@
 <script>{;var defaultLang = "zh", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location['replace'](newPathname + trailingSlash + search);};};};}</script>
 <script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
 <link href="/static/css/styles.108df18aec.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-b4f267e8e7fe.75f9bbe771.js" as="script">
+<link rel="preload" href="/static/js/async/route-b4f267e8e7fe.210ae2a515.js" as="script">
 <script defer src="https://s.newzone.top/tracker.js" data-website-id="fde645a1-fe64-4434-9edb-6923dbcd3614"></script>
 <script defer src="/static/js/styles.7e9cd6d5ca.js"></script>
 <script defer src="/static/js/lib-react.d9ba9eeff8.js"></script>
 <script defer src="/static/js/lib-router.3e134246c6.js"></script>
 <script defer src="/static/js/2.637385e84d.js"></script>
-<script defer src="/static/js/index.a0a8813a8a.js"></script>
+<script defer src="/static/js/index.646d07a35e.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.23">
 <meta name="author" content="rockbenben">
@@ -61,6 +61,7 @@
 <li><strong>Multi-language</strong>: one result card with language tabs, ZIP download in one go, and the source language is skipped automatically.</li>
 <li><strong>Subtitle translation</strong>: choose translation only, bilingual, or both, with configurable order and format; seven ASS style presets; the bilingual review panel supports search, an edited-only filter and per-row reset.</li>
 <li><strong>Batch tools</strong>: the data batch workbench now dedupes and extracts columns as you type, with text and table previews and automatic TSV / CSV detection.</li>
+<li><strong>JSON workbenches rebuilt</strong>: all seven JSON tools now use live workbenches — fields / arrays / objects are discovered automatically and chips build rules with a click; configure on the left and preview on the right with no Start button. Extraction offers Lines / Comma / SQL IN / JSON array output, while edit, insert, swap, map and match all show before/after comparisons plus missing-key and unmatched warnings.</li>
 <li><strong>Safer by default</strong>: settings export comes in shareable and with-credentials versions; subtitles, Markdown and JSON each have format protection so a bad model reply never lands in your output; JSON protects placeholders like <code>{name}</code> and <code>{{count}}</code>; switching to your own endpoint no longer replays old translations.</li>
 <li><strong>Providers and languages</strong>: the DeepL / Nvidia NIM built-in proxy moved to a new domain; 133 languages are now available.</li>
 </ul>

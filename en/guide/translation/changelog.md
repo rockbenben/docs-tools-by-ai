@@ -18,6 +18,7 @@ Upcoming features: add AI polishing for translated subtitles.
 - **Multi-language**: one result card with language tabs, ZIP download in one go, and the source language is skipped automatically.
 - **Subtitle translation**: choose translation only, bilingual, or both, with configurable order and format; seven ASS style presets; the bilingual review panel supports search, an edited-only filter and per-row reset.
 - **Batch tools**: the data batch workbench now dedupes and extracts columns as you type, with text and table previews and automatic TSV / CSV detection.
+- **JSON workbenches rebuilt**: all seven JSON tools now use live workbenches — fields / arrays / objects are discovered automatically and chips build rules with a click; configure on the left and preview on the right with no Start button. Extraction offers Lines / Comma / SQL IN / JSON array output, while edit, insert, swap, map and match all show before/after comparisons plus missing-key and unmatched warnings.
 - **Safer by default**: settings export comes in shareable and with-credentials versions; subtitles, Markdown and JSON each have format protection so a bad model reply never lands in your output; JSON protects placeholders like `{name}` and `{{count}}`; switching to your own endpoint no longer replays old translations.
 - **Providers and languages**: the DeepL / Nvidia NIM built-in proxy moved to a new domain; 133 languages are now available.
 
