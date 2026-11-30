@@ -27,40 +27,13 @@
     "appUrlEn": "https://tools.newzone.top/en/json-translate"
   },
   {
-    "key": "textSplitter",
-    "path": "text-splitter",
+    "key": "novelProcessor",
+    "path": "novel-processor",
     "group": "textParser",
-    "nameZh": "文本分割",
-    "nameEn": "Text Splitter",
-    "appUrlZh": "https://tools.newzone.top/zh/text-splitter",
-    "appUrlEn": "https://tools.newzone.top/en/text-splitter"
-  },
-  {
-    "key": "textJoiner",
-    "path": "text-joiner",
-    "group": "textParser",
-    "nameZh": "文本拼接",
-    "nameEn": "Text Joiner",
-    "appUrlZh": "https://tools.newzone.top/zh/text-joiner",
-    "appUrlEn": "https://tools.newzone.top/en/text-joiner"
-  },
-  {
-    "key": "braceExpander",
-    "path": "brace-expander",
-    "group": "textParser",
-    "nameZh": "格式批量生成",
-    "nameEn": "Brace Expander",
-    "appUrlZh": "https://tools.newzone.top/zh/brace-expander",
-    "appUrlEn": "https://tools.newzone.top/en/brace-expander"
-  },
-  {
-    "key": "textDiff",
-    "path": "text-diff",
-    "group": "textParser",
-    "nameZh": "文本对照",
-    "nameEn": "Text Diff",
-    "appUrlZh": "https://tools.newzone.top/zh/text-diff",
-    "appUrlEn": "https://tools.newzone.top/en/text-diff"
+    "nameZh": "小说排版整理",
+    "nameEn": "Chinese Novel Formatter",
+    "appUrlZh": "https://tools.newzone.top/zh/novel-processor",
+    "appUrlEn": "https://tools.newzone.top/en/novel-processor"
   },
   {
     "key": "chineseConversion",
@@ -72,13 +45,13 @@
     "appUrlEn": "https://tools.newzone.top/en/chinese-conversion"
   },
   {
-    "key": "novelProcessor",
-    "path": "novel-processor",
+    "key": "textSplitter",
+    "path": "text-splitter",
     "group": "textParser",
-    "nameZh": "小说排版整理",
-    "nameEn": "Chinese Novel Formatter",
-    "appUrlZh": "https://tools.newzone.top/zh/novel-processor",
-    "appUrlEn": "https://tools.newzone.top/en/novel-processor"
+    "nameZh": "文本分割",
+    "nameEn": "Text Splitter",
+    "appUrlZh": "https://tools.newzone.top/zh/text-splitter",
+    "appUrlEn": "https://tools.newzone.top/en/text-splitter"
   },
   {
     "key": "textToolbox",
@@ -90,6 +63,24 @@
     "appUrlEn": "https://tools.newzone.top/en/text-toolbox"
   },
   {
+    "key": "textDiff",
+    "path": "text-diff",
+    "group": "textParser",
+    "nameZh": "文本对照",
+    "nameEn": "Text Diff",
+    "appUrlZh": "https://tools.newzone.top/zh/text-diff",
+    "appUrlEn": "https://tools.newzone.top/en/text-diff"
+  },
+  {
+    "key": "textJoiner",
+    "path": "text-joiner",
+    "group": "textParser",
+    "nameZh": "文本拼接",
+    "nameEn": "Text Joiner",
+    "appUrlZh": "https://tools.newzone.top/zh/text-joiner",
+    "appUrlEn": "https://tools.newzone.top/en/text-joiner"
+  },
+  {
     "key": "dataBatch",
     "path": "data-batch",
     "group": "textParser",
@@ -97,6 +88,15 @@
     "nameEn": "Batch Data Processor",
     "appUrlZh": "https://tools.newzone.top/zh/data-batch",
     "appUrlEn": "https://tools.newzone.top/en/data-batch"
+  },
+  {
+    "key": "braceExpander",
+    "path": "brace-expander",
+    "group": "textParser",
+    "nameZh": "格式批量生成",
+    "nameEn": "Brace Expander",
+    "appUrlZh": "https://tools.newzone.top/zh/brace-expander",
+    "appUrlEn": "https://tools.newzone.top/en/brace-expander"
   },
   {
     "key": "jsonValueExtractor",
@@ -108,6 +108,15 @@
     "appUrlEn": "https://tools.newzone.top/en/json-value-extractor"
   },
   {
+    "key": "jsonSortClassify",
+    "path": "json-sort-classify",
+    "group": "jsonParser",
+    "nameZh": "JSON 排序分组",
+    "nameEn": "JSON Sort & Group",
+    "appUrlZh": "https://tools.newzone.top/zh/json-sort-classify",
+    "appUrlEn": "https://tools.newzone.top/en/json-sort-classify"
+  },
+  {
     "key": "jsonNodeEdit",
     "path": "json-node-edit",
     "group": "jsonParser",
@@ -115,6 +124,15 @@
     "nameEn": "JSON Node Bulk Edit",
     "appUrlZh": "https://tools.newzone.top/zh/json-node-edit",
     "appUrlEn": "https://tools.newzone.top/en/json-node-edit"
+  },
+  {
+    "key": "jsonNodeInserter",
+    "path": "json-node-inserter",
+    "group": "jsonParser",
+    "nameZh": "JSON 节点批量插入",
+    "nameEn": "JSON Node Bulk Insert",
+    "appUrlZh": "https://tools.newzone.top/zh/json-node-inserter",
+    "appUrlEn": "https://tools.newzone.top/en/json-node-inserter"
   },
   {
     "key": "jsonValueTransformer",
@@ -135,24 +153,6 @@
     "appUrlEn": "https://tools.newzone.top/en/json-value-swapper"
   },
   {
-    "key": "jsonNodeInserter",
-    "path": "json-node-inserter",
-    "group": "jsonParser",
-    "nameZh": "JSON 节点批量插入",
-    "nameEn": "JSON Node Bulk Insert",
-    "appUrlZh": "https://tools.newzone.top/zh/json-node-inserter",
-    "appUrlEn": "https://tools.newzone.top/en/json-node-inserter"
-  },
-  {
-    "key": "jsonSortClassify",
-    "path": "json-sort-classify",
-    "group": "jsonParser",
-    "nameZh": "JSON 排序分组",
-    "nameEn": "JSON Sort & Group",
-    "appUrlZh": "https://tools.newzone.top/zh/json-sort-classify",
-    "appUrlEn": "https://tools.newzone.top/en/json-sort-classify"
-  },
-  {
     "key": "jsonMatchUpdate",
     "path": "json-match-update",
     "group": "jsonParser",
@@ -162,15 +162,6 @@
     "appUrlEn": "https://tools.newzone.top/en/json-match-update"
   },
   {
-    "key": "dataParserFlare",
-    "path": "data-parser/flare",
-    "group": "dataParser",
-    "nameZh": "Flare 书签转换",
-    "nameEn": "Flare Bookmark Converter",
-    "appUrlZh": "https://tools.newzone.top/zh/data-parser/flare",
-    "appUrlEn": "https://tools.newzone.top/en/data-parser/flare"
-  },
-  {
     "key": "dataParserImgPrompt",
     "path": "data-parser/img-prompt",
     "group": "dataParser",
@@ -178,5 +169,14 @@
     "nameEn": "IMGPrompt Data Gen",
     "appUrlZh": "https://tools.newzone.top/zh/data-parser/img-prompt",
     "appUrlEn": "https://tools.newzone.top/en/data-parser/img-prompt"
+  },
+  {
+    "key": "dataParserFlare",
+    "path": "data-parser/flare",
+    "group": "dataParser",
+    "nameZh": "Flare 书签转换",
+    "nameEn": "Flare Bookmark Converter",
+    "appUrlZh": "https://tools.newzone.top/zh/data-parser/flare",
+    "appUrlEn": "https://tools.newzone.top/en/data-parser/flare"
   }
 ]

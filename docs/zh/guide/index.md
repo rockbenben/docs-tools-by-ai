@@ -9,7 +9,7 @@ description: Tools By AI 是一套 AI 辅助开发的免费在线工具集，覆
 # Tools By AI
 
 :::tip 一句话介绍
-[Tools By AI](https://tools.newzone.top/zh) 是一套**完全免费、浏览器本地运行**的在线工具集，覆盖翻译、JSON 处理、文本清洗三大场景。所有数据在你的浏览器里完成处理——敏感内容不会上传到服务器。
+[Tools By AI](https://tools.newzone.top/zh) 是一套**完全免费、浏览器本地运行**的在线工具集，覆盖翻译、文本处理、JSON 处理与数据转换。所有数据在你的浏览器里完成处理——敏感内容不会上传到服务器。
 :::
 
 ## 工具一览
@@ -26,16 +26,16 @@ description: Tools By AI 是一套 AI 辅助开发的免费在线工具集，覆
 
 ### 📝 文本工具
 
-七款互补的纯文本处理工具，覆盖**格式转换 → 内容清洗 → 分段切片 → 合并拼接 → 差异核对 → 通用文本操作 → 表格批处理**。
+八款互补的纯文本处理工具，覆盖**格式转换 → 内容清洗 → 分段切片 → 合并拼接 → 差异核对 → 通用文本操作 → 表格批处理**。
 
 - [**中文转换**](./text/chinese-conversion.mdx) — 简繁体、台湾 / 香港地区词
-- [**小说处理**](./text/novel-processor.mdx) — 网文 TXT 排版、去广告、章节修复
+- [**小说排版整理**](./text/novel-processor.mdx) — 网文 TXT 排版、去广告、章节修复
 - [**文本分割**](./text/text-splitter.mdx) — 按符号 / 字数 / 段落切分
 - [**文本拼接**](./text/text-joiner.mdx) — 多列按模板合并成 CSV / SQL / JSON
 - [**格式批量生成**](./text/brace-expander.mdx) — 一行模板展开成完整清单，语法照抄 bash
 - [**文本对照**](./text/text-diff.mdx) — 双栏 diff，定位首处差异，导出 .patch
 - [**多功能文本处理**](./text/text-toolbox.mdx) — 正则匹配、去重、批量加前后缀、行操作
-- [**数据批处理**](https://tools.newzone.top/zh/data-batch) — Excel 表格去重、列提取、批量加前缀（暂无独立指南）
+- [**数据批处理**](https://tools.newzone.top/zh/data-batch) — 表格实时去重、按列提取、表格预览（暂无独立指南）
 
 [→ 进入文本工具集](./text/)
 
@@ -43,17 +43,27 @@ description: Tools By AI 是一套 AI 辅助开发的免费在线工具集，覆
 
 七款互补的 JSON 处理工具，覆盖**读取 → 改值 → 加字段 → 跨数据集**，全部基于 JSONPath。
 
-- [**JSON Value Extractor**](./json/json-value-extractor.mdx) — 读取：用 JSONPath 提取字段
+- [**JSON Value Extractor**](./json/json-value-extractor.mdx) — 读取：自动发现字段并提取，内置多种输出格式
 - [**JSON Node Edit**](./json/json-node-edit.mdx) — 改值：批量加前后缀、替换、覆盖
 - [**JSON Node Inserter**](./json/json-node-inserter.mdx) — 加字段：在指定节点后插入新字段
 - [**JSON Match & Update**](./json/json-match-update.mdx) — 跨集同步：按 ID 字段合并两份数据
 
 [→ 进入 JSON 工具集（共 7 款）](./json/)
 
+## 界面速览
+
+2026 年 11 月改版后，全站换成统一的 Craft Studio 界面，几个跨工具通用的入口值得先认识：
+
+- **首页仪表盘**：工具按翻译 / 文本处理 / JSON 处理 / 数据转换分组展示，可搜索、收藏常用工具，并显示最近使用记录
+- **顶部导航与快速跳转**：导航栏按分组收纳全部工具；按 `/` 或点搜索框可打开命令面板，直接搜工具名或格式（如 SRT、Markdown、JSON）
+- **统一工具页**：每个工具都是同一套结构——面包屑 + 标题与一句话说明 + 「使用说明」（回到本文档）+ 工作台 + 常见问题 + 相关工具
+- **整卡拖放上传**：把文件拖到上传区整张卡片上即可，支持多文件批量处理
+- **翻译工具的统一工作台**：三个翻译工具共用同一套「翻译服务设置」、本地翻译历史与耗时明细；切换工具不用重新配置引擎
+
 ## 三步上手
 
 1. **不需要注册**：所有工具都是免费 + 纯前端，打开就能用
-2. **不需要 API Key**（翻译工具）：默认走免费的 GTX 接口，想要高质量可在右上角填入 DeepSeek / Claude / GPT 的 Key
+2. **不需要 API Key**（翻译工具）：默认走免费的 GTX 接口，想要高质量可在工具页的「翻译服务设置」中切到 DeepSeek / Claude / GPT 等接口并填入密钥
 3. **数据不出本机**：API Key 和翻译缓存都只存在浏览器 localStorage / IndexedDB
 
 ---

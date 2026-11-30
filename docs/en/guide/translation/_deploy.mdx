@@ -1,6 +1,6 @@
 ## System Requirements
 
-- [Node.js 20.9](https://nodejs.org/) or later
+- [Node.js 24](https://nodejs.org/) or later (matching the project's `engines`)
 - Supports macOS, Windows (including WSL), and Linux
 
 ## Local Deployment
@@ -17,10 +17,10 @@ yarn dev
 # Build and Start
 yarn build && npx serve@latest out
 
-# Deploy for a Single Language
-yarn build:lang en
-yarn build:lang zh
-yarn build:lang zh-hant
+# Deploy for a Single Language (builds one UI language only)
+node scripts/buildWithLang.js en
+node scripts/buildWithLang.js zh
+node scripts/buildWithLang.js zh-hant
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.

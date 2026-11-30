@@ -23,7 +23,9 @@ The three tools share one translation engine and settings panel — your config 
 - **Local cache**: cached results return instantly, persist across refreshes, and sync across tabs
 - **Context-aware translation**: surrounding lines accompany each request, keeping flow and terminology consistent
 - **Failed-line retry**: when an LLM glitches, only the failed lines are reissued — no double-billing
-- **Privacy first**: API keys and all settings stay in your browser; nothing is uploaded to a server
+- **Review views**: Markdown's Preview / Compare / Source and JSON's Key-value / Compare let you fix translations block by block or row by row right after a run, with one-click reset
+- **Local translation history**: each tool records every real translation run locally for review, side-by-side / diff comparison, and JSON import/export ([feature guide](./info))
+- **Privacy first**: API keys and settings live only in your browser and travel only with requests to the service you chose; with the built-in or a self-hosted relay, the relay also receives the key and the text
 - **Command line too**: `yarn cli` runs the exact same pipeline as the web app across subtitles, Markdown and JSON ([CLI guide](./cli))
 
 ## Pick the Right Tool
@@ -33,7 +35,7 @@ The three tools share one translation engine and settings panel — your config 
 | YouTube / video subtitles   | Subtitle Translator       |
 | GitHub READMEs, tech blogs  | MD Translator             |
 | `i18n.json` / `locale.json` | JSON Translate            |
-| Any plain text              | MD Translator's Format Mode → "Ignore Formatting" |
+| Any plain text              | MD Translator's "Translation options → Ignore formatting" |
 
 ## Three Steps to Start
 

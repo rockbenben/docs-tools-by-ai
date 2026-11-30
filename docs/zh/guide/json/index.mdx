@@ -4,35 +4,41 @@ head:
   - - meta
     - property: og:title
       content: JSON 工具集 - 提取、编辑、排序、映射、同步 | Tools By AI
-description: 七款互补的 JSON 处理工具，覆盖提取、批量编辑、节点插入、排序分组、键值互换、字段映射、跨数据集同步。全部基于 JSONPath，浏览器本地运行，原文不上传服务器。
+description: 七款互补的 JSON 处理工具，覆盖提取、批量编辑、节点插入、排序分组、字段互换、字段映射、跨数据集同步。全部在浏览器本地运行，原文不上传服务器。
 ---
 
 # JSON 工具集
 
-七款互补的 JSON 处理工具，覆盖从**读取** → **改值** → **加字段** → **跨数据集**的全流程。全部基于 JSONPath，可链式配合使用。
+七款互补的 JSON 处理工具，覆盖从**读取** → **改值** → **加字段** → **跨数据集**的全流程，可在一个页面里接力使用。定位方式按工具而异：提取、编辑、映射用 JSONPath，插入、互换、匹配按字段名操作。
 
 ## 如何选择
 
 | 我要做…                           | 用这个                                                            |
 | --------------------------------- | ----------------------------------------------------------------- |
-| 从复杂 JSON 提取特定字段          | [**JSON Value Extractor**](./json-value-extractor.mdx)            |
-| 批量加前后缀 / 替换 / 覆盖值      | [**JSON Node Edit**](./json-node-edit.mdx)                        |
-| 在指定节点后插入新字段            | [**JSON Node Inserter**](./json-node-inserter.mdx)                |
-| 排序 JSON 数组（可按字段分组）    | [**JSON Sort & Classify**](./json-sort-classify.mdx)              |
+| 从复杂 JSON 自动发现并提取字段     | [**JSON Field Value Extractor**](./json-value-extractor.mdx)      |
+| 批量加前后缀 / 查找替换 / 整值覆盖 | [**JSON Node Bulk Edit**](./json-node-edit.mdx)                  |
+| 在指定节点后插入新字段            | [**JSON Node Bulk Insert**](./json-node-inserter.mdx)             |
+| 排序 JSON 数组（可按字段分组）    | [**JSON Sort & Group**](./json-sort-classify.mdx)                 |
 | 交换两个键的值                    | [**JSON Value Swapper**](./json-value-swapper.mdx)                |
-| 跨 JSON 字段拷贝 / 键映射重构     | [**JSON Value Transformer**](./json-value-transformer.mdx)        |
-| 按 ID 字段同步两份 JSON 数据集    | [**JSON Match & Update**](./json-match-update.mdx)                |
+| 跨 JSON 字段复制 / 键映射重构     | [**JSON Field Value Mapper**](./json-value-transformer.mdx)       |
+| 按 ID 字段同步两份 JSON 数据集    | [**JSON Match Update**](./json-match-update.mdx)                  |
 | 把 i18n JSON 翻译成多语言         | [JSON Translate](../translation/json-translate/index.mdx)（在翻译工具集里） |
 
 ## 共同能力
 
-- **浏览器本地处理**：JSON 解析、JSONPath 查询、所有编辑操作都在本地完成，原文不上传服务器
-- **JSONPath 通用语法**：`$..title`、`$.products[*].name`、嵌套路径如 `zh.name`，七个工具语法一致
-- **大文件友好**：超大 JSON 直接拖文件进上传区，不必粘进文本框，几十 MB 也不卡浏览器
-- **链式使用**：先用 Extractor 取出关心的字段，再用 Node Edit 批量改，最后用 Sort & Classify 重排——一条流水线下来无需写脚本
+- **浏览器本地处理**：JSON 解析、字段定位、所有编辑操作都在本地完成，原文不上传服务器
+- **统一的输入/输出面板**：输入区支持粘贴或整卡拖入 `.json` / `.txt` 文件，右上角有 `上传文件`、`清空`；结果区提供 `复制` 和 `导出`，多数工具还支持 `复制节点`（去掉最外层 `{}` / `[]`）
+- **宽松解析**：兼容 JSON5 写法（注释、尾逗号、单引号、未加引号的键名）；缺少外层 `{}` / `[]` 的片段也会自动尝试包裹
+- **路径与字段校验**：路径写错、字段不存在会给出具体提示；部分命中时照常输出有效结果并列出无效路径
+- **数字精度提醒**：超过 JavaScript 安全整数范围的整数（如雪花 ID）解析后可能失真，字符串形式的 ID 不受影响；部分工具会在处理前给出提示
+- **链式使用**：先用 Extractor 取出关心的字段，再用 Node Bulk Edit 批量改，最后用 Sort & Group 重排——一条流水线下来无需写脚本
+
+:::tip 多数工具是四段式
+「输入区 → 配置选项 → 开始处理 → 结果」；字段值提取已改为实时工作台——选好字段与输出格式，结果即改即出，无需点开始。输入区可以整卡拖放文件，结果区统一提供复制与导出。
+:::
 
 ## 典型组合
 
-- **i18n 字典清洗**：Value Extractor 抽出所有 `title` 字段 → 翻译/审校 → Node Edit 覆盖回去
-- **产品库重排**：Sort & Classify 按品类分组 + 价格降序 → Node Edit 批量加促销前缀
-- **数据集同步**：从主数据库导出 JSON A、从 CRM 导出 JSON B → Match & Update 按 ID 把 B 的最新字段同步到 A
+- **i18n 字典清洗**：Value Extractor 抽出所有 `title` 字段 → 翻译/审校 → Node Bulk Edit 覆盖回去
+- **产品库重排**：Sort & Group 按品类分组 + 价格降序 → Node Bulk Edit 批量加促销前缀
+- **数据集同步**：从主数据库导出 JSON A、从 CRM 导出 JSON B → Match Update 按 ID 把 B 的最新字段同步到 A

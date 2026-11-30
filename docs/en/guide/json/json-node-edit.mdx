@@ -1,119 +1,113 @@
 ---
-title: JSON Node Edit Guide
+title: JSON Node Bulk Edit Guide
 head:
   - - meta
     - property: og:title
-      content: JSON Node Editor - Batch Find, Replace & Modify Node Values | Tools By AI
-description: Need to bulk edit JSON nodes? This tool finds nodes via JSONPath and lets you add prefixes, find/replace text, or directly replace values to simplify data processing.
+      content: JSON Node Bulk Edit - Multi-path Targeting, Find-Replace & Prefixes | Tools By AI
+description: Need to bulk edit JSON nodes? This tool targets multiple nodes with JSONPath and supports prefix/suffix, find-replace, full-value overwrite, capitalization, and language-code-to-name replacement.
 appUrl: https://tools.newzone.top/en/json-node-edit
-appName: JSON Node Edit
+appName: JSON Node Bulk Edit
 image: https://docs.newzone.top/img/json-node-edit-en.webp
 howto:
-  name: How to batch-edit JSON nodes with JSON Node Edit
+  name: How to bulk-edit JSON nodes with JSON Node Bulk Edit
   steps:
     - name: Paste or upload your JSON data
-      text: Paste JSON data into the input box, or drag in a JSON / TXT file.
-    - name: Specify JSONPath
-      text: Enter node path(s) in the "🔍 JSONPaths" field (e.g. `title`, `zh.title,en.title` — comma-separated for multiple).
-    - name: Pick an operation
-      text: Add Prefix / Add Suffix / Find Text / Replace Node Value — pick what you need.
+      text: Paste JSON data into the input area, or drag in a .json / .txt file.
+    - name: Specify JSON paths
+      text: Enter node paths in the "JSON paths" field (e.g. title, zh.title,en.title — comma-separated for multiple).
+    - name: Pick operations
+      text: Add prefix / add suffix / find and replace / replace node value as needed; "Advanced settings" also has capitalize first letter and language code → name.
     - name: Start processing
-      text: Click "Start Processing". All matching nodes get edited at once.
+      text: Click "Start processing". Matching string nodes are rewritten in one pass; invalid paths are reported separately.
 faq:
   - q: How do I edit multiple JSON nodes at different locations at once?
     a: >-
-      Separate multiple paths with commas in the "🔍 JSONPaths" field, e.g. `title,description` or
-      `zh.name,en.name`. Both nested key access (like `zh.title`) and standard JSONPath syntax are
-      supported, so every matching node is rewritten in a single pass.
-  - q: Can I combine the three edit operations (prefix/suffix, find/replace, direct replace)?
+      Separate multiple paths with commas in the "JSON paths" field (English or Chinese commas both work), e.g. `title,description`
+      or `zh.name,en.name`. Commas inside brackets belong to the same path (e.g. `tags[0,2]`) and are not split. Bare field names
+      match recursively at any depth; paths starting with `$` are treated as absolute.
+  - q: Can I combine the editing operations?
     a: >-
-      Prefix/suffix and find/replace stack together. But "Replace Node Value" is exclusive —
-      once enabled, the entire node value is overwritten and the other two operations are ignored.
-      Common usage: combine prefix/suffix + find/replace, or use direct replace alone.
+      Yes, with a fixed precedence: once "Replace node value" is filled, it overwrites the whole node value and find-replace and
+      prefixes are ignored. Otherwise the tool applies "find text → replace text" (or language code → name when enabled), then
+      prefix/suffix, and finally capitalize first letter.
+  - q: Are numbers, booleans, or objects modified too?
+    a: >-
+      No. Only string nodes are edited — numbers, booleans, objects, and arrays keep their original types. If every matching node is
+      non-string, the tool says "Matched nodes are not string values; nothing was modified" instead of silently flattening values to strings.
   - q: How do I auto-replace text with the matching language name in multilingual JSON?
     a: >-
-      Toggle "Language code → name". The tool reads the language code in the node path (zh, en,
-      ja, ko, es, fr, de, it, ru, pt, hi, ar, bn — 13 codes supported) and replaces the contents of
-      "Find Text" with the corresponding language name (`en` → `English`), so you don't have to configure
-      13 separate find/replace rules. Two conditions: the code must be a **whole path segment**
-      (`$['hi']['title']` matches `hi`, while the `es` inside `description` is not mistaken for Spanish),
-      and the toggle does nothing while "Find Text" is empty.
+      Toggle "Language code → name". The tool reads the language code in the node path (zh, en, ja, ko, es, fr, de, it, ru, pt, hi, ar, bn, …)
+      and replaces the contents of "Find text" with the corresponding language name (`en` → `English`). Two conditions: the code must be
+      a **whole path segment** (`$['hi']['title']` matches `hi`, while the `es` inside `description` is not mistaken for Spanish),
+      and the toggle does nothing while "Find text" is empty.
+  - q: What happens if a path is wrong or only some paths match?
+    a: >-
+      Invalid paths are collected into one "invalid path or key" warning, while matching nodes are still rewritten and the result is
+      shown. If no path is valid, nothing is output. Clicking "Start processing" with empty paths also gets a warning rather than silence.
   - q: Will it lag on very large JSON files?
     a: >-
-      For big files, drag them into the upload area instead of pasting into the text box — noticeably
-      smoother. All processing runs locally in your browser — files are never uploaded, and tens of
-      megabytes work fine.
+      For big files, drag them into the upload area instead of pasting into the text box; all processing runs locally in your browser —
+      content is never uploaded.
   - q: After editing, how do I translate the JSON into multiple languages?
     a: >-
-      Use [JSON Translate](../translation/json-translate/index.mdx) — it supports every translation endpoint,
-      JSONPath targeting, and i18n aggregation mode. To copy one field's value into another (for
-      multilingual templating), use [JSON Value Transformer](./json-value-transformer.mdx) with preset
-      mappings. All three tools share JSONPath semantics for a smooth pipeline.
+      Use [JSON Translate](../translation/json-translate/index.mdx) — it supports JSONPath node targeting and i18n merge mode. To copy one
+      field's value into another existing field (for multilingual templating), use [JSON Field Value Mapper](./json-value-transformer.mdx)
+      with its preset template.
 ---
 
-# JSON Node Edit Tool
+# JSON Node Bulk Edit
 
-[JSON Node Edit Tool](https://tools.newzone.top/en/json-node-edit) allows you to batch find specific nodes in JSON data and perform editing operations on their values. You can add prefixes, suffixes, replace text, directly replace entire node values, or perform multilingual replacements and other advanced operations.
+[JSON Node Bulk Edit](https://tools.newzone.top/en/json-node-edit) targets JSON nodes by path and applies bulk operations to their string values — add prefixes/suffixes, find-replace, or overwrite — a good fit for i18n copy cleanup and field rewrites.
 
-![JSON Node Edit Interface](/img/json-node-edit-en.webp 'JSON Node Edit Interface')
+![JSON Node Bulk Edit Interface](/img/json-node-edit-en.webp 'JSON Node Bulk Edit Interface')
 
 :::tip 30-second quickstart
 
 1. Paste or upload your JSON data
-2. Enter node path(s) in **🔍 JSONPaths** (e.g. `title`, `zh.title,en.title` — comma-separated)
-3. Pick an operation: **Add Prefix** / **Add Suffix** / **Find Text** / **Replace Node Value**
-4. Click **Start processing** — all matching nodes get edited at once
+2. Enter node paths in **JSON paths** (e.g. `title`, `zh.title,en.title` — comma-separated)
+3. Fill in operations: **Add prefix** / **Add suffix** / **Find text → Replace text** / **Replace node value**
+4. Click **Start processing** — matching string nodes are rewritten at once
 
 :::
 
-## Features Overview
+## Configuration
 
-- **Batch Editing**: Simultaneously find and edit multiple JSON nodes (separated by commas)
-- **Complex Paths**: Support for nested key access (e.g., `zh.title`) and JSONPath syntax
-- **Multiple Operations**: Add prefix/suffix, find and replace, directly replace node values
-- **Multilingual Support**: Automatically recognize language codes and replace with corresponding language names
-- **Capitalize First Letter**: Optionally capitalize the first letter of node values
-- **File Operations**: Support for file upload, download, and clipboard copying
+| Setting | What it does |
+| --- | --- |
+| JSON paths | Node paths to edit, comma-separated; commas inside brackets belong to the same path |
+| Add prefix / Add suffix | Append text before/after matching values |
+| Find text / Replace text | Replace text inside matching values |
+| Replace node value | Overwrite the whole node value with a fixed value; when filled, find-replace and prefixes are ignored |
+| Capitalize first letter | Advanced setting; upper-cases the first letter (only for strings starting with a lowercase letter) |
+| Language code → name | Advanced setting; turns the language code in the path (zh, en, ja…) into the language name, replacing the "Find text" contents |
 
-## How to Use
+Path syntax:
 
-### 1. Input JSON Data
+- **Bare field names** are recursive: `title` equals `$..title` and matches the field at any depth
+- **Paths starting with `$`** are absolute: `$.products[*].name`, `$.products[0].name`
+- Separate multiple paths with commas (English or Chinese); existing field paths are suggested as you type
+- Numeric keys are distinguished between object properties and array indexes; malformed or missing paths are reported as invalid
 
-- Paste JSON data into the left text box, or
-- Use the drag-and-drop area to upload JSON or TXT files
+## Order of operations
 
-### 2. Specify JSONPath
+1. If "Replace node value" is filled: it overwrites the whole value and nothing else applies
+2. Otherwise "language code → name" (when enabled) or "find text → replace text" runs first
+3. Then prefix and suffix are added
+4. Finally "Capitalize first letter" is applied
 
-- Enter the node paths you want to find in the "🔍 JSONPaths" input field
-- Separate multiple paths with commas, e.g., `title,description` or `zh.name,en.name`
+:::warning Strings only
+Numbers, booleans, objects, and arrays are left untouched, so types are preserved. If every matching node is non-string, the tool says "Matched nodes are not string values; nothing was modified"; when only some paths are invalid, valid nodes are still rewritten and the invalid paths are listed in one warning.
+:::
 
-### 3. Configure Editing Operations
+:::warning Number precision
+JSON numbers are parsed as floating point in the browser; integers beyond the safe range (18-digit snowflake IDs, for example) may lose precision in the output. The tool warns before processing — keep such IDs as strings when exactness matters.
+:::
 
-You can choose one or more of the following operations:
+## Results
 
-- **Add Prefix/Suffix**: Add specific text before/after the node value
-- **Find and Replace**: Search for specific text within node values and replace it with new text
-- **Direct Value Replacement**: Replace the entire node value with a specified new value
+- The result panel offers `Copy`, `Copy node` (strips the outer `{}` / `[]`), and `Export` (JSON file)
+- The output keeps the original JSON structure and indentation
 
-### 4. Advanced Settings
+## Supported language codes
 
-- **Capitalize First Letter**: Automatically capitalize the first letter of node values (only applies to strings that begin with lowercase letters)
-- **Language code → name**: reads the language code from the node path (e.g. zh, en, ja) and automatically replace search text with corresponding language names
-- **Large-file friendly**: upload large JSON instead of pasting it, avoiding a huge textarea render
-
-### 5. Execute and View Results
-
-- Click the "Start Processing" button to apply edits
-- Processed JSON data will display on the right side
-- Use the "Copy", "Copy Node", or "Export File" buttons to save results
-
-## Tips and Tricks
-
-- When processing multilingual JSON, enable "Language code → name" to automatically replace specified text with language names corresponding to the path
-- Use "Replace Node Value" to completely replace found node values, ignoring other editing operations
-- Upload the file instead of pasting when processing large JSON — the page stays responsive
-- Use commas to separate multiple JSONPaths to edit nodes in different locations simultaneously
-
-## Supported Language Codes
-
-The tool supports the following language codes in multilingual replacement mode: Chinese (zh), English (en), Japanese (ja), Korean (ko), Spanish (es), French (fr), German (de), Italian (it), Russian (ru), Portuguese (pt), Hindi (hi), Arabic (ar), Bengali (bn).
+"Language code → name" recognizes the language codes zh, en, ja, ko, es, fr, de, it, ru, pt, hi, ar, bn in node paths.

@@ -1,53 +1,52 @@
 ---
-title: JSON Sort & Classify Guide
+title: JSON Sort & Group Guide
 head:
   - - meta
     - property: og:title
-      content: JSON Sort & Group Tool - Custom Sort and Grouping | Tools By AI
-description: Reorder messy JSON arrays. Custom order, numeric asc/desc, with an optional group field that reuses the same sort strategy inside each bucket.
+      content: JSON Sort & Group - Custom Order, Numeric Sort, Field Grouping | Tools By AI
+description: Reorder JSON arrays. Custom order, numeric ascending/descending, plus an optional group field that reuses the same sort strategy inside each bucket.
 appUrl: https://tools.newzone.top/en/json-sort-classify
-appName: JSON Sort & Classify
+appName: JSON Sort & Group
 image: https://docs.newzone.top/img/json-sort-classify-en.webp
 howto:
   name: How to reorder JSON arrays with JSON Sort & Group
   steps:
     - name: Paste or upload your JSON array
-      text: Paste a JSON array into the input box, or drag in a file.
-    - name: Pick a sort method
-      text: Custom Order / Numeric Asc / Numeric Desc — pick one.
+      text: Paste a JSON array into the input area, or drag in a .json / .txt file.
+    - name: Pick a sort type
+      text: Custom order / numeric ascending / numeric descending — pick one.
     - name: Set the sort field
-      text: Specify which key to sort by (e.g. `name`, `price`).
+      text: Specify which field to sort by (e.g. name, price); nested paths are supported.
     - name: Configure grouping (optional)
-      text: Fill in the "Group field" to bucket items first; leave empty to sort the whole array.
+      text: Fill in "Group field" to bucket items first; the sort type and field then apply within each group. Leave it empty to sort the whole array.
     - name: Process
-      text: Click Process. The array gets reshuffled per your rules, ready to export.
+      text: Click "Sort" (the button becomes "Group" when a group field is set). The array is reshuffled per your rules and ready to export.
 faq:
-  - q: When should I pick Custom Order vs Numeric Asc/Desc?
+  - q: When should I pick Custom order vs Numeric ascending/descending?
     a: >-
-      For numeric fields (price, score, count), pick Numeric Asc/Desc to sort by value. For string
-      fields (name, type, status) where you want a specific order, pick Custom Order and write the
-      desired sequence line-by-line in the textbox — values not listed keep their first-appearance
-      order rather than getting dropped.
+      For numeric fields (price, score, count), pick numeric ascending/descending to sort by value — values with thousands separators or
+      currency symbols (`1,234`, `$5`) are recognized too. For string fields where you want a specific order, pick Custom order and write
+      the desired sequence line-by-line under "Sort order"; values not listed keep their first-appearance order. With numeric sorting,
+      missing or unparseable values always go last, in both directions.
   - q: How do the "Group field" and "Sort field" interact?
     a: >-
-      Group field is optional: leave empty to sort the whole array once; fill it and items get
-      bucketed by that field (buckets ordered by first appearance), then the same sort strategy runs
-      inside each bucket. Common pattern: Group field = `type`, Sort = Numeric Asc, Sort field =
+      Group field is optional: leave it empty to sort the whole array once (the button reads "Sort"). Fill it and the tool switches to
+      "Group": items are bucketed by that field (buckets ordered by first appearance), then each bucket is sorted by "Within-group sort"
+      and "Within-group sort field". Common pattern: group field `type`, within-group sort = numeric ascending, within-group sort field
       `price` gives you "items grouped by category, each category ordered cheap to expensive".
   - q: How do I group without changing in-group order?
     a: >-
-      Group field = your category key; Sort strategy = Custom Order with an empty list in the textbox.
-      The tool buckets items but keeps their original order inside each group. This applies the rule
-      "Custom Order + empty list = preserve first-appearance order".
+      Group field = your category key; sort type = Custom order with an empty "Sort order" list. The tool buckets items but keeps their
+      original order inside each group — the "Custom order + empty list = preserve first-appearance order" rule.
   - q: Does the sort field support nested paths?
     a: >-
-      Yes. All field inputs accept JSONPath nested paths like `zh.name` or `stats.score`. The tool
-      reads the value at that path and uses it for sorting. If you only need a few fields from a big
-      JSON, use [JSON Value Extractor](./json-value-extractor.mdx) first to slim it down.
+      Yes. Field inputs accept nested paths relative to each record, such as `zh.name` or `stats.score`; current JSON field paths are
+      suggested as you type. If you only need a few fields from a big JSON, use [JSON Field Value Extractor](./json-value-extractor.mdx)
+      first to slim it down.
   - q: After sorting, how do I batch-edit those entries?
     a: >-
-      Use [JSON Node Edit](./json-node-edit.mdx) for JSONPath-based bulk prefix/suffix, find/replace,
-      or direct overwrite. All JSON tools process data locally in your browser — nothing is uploaded.
+      Use [JSON Node Bulk Edit](./json-node-edit.mdx) for bulk prefix/suffix, find-replace, or full-value overwrite. All JSON tools process
+      data locally in your browser — nothing is uploaded.
 ---
 
 # JSON Sort & Group
@@ -59,10 +58,10 @@ faq:
 :::tip 30-second quickstart
 
 1. Paste or upload your JSON array
-2. Pick a **sort method** (Custom Order / Numeric Asc / Numeric Desc)
-3. Fill in the **sort field** (which key to sort by, e.g. `name`, `price`)
-4. **Group field** is optional — fill to bucket first, leave empty to sort the whole array
-5. Click **Process** — array reshuffled per your rules
+2. Pick a **sort type** (Custom order / Numeric ascending / Numeric descending)
+3. Fill in the **sort field** (which field to sort by, e.g. `name`, `price`)
+4. **Group field** is optional — fill it to bucket first and sort within each group; the button then reads **Group**
+5. Click **Sort** / **Group** — the array is reshuffled per your rules
 
 :::
 
@@ -70,16 +69,20 @@ faq:
 
 **Group field (optional)**
 
-- Empty: sorts the whole array once
-- Filled: buckets items by this field (buckets ordered by first appearance), then sorts inside each bucket
+- Empty: sorts the whole array once, and the button reads "Sort"
+- Filled: buckets items by this field (buckets ordered by first appearance), then sorts inside each bucket; the button reads "Group"
 
-**Sort strategy + sort field** always apply, whether or not you grouped. Three strategies:
+**Sort type + sort field** always apply, whether or not you grouped. Three types:
 
-| Strategy | What it does |
+| Type | What it does |
 | --- | --- |
-| Custom order | Write the desired order line-by-line in the textbox. **Values not in the list — and an empty list — keep their first-appearance order** |
-| Numeric asc | Smallest to largest by the sort field |
-| Numeric desc | Largest to smallest by the sort field |
+| Custom order | Write the desired order line-by-line under "Sort order". **Values not in the list — and an empty list — keep their first-appearance order** |
+| Numeric ascending | Smallest to largest by the sort field; missing or unparseable values go last |
+| Numeric descending | Largest to smallest by the sort field; missing or unparseable values also go last |
+
+:::tip Within-group sorting
+With a group field set, the labels change to "Within-group sort" and "Within-group sort field" — same three types and the same field input, just scoped to each bucket.
+:::
 
 ## Example 1: single-field custom order
 
@@ -90,9 +93,9 @@ faq:
 To show them as "Banana, Apple, Orange":
 
 - Group field: leave empty
-- Sort strategy: Custom order
+- Sort type: Custom order
 - Sort field: `name`
-- Custom order:
+- Sort order:
 
 ```
 Banana
@@ -114,19 +117,20 @@ Orange
 Group by `type`, then sort each group by `price` ascending:
 
 - Group field: `type`
-- Sort strategy: Numeric asc
-- Sort field: `price`
+- Within-group sort: Numeric ascending
+- Within-group sort field: `price`
 
 Result: Fruit comes first (it appeared first), its items ordered by price asc; then all Drink items, also asc.
 
 ## Three common patterns
 
-- **Group only, preserve original within groups**: Group field = category key; strategy = Custom order with an empty list.
-- **Group then sort by another field**: Group field = category key; strategy = Numeric asc/desc, sort field = numeric key.
-- **Custom order across the whole array**: Leave group field empty; strategy = Custom order with the full list.
+- **Group only, preserve original within groups**: Group field = category key; sort type = Custom order with an empty list.
+- **Group then sort by another field**: Group field = category key; within-group sort = numeric ascending/descending, within-group sort field = numeric key.
+- **Custom order across the whole array**: Leave group field empty; sort type = Custom order with the full list under "Sort order".
 
 ## Other features
 
-- **File upload**: Drag and drop a JSON file instead of pasting.
-- **JSONPath**: Field inputs accept nested paths (e.g. `zh.name`).
-- **Export**: Copy or download the result.
+- **Input**: drag and drop a `.json` / `.txt` file, or paste JSON
+- **Field suggestions**: group and sort field inputs suggest field paths from the current JSON
+- **Export**: copy, copy node, or download the JSON result
+- **Number precision**: JSON numbers are parsed as floating point; integers beyond the safe range may lose precision in the output, and the tool warns beforehand

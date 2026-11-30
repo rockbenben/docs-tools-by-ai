@@ -9,7 +9,7 @@ description: Tools By AI is a suite of free, AI-assisted online tools covering s
 # Tools By AI
 
 :::tip One-line summary
-[Tools By AI](https://tools.newzone.top/en) is a **completely free, browser-local** suite of online tools covering translation, JSON processing, and text cleanup. All data stays in your browser — sensitive content never gets uploaded to a server.
+[Tools By AI](https://tools.newzone.top/en) is a **completely free, browser-local** suite of online tools covering translation, text processing, JSON processing, and data conversion. All data stays in your browser — sensitive content never gets uploaded to a server.
 :::
 
 ## Tool Overview
@@ -26,16 +26,16 @@ Three format-specific translators (subtitle, Markdown, JSON i18n) sharing one en
 
 ### 📝 Text Tools
 
-Seven complementary text utilities covering **format conversion → content cleanup → chunking → joining → diffing → general-purpose ops → spreadsheet batch processing**.
+Eight complementary text utilities covering **format conversion → content cleanup → chunking → joining → diffing → general-purpose ops → spreadsheet batch processing**.
 
 - [**Chinese Conversion**](./text/chinese-conversion.mdx) — Simplified ↔ Traditional, regional variants
-- [**Novel Processor**](./text/novel-processor.mdx) — web-novel TXT formatting, ad removal, chapter fixes
+- [**Chinese Novel Formatter**](./text/novel-processor.mdx) — web-novel TXT formatting, ad removal, chapter fixes
 - [**Text Splitter**](./text/text-splitter.mdx) — split by symbol / chars / paragraphs
 - [**Text Joiner**](./text/text-joiner.mdx) — merge columns by template into CSV / SQL / JSON
 - [**Brace Expander**](./text/brace-expander.mdx) — expand one template into a full list, bash syntax
 - [**Text Diff**](./text/text-diff.mdx) — two-pane diff, first-difference locator, .patch export
 - [**Multi-Function Text Processor**](./text/text-toolbox.mdx) — regex match, dedupe, batch prefix/suffix, line ops
-- [**Data Batch**](https://tools.newzone.top/en/data-batch) — spreadsheet dedupe, column extraction, batch prefixes (no dedicated guide yet)
+- [**Data Batch**](https://tools.newzone.top/en/data-batch) — live spreadsheet dedupe, column extraction, table preview (no dedicated guide yet)
 
 [→ Enter Text Tools](./text/)
 
@@ -43,17 +43,27 @@ Seven complementary text utilities covering **format conversion → content clea
 
 Seven complementary JSON tools covering **read → edit → add → cross-dataset sync**, all JSONPath-based.
 
-- [**JSON Value Extractor**](./json/json-value-extractor.mdx) — read: pull fields via JSONPath
+- [**JSON Value Extractor**](./json/json-value-extractor.mdx) — read: auto-discover and extract fields with multiple output formats
 - [**JSON Node Edit**](./json/json-node-edit.mdx) — edit: batch prefix/suffix, replace, overwrite
 - [**JSON Node Inserter**](./json/json-node-inserter.mdx) — add: insert fields after a target node
 - [**JSON Match & Update**](./json/json-match-update.mdx) — sync: merge values across datasets by ID
 
 [→ Enter JSON Tools (all 7)](./json/)
 
+## A quick tour of the interface
+
+The November 2026 redesign gave every tool the same Craft Studio shell. A few cross-cutting entry points are worth knowing before you dive in:
+
+- **Home dashboard**: tools are grouped by translation / text / JSON / data conversion, with search, pinned favorites, and a recently-used list
+- **Top navigation and quick jump**: the nav bar groups every tool; press `/` or click the search box to open the command palette and jump straight to a tool or a file format (SRT, Markdown, JSON, …)
+- **Consistent tool pages**: breadcrumb + title and one-line description + a "User guide" link back to these docs + the workbench + FAQ + related tools
+- **Drop anywhere on the upload card**: drop files onto the whole upload card, including multiple files for batch runs
+- **One shared workbench for translators**: all three translation tools share the same **Translation service settings**, local translation history, and timing details — configure the engine once
+
 ## Three Steps to Start
 
 1. **No signup**: every tool is free and runs purely client-side — just open and use
-2. **No API key needed** (for translation): the default free GTX engine works out of the box; switch to DeepSeek / Claude / GPT in the top-right settings when you want higher quality
+2. **No API key needed** (for translation): the default free GTX engine works out of the box; open **Translation service settings** on the tool page to switch to DeepSeek / Claude / GPT and add your key when you want higher quality
 3. **Data stays on your machine**: API keys and translation cache live only in your browser's localStorage / IndexedDB
 
 ---

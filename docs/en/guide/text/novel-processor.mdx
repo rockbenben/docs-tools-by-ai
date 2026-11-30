@@ -1,40 +1,40 @@
 ---
-title: Novel Processor Guide
+title: Chinese Novel Formatter Guide
 head:
   - - meta
     - property: og:title
-      content: Novel Processor - Batch Repair Web-Novel Layout, Trad/Simp Conversion, Chapter Reorder | Tools By AI
+      content: Chinese Novel Formatter - Batch Repair Web-Novel Layout, Trad/Simp Conversion, Chapter Reorder | Tools By AI
 description: Web novel layout messy and full of ads? One-click fix for line breaks, chapter titles, Trad/Simp conversion, ad removal — plus chapter reorder and custom replacement rules. Batch processing, runs locally in your browser.
 image: https://docs.newzone.top/img/novel-processor-en.webp
 howto:
-  name: How to clean up web novels with Novel Processor
+  name: How to clean up web novels with Chinese Novel Formatter
   steps:
     - name: Import the novel TXT
-      text: Paste text or upload a TXT file (no size limit — handles 3M-character mega-novels fine).
+      text: Paste text or upload a TXT file; batch mode accepts a whole collection at once. Right after upload, pre-check tags show detected chapters, out-of-order chapters, and garbled characters; switch a file's encoding if the text looks wrong.
     - name: Configure repair rules
-      text: Toggle the rules you need — smart line break, chapter split, paragraph indent, dedupe lines, Trad/Simp conversion, junk filter. Rules are independent and stackable.
+      text: Toggle what you need — Paragraph layout (smart line break, first-line indent, long-paragraph split, trim spaces), Chapter handling (chapter titles on their own line, merge duplicate titles, remove duplicate lines), and Advanced settings (trailing digits, special start text, content filter). Rules are independent and stackable.
     - name: Export reader-ready TXT
-      text: Export the cleaned TXT and send via Kindle push email, or import into WeChat Read, iReader, Moon Reader. Chapter Split enables Kindle's auto-generated TOC.
+      text: The result is auto-copied and shown in the result card; export it and send via Kindle push email, or import into WeChat Read, iReader, Moon Reader. Chapter title splitting enables Kindle's auto-generated TOC.
 faq:
   - q: What common novel-format issues does it fix?
-    a: Smart line break (re-merge broken lines), paragraph indent, chapter title formatting, full-width → half-width, Trad/Simp conversion, ad/downloader watermark cleanup, line-end digit stripping, adjacent duplicate-line removal. Every step is an independent toggle inside the three collapsible config sections on the right.
-  - q: What's the difference between "Chapter Split" and "Chapter Reorder" buttons?
-    a: '"Chapter Split" only breaks inline-written chapter titles onto their own lines — a lightweight pre-processing pass that leaves everything else untouched. "Chapter Reorder" sorts the entire novel by the numeric chapter index extracted from each title (第十二章, Chapter 5, etc.), useful for downloads with scrambled chapter order.'
-  - q: How do "Content Filter" and "Protect long lines" work together?
-    a: Content Filter accepts comma-separated keywords (e.g. `channel,downloader,group`) — every line containing any of them is removed. To avoid wiping legitimate text, set Filter Threshold to N → lines longer than N characters are exempt (kept even if they match a keyword). 0 disables the exemption. This lets you clean short watermark lines while preserving long body paragraphs.
-  - q: What's the "Custom Replacement Rules" and is it related to the Chinese Converter?
-    a: Yes — both tools share the same custom replacement rules (same localStorage key). It defines terms that should NOT be converted during Trad/Simp transformation. It only applies when Trad/Simp conversion is actually enabled in Advanced Settings (set to t2s or s2t). When set to "None", the panel shows a "rules inactive" hint.
+    a: Smart line break (re-merge broken lines), first-line indent, long-paragraph split, trimming spaces, chapter titles on their own line, merging duplicate chapter titles, removing adjacent duplicate lines, stripping trailing digits, content filtering, and Trad/Simp conversion. Every step is an independent toggle in the three collapsible sections on the right and the Custom replacements card.
+  - q: What's the difference between "Chapter split" and "Chapter reorder" buttons?
+    a: '"Chapter split" only breaks inline-written chapter titles onto their own lines — a lightweight pre-processing pass that leaves everything else untouched. "Chapter reorder" sorts the entire novel by the numeric chapter index extracted from each title (第十二章, Chapter 5, etc.), useful for downloads with scrambled chapter order. Both shortcuts work on a single text only, so they are disabled in batch mode or with an empty input.'
+  - q: How do "Content filter" and "Protect long lines" work together?
+    a: Content filter accepts comma-separated keywords (e.g. `channel,downloader,group`) — every line containing any of them is removed. To avoid wiping legitimate text, set Protect long lines to N → lines longer than N characters are exempt (kept even if they match a keyword). 0 disables the exemption. This lets you clean short watermark lines while preserving long body paragraphs.
+  - q: What's "Custom replacements" and is it related to the Chinese Converter?
+    a: Yes — both tools share the same custom replacement rules (same localStorage key). It defines terms that should NOT be converted. Switch **Simplified/Traditional** to Traditional ➔ Simplified or Simplified ➔ Traditional in the Custom replacements card (bottom right) to apply it; when set to None, the card shows a "rules inactive" hint.
   - q: Is anything uploaded to a server?
     a: No. The entire pipeline runs in your browser — files never leave your machine.
 appUrl: https://tools.newzone.top/en/novel-processor
-appName: Novel Processor
+appName: Chinese Novel Formatter
 ---
 
-# Novel Processor
+# Chinese Novel Formatter
 
-[Novel Processor](https://tools.newzone.top/en/novel-processor) is a one-stop cleanup tool built for web novels, e-books, and other long-form text. It auto-repairs formatting issues, strips ads, normalizes chapter titles, reorders by chapter index, and optionally does Trad/Simp conversion — turning chaotic novel text into something clean and readable.
+[Chinese Novel Formatter](https://tools.newzone.top/en/novel-processor) is a one-stop cleanup tool built for web novels, e-books, and other long-form text. It auto-repairs formatting issues, strips ads, normalizes chapter titles, reorders by chapter index, and optionally does Trad/Simp conversion — turning chaotic novel text into something clean and readable.
 
-![Novel Processor interface](/img/novel-processor-en.webp 'Novel Processor interface')
+![Chinese Novel Formatter interface](/img/novel-processor-en.webp 'Chinese Novel Formatter interface')
 
 ## What problems does it solve?
 
@@ -48,115 +48,117 @@ Typical pain points with downloaded novels:
 
 ## Page layout
 
-Two columns:
+Two columns (roughly 14 : 10 on wide screens):
 
-- **Left**: file upload + text input + three primary action buttons + result card
-- **Right**: three-section configuration Collapse + Custom Replacement Rules panel
+- **Left**: input area (upload + text box), the **Start processing** button, Chapter split / Chapter reorder shortcuts, batch progress and the result card
+- **Right**: a **Configuration** card (Paragraph layout / Chapter handling / Advanced settings collapsible sections, with Reset defaults at the top right) and a **Custom replacements** card (Trad/Simp conversion plus rule management)
 
 ## Left column: input & actions
 
 ### File upload
 
-- Drag-and-drop or click; supports TXT, MD, and other text formats
-- Multi-file mode by default — drop an entire novel collection at once
-- In Single-File Mode (toggle in Advanced Settings), uploading a new file replaces the current one
+- Drag-and-drop or click; supports TXT, MD, and other text formats; batch mode accepts an entire novel collection
+- Each file can pick its own encoding: Auto-detect / UTF-8 / GBK (GB18030) / Big5 / UTF-16LE / UTF-16BE / Shift_JIS / EUC-KR. If you have edited the text in single-file mode, switching encoding asks for confirmation first
+- Pre-check tags appear under the input after upload: chapters detected / no chapter headings detected; "Chapters appear out of order" when the chapter order is inconsistent; "Garbled characters detected — try switching file encoding" when replacement characters appear
+- In Single-File Mode, uploading a new file replaces the current one
 
 ### Three primary action buttons
 
 | Button             | Behavior                                                                                            |
 | ------------------ | --------------------------------------------------------------------------------------------------- |
-| **Start Process**  | Run the full pipeline: applies every checked option from the right-side config in order             |
-| **Chapter Split**  | Just one thing — split inline-concatenated chapter titles onto their own lines, nothing else        |
-| **Chapter Reorder**| Extract chapter index from each title (第十二章, Chapter 5, 第三卷 第四章, …) and re-sort the whole book. Untitled chapters go last |
+| **Start processing** | Run the full pipeline: applies every checked option from the right-side config in order           |
+| **Chapter split**  | Just one thing — split inline-concatenated chapter titles onto their own lines, nothing else        |
+| **Chapter reorder**| Extract chapter index from each title (第十二章, Chapter 5, 第三卷 第四章, …) and re-sort the whole book. Untitled chapters go last |
 
-When done, the result is auto-copied to clipboard and shown in the result card.
+Chapter split and Chapter reorder work on a single text only (disabled in batch mode or with an empty input) and act on the source text. In single-file mode the result is auto-copied to the clipboard and shown in the result card; batch mode exports each file and shows a per-file report.
 
-## Right column: three-section configuration
+## Right column: three configuration sections
 
-### 1. Typesetting (expanded by default)
+### 1. Paragraph layout (expanded by default)
 
-- **Smart Line Break** (on): detect paragraph boundaries via Chinese punctuation, pure-numeric lines, and special starters; re-merge broken sentences
-  - Sub-toggle **Paragraph Indent** (visible only when Smart Line Break is on, default on): add `\t` to each paragraph head — gives book-style typography
-- **Paragraph Split** (off by default): break long paragraphs into shorter ones via sentence detection (compromise English NLP + Chinese punctuation rules) — better for mobile reading
+- **Smart line break** (on): detect paragraph boundaries via Chinese punctuation, pure-numeric lines, and special starters; re-merge broken sentences
+  - Sub-toggle **First-line indent** (visible only when Smart line break is on, default on): add `\t` to each paragraph head — gives book-style typography
+- **Split long paragraphs** (off by default): split overly long paragraphs into shorter ones using Chinese punctuation and paragraph rules — better for mobile reading
+- **Trim leading and trailing spaces** (on): strip surrounding whitespace per line
 
-### 2. Content Cleaning (collapsed by default)
+### 2. Chapter handling (collapsed by default)
 
-- **Chapter Title Formatting** (on): recognize "Chapter X" / "第X章" patterns and normalize them, with support for complex chapter titles carrying unit affiliations
-- **Merge Duplicate Chapter Titles**: when the same chapter title appears more than once (including back-to-back repeats and near-duplicates differing only in full/half-width punctuation), collapse them into one, keeping the more complete title
-- **Strip Line-End Digits** (off): remove trailing digits only on lines ≥ 10 chars (avoids stripping years from short titles)
-- **Trim Spaces** (on): strip leading/trailing whitespace per line
-- **Remove Adjacent Duplicates** (off): drop only **consecutive** duplicate lines (not full-text dedup — preserves common short dialogue like "嗯" / "好")
-- **Special Start Text**: enter the novel title or a recurring header word — matching lines are forced into their own paragraph (prevents incorrect merging)
-- **Content Filter** + **Protect long lines**:
-  - Content Filter: comma-separated keywords (`channel,downloader`) — every matching line gets dropped, with built-in exemptions for author notes and banter to avoid false deletions
+- **Put chapter titles on their own line** (on): recognize "Chapter X" / "第X章" patterns and normalize them, moving a heading stuck on the body-text line onto its own line
+- **Merge duplicate chapter titles** (on): when the same chapter title appears more than once (including back-to-back repeats and near-duplicates differing only in full/half-width punctuation), collapse them into one, keeping the more complete title
+- **Remove duplicate lines** (on): drop only **consecutive** duplicate lines (not full-text dedup — preserves common short dialogue like "嗯" / "好")
+
+### 3. Advanced settings (collapsed by default; its header shows how many options are active)
+
+- **Remove trailing numbers** (off): remove stray page numbers or digits only on lines ≥ 10 chars (avoids stripping years from short titles)
+- **Prefix to keep a line separate**: enter the novel title or a recurring header word. With smart line breaks on, a line starting with this text stays in its own paragraph (prevents incorrect merging)
+- **Content filter** + **Protect long lines**:
+  - Content filter: comma-separated keywords (`channel,downloader`) — every matching line gets dropped, with built-in exemptions for author notes and banter to avoid false deletions
   - Protect long lines: lines longer than N characters are kept even if they match — protects body paragraphs. 0 disables the exemption.
+- **Single-file mode**: one file at a time
+- **Auto export** (visible only in single-file mode): skip preview and download directly
 
-### 3. Advanced Settings (collapsed by default)
+**Reset defaults** at the top right of the Configuration card restores all of the above in one click.
 
-- **Trad/Simp Conversion** Segmented:
-  - **None** → skip this step
-  - **Trad → Simp** → uses `tw → cn`
-  - **Simp → Trad** → uses `cn → tw`
-- **Single-File Mode**: one file at a time
-- **Auto Export** (visible only in single-file mode): skip preview and download directly
+## Custom replacements (shared with Chinese Converter)
 
-## Custom Replacement Rules (shared with Chinese Converter)
+The **Custom replacements** card at the bottom right:
 
-Bottom-right of the page:
+- **Simplified/Traditional** segmented control: **None / Traditional ➔ Simplified / Simplified ➔ Traditional** (the first uses `tw → cn`, the second `cn → tw`)
+- **Master toggle**: enable / disable all rules, next to the current s2t / t2s rule counts
+- **Manage rules** button: opens the drawer to add/edit/delete rules, plus batch import/export
+- **Inactive hint**: when Trad/Simp conversion is set to None, the card shows that the rules are currently inactive
 
-- **Master toggle**: enable / disable all rules
-- Shows current s2t / t2s rule counts
-- **Manage Rules** button: opens the drawer to add/edit/delete rules, plus batch import/export
-- **Inactive hint**: if Trad/Simp conversion is set to "None", the panel shows a "rules currently inactive" hint
+The dictionary is shared with Chinese Converter (same localStorage key) — edit in one place, applies in both. Trad/Simp conversion runs before the layout pipeline.
 
-The dictionary is shared with the Chinese Converter tool (same localStorage key) — edit in one place, applies in both. Only participates in processing when Trad/Simp conversion is actually enabled in Advanced Settings.
-
-## Full pipeline (Start Process button)
+## Full pipeline (Start processing button)
 
 The complete pipeline triggered by the main button:
 
-1. **Trad/Simp conversion** (if enabled): applies the appropriate protected rules
+1. **Trad/Simp conversion** (if enabled): applies the matching protected rules first
 2. **Normalize newlines + strip novel artifacts**: unify `\r\n` → `\n`, remove common downloader watermarks / `分卷阅读` markers / horizontal-rule lines
 3. **Full-width → half-width**: normalize Latin letters, digits, and punctuation
-4. **Chapter mark formatting**: replace colons in `第X章：` with spaces, compress redundant spaces around chapter markers
-5. **Chapter split** (if enabled): break inline-written chapter titles
-6. **Keyword filtering** (if filled): drop lines matching keywords (subject to threshold exemption)
-7. **Line-end digit stripping** (if enabled): strip trailing digits on long lines
-8. **Paragraph splitting** (if enabled): break long paragraphs
-9. **Smart line break / paragraph indent**: re-merge broken sentences, add paragraph indent, collapse extra blank lines
+4. **Chapter title handling**: split inline chapter headings (when enabled) and normalize the colon in `第X章：` to a space
+5. **Content filter** (if filled): drop lines matching keywords (subject to the Protect long lines exemption)
+6. **Trailing digit removal** (if enabled): strip end-of-line digits on long lines
+7. **Long-paragraph split** (if enabled): break long paragraphs into shorter ones
+8. **Chapter merge and dedupe**: merge duplicate chapter titles, remove adjacent duplicate lines
+9. **Smart line break / first-line indent**: re-merge broken sentences, re-paragraph, indent, and collapse extra blank lines
+
+HTML-formatted long texts are processed section by section, and section boundaries are never merged away — cleanup only touches layout, never welds body paragraphs into one line.
 
 ## Result card
 
-After processing:
+The result card appears below after processing:
 
-- Auto-copied to clipboard
-- **Copy / Export / Edit in place**: same as Chinese Converter
-- **Result → Source**: pipe the result back into the input for further processing (rare)
+- A **processing summary** line: processed X → Y lines · X → Y chars
+- In single-file mode the result is **auto-copied** to the clipboard
+- **Copy / Export / Result ➔ Source**: same as Chinese Converter; the result box is editable before copying or exporting
 
-With "Auto Export" enabled, the preview is skipped and the file downloads immediately.
+With **Auto export** enabled, the preview is skipped and the file downloads immediately. In batch mode a per-file report ("Batch complete. N of M files output.") is shown instead.
 
 ## Tips
 
 ### First-time use
 
 - Test on a small slice (1-2 chapters) first; tune the config before processing the full book
-- Start the Content Filter with 1-2 obvious watermark terms; expand the list after verifying
+- Start the Content filter with 1-2 obvious watermark terms; expand the list after verifying
 
 ### Power moves
 
 - **Protect long lines is the key trick**: set it to ~50 (or the average paragraph length) to surgically delete short watermark lines while keeping long body paragraphs
-- **Run Chapter Reorder standalone**: when you only want to fix chapter order, click Chapter Reorder directly — don't run the full Start Process pipeline
-- **Pre-edit Custom Replacement Rules**: for novels with rare Trad/Simp-mixed proper names, add them to the dictionary first, then run Start Process
+- **Run Chapter reorder standalone**: when you only want to fix chapter order, click Chapter reorder directly — don't run the full Start processing pipeline
+- **Pre-edit custom replacements**: for novels with rare Trad/Simp-mixed proper names, add them to the dictionary first, then run Start processing
+- **Get the encoding right first**: when the pre-check flags garbled characters, switch the file's encoding to re-decode before processing
 
 ### When it shines
 
 - Format-broken text from pirated novel sites
 - Novel collections harvested by scrapers / auto-downloaders
 - Long-form text from OCR / PDF copying
-- Pre-processing before importing into Kindle / Moon+ Reader / Apple Books
+- Pre-processing before importing into Kindle / Moon+ Reader / WeChat Read
 
 ## Technical note
 
-For deeply-obfuscated watermarks (scrambled-character promotional content), combine **Content Filter** with **Protect long lines** as a first pass. Extremely obfuscated patterns are best handled by the [Multi-Function Text Processor](./text-toolbox.mdx) with a custom regex, then fed back here for layout.
+For deeply-obfuscated watermarks (scrambled-character promotional content), combine **Content filter** with **Protect long lines** as a first pass. Extremely obfuscated patterns are best handled by the [Multi-Function Text Processor](./text-toolbox.mdx) with a custom regex, then fed back here for layout.
 
 Runs entirely in your browser — **no data is uploaded**.

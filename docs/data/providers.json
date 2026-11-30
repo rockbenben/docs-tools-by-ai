@@ -248,13 +248,18 @@
     "defaultUseRelay": false,
     "models": [
       {
-        "label": "GPT-6 Astra",
-        "value": "gpt-6-astra",
+        "label": "GPT-6.2 Astra",
+        "value": "gpt-6.2-astra",
         "thinking": true
       },
       {
-        "label": "GPT-6.1 Sol",
-        "value": "gpt-6.1-sol",
+        "label": "GPT-6.2 Sol",
+        "value": "gpt-6.2-sol",
+        "thinking": true
+      },
+      {
+        "label": "GPT-6.1 Terra",
+        "value": "gpt-6.1-terra",
         "thinking": true
       },
       {
@@ -291,8 +296,8 @@
         "thinking": true
       },
       {
-        "label": "Claude Fable 5.1",
-        "value": "claude-fable-5-1",
+        "label": "Claude Fable 5.2",
+        "value": "claude-fable-5-2",
         "thinking": true
       }
     ],
@@ -311,22 +316,37 @@
     "kind": "custom",
     "hidden": false,
     "docs": "https://aistudio.google.com/api-reference/generate-content",
-    "defaultModel": "gemini-3.8-flash",
+    "defaultModel": "gemini-4-hydrogen",
     "defaultUseRelay": null,
     "models": [
       {
-        "label": "Gemini 4 Argon",
-        "value": "gemini-4-argon",
+        "label": "Gemini 4 Carbon",
+        "value": "gemini-4-carbon",
         "thinking": true
       },
       {
-        "label": "Gemini 3.8 Flash",
-        "value": "gemini-3.8-flash",
+        "label": "Gemini 4 Neon",
+        "value": "gemini-4-neon",
+        "thinking": true
+      },
+      {
+        "label": "Gemini 4 Hydrogen",
+        "value": "gemini-4-hydrogen",
         "thinking": true
       },
       {
         "label": "Gemini 3.5 Flash Lite",
         "value": "gemini-3.5-flash-lite",
+        "thinking": true
+      },
+      {
+        "label": "Gemma 4 31B",
+        "value": "gemma-4-31b-it",
+        "thinking": true
+      },
+      {
+        "label": "Gemma 4 26B A4B",
+        "value": "gemma-4-26b-a4b-it",
         "thinking": true
       }
     ],
@@ -342,6 +362,11 @@
     "defaultModel": "qwen3.8-flash",
     "defaultUseRelay": false,
     "models": [
+      {
+        "label": "Qwen4 Max",
+        "value": "qwen4-max",
+        "thinking": true
+      },
       {
         "label": "Qwen3.8 Max",
         "value": "qwen3.8-max",
@@ -383,12 +408,17 @@
     "kind": "openai-compat",
     "hidden": false,
     "docs": "https://platform.kimi.com/docs/models",
-    "defaultModel": "kimi-k3",
+    "defaultModel": "kimi-k3.1-pro",
     "defaultUseRelay": false,
     "models": [
       {
         "label": "Kimi K3.1 Pro",
         "value": "kimi-k3.1-pro",
+        "thinking": true
+      },
+      {
+        "label": "Kimi K3.1 Pro HighSpeed",
+        "value": "kimi-k3.1-pro-highspeed",
         "thinking": true
       },
       {
@@ -494,7 +524,7 @@
     "kind": "openai-compat",
     "hidden": false,
     "docs": "https://docs.bigmodel.cn/cn/guide/start/model-overview",
-    "defaultModel": "glm-5.3",
+    "defaultModel": "glm-5.3-flash",
     "defaultUseRelay": false,
     "models": [
       {
@@ -760,8 +790,23 @@
         "thinking": true
       },
       {
-        "label": "GPT-6 Astra",
-        "value": "openai/gpt-6-astra",
+        "label": "Gemini 4 Carbon",
+        "value": "google/gemini-4-carbon",
+        "thinking": true
+      },
+      {
+        "label": "Gemini 4 Hydrogen",
+        "value": "google/gemini-4-hydrogen",
+        "thinking": true
+      },
+      {
+        "label": "Qwen4 Max",
+        "value": "qwen/qwen4-max",
+        "thinking": true
+      },
+      {
+        "label": "GPT-6.2 Astra",
+        "value": "openai/gpt-6.2-astra",
         "thinking": true
       },
       {
@@ -828,6 +873,11 @@
         "thinking": null
       },
       {
+        "label": "Hy4 Flash (free)",
+        "value": "hy4-flash-free",
+        "thinking": null
+      },
+      {
         "label": "DeepSeek V4.1 Flash",
         "value": "deepseek-v4.1-flash",
         "thinking": null
@@ -866,6 +916,11 @@
         "label": "Kimi K3",
         "value": "kimi-k3",
         "thinking": null
+      },
+      {
+        "label": "Gemini 4 Hydrogen",
+        "value": "gemini-4-hydrogen",
+        "thinking": null
       }
     ],
     "endpoints": null
@@ -881,6 +936,11 @@
     "defaultUseRelay": true,
     "models": [
       {
+        "label": "Hy4 Flash (free)",
+        "value": "hy4-flash-free",
+        "thinking": null
+      },
+      {
         "label": "Muse Spark 1.3 Contributor",
         "value": "muse-spark-1.3-contributor",
         "thinking": null
@@ -893,6 +953,11 @@
       {
         "label": "Hy3",
         "value": "hy3",
+        "thinking": null
+      },
+      {
+        "label": "Hy4",
+        "value": "hy4",
         "thinking": null
       },
       {
@@ -911,8 +976,8 @@
         "thinking": null
       },
       {
-        "label": "LongCat 2.0",
-        "value": "longcat-2.0",
+        "label": "MiniMax M3.1 Flash",
+        "value": "minimax-m3.1-flash",
         "thinking": null
       },
       {
@@ -965,12 +1030,17 @@
     "kind": "openai-compat",
     "hidden": false,
     "docs": "https://cloud.tencent.com/document/product/1823/130079",
-    "defaultModel": "hy3",
+    "defaultModel": "hy4-flash",
     "defaultUseRelay": true,
     "models": [
       {
-        "label": "Hunyuan hy4 Preview",
-        "value": "hy4-preview",
+        "label": "Hunyuan hy4 Flash",
+        "value": "hy4-flash",
+        "thinking": true
+      },
+      {
+        "label": "Hunyuan hy4",
+        "value": "hy4",
         "thinking": true
       },
       {
@@ -1113,7 +1183,7 @@
     "kind": "custom",
     "hidden": false,
     "docs": "https://build.nvidia.com/explore/discover",
-    "defaultModel": "deepseek-ai/deepseek-v4.1-flash",
+    "defaultModel": "nvidia/nemotron-3.5-lightning-30b-a3b",
     "defaultUseRelay": null,
     "models": [
       {
@@ -1132,33 +1202,13 @@
         "thinking": null
       },
       {
-        "label": "DeepSeek V4.1 Flash",
-        "value": "deepseek-ai/deepseek-v4.1-flash",
-        "thinking": true
+        "label": "Kimi K3.1 Pro",
+        "value": "moonshotai/kimi-k3.1-pro",
+        "thinking": null
       },
       {
         "label": "MiniMax M3.1 Flash",
         "value": "minimaxai/minimax-m3.1-flash",
-        "thinking": null
-      },
-      {
-        "label": "GPT-OSS 20B",
-        "value": "openai/gpt-oss-20b",
-        "thinking": null
-      },
-      {
-        "label": "Gemma 4 31B IT",
-        "value": "google/gemma-4-31b-it",
-        "thinking": null
-      },
-      {
-        "label": "DiffusionGemma 26B A4B",
-        "value": "google/diffusiongemma-26b-a4b-it",
-        "thinking": null
-      },
-      {
-        "label": "Llama 3.2 90B Vision",
-        "value": "meta/llama-3.2-90b-vision-instruct",
         "thinking": null
       },
       {
@@ -1176,17 +1226,22 @@
     "kind": "openai-compat",
     "hidden": false,
     "docs": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure",
-    "defaultModel": "gpt-6.1-sol",
+    "defaultModel": "gpt-6.2-sol",
     "defaultUseRelay": null,
     "models": [
       {
-        "label": "GPT-6 Astra",
-        "value": "gpt-6-astra",
+        "label": "GPT-6.2 Astra",
+        "value": "gpt-6.2-astra",
         "thinking": true
       },
       {
-        "label": "GPT-6.1 Sol",
-        "value": "gpt-6.1-sol",
+        "label": "GPT-6.2 Sol",
+        "value": "gpt-6.2-sol",
+        "thinking": true
+      },
+      {
+        "label": "GPT-6.1 Terra",
+        "value": "gpt-6.1-terra",
         "thinking": true
       },
       {
@@ -1358,6 +1413,11 @@
     "defaultModel": "qwen3.8-flash",
     "defaultUseRelay": true,
     "models": [
+      {
+        "label": "Qwen4 Max",
+        "value": "qwen4-max",
+        "thinking": true
+      },
       {
         "label": "Qwen 3.8 Max",
         "value": "qwen3.8-max",
