@@ -41,11 +41,11 @@ description: Tools By AI 是一套 AI 辅助开发的免费在线工具集，覆
 
 ### 🔧 JSON 工具
 
-七款互补的 JSON 处理工具，覆盖**读取 → 改值 → 加字段 → 跨数据集**，全部基于 JSONPath。
+七款互补的 JSON 处理工具，覆盖**读取 → 改值 → 加字段 → 跨数据集**，全部采用实时工作台：粘贴 JSON 自动发现字段，边配置边预览。
 
 - [**JSON Value Extractor**](./json/json-value-extractor.mdx) — 读取：自动发现字段并提取，内置多种输出格式
 - [**JSON Node Edit**](./json/json-node-edit.mdx) — 改值：批量加前后缀、替换、覆盖
-- [**JSON Node Inserter**](./json/json-node-inserter.mdx) — 加字段：在指定节点后插入新字段
+- [**JSON Node Inserter**](./json/json-node-inserter.mdx) — 加字段：在对象前后 / 首尾批量插入新字段
 - [**JSON Match & Update**](./json/json-match-update.mdx) — 跨集同步：按 ID 字段合并两份数据
 
 [→ 进入 JSON 工具集（共 7 款）](./json/)
