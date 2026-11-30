@@ -18,15 +18,15 @@ Translation results are saved locally in your browser. When parameters match, th
 
 - **Persistent**: survives refreshes and browser restarts
 - **High capacity**: holds millions of records without bloating memory
-- **Toggle off**: disable temporarily when debugging prompts or model settings
-- **One-click clear**: clean up everything from the settings panel
-- **Hit conditions**: source text + source/target language + service-specific key params must all match (LLMs key off prompt/temperature/thinking effort; Qwen-MT off `domains`; traditional MT only off the source text). Changing temperature, editing prompts, toggling thinking, or editing glossary terms will miss the cache.
+- **Toggle off**: disable temporarily when debugging prompts or model settings. With the cache off there is no checkpoint, so the end-of-run button reads "Translate again" instead of "Resume"
+- **One-click clear**: wipe every cached translation from **Translation service settings**
+- **Hit conditions**: source text + source/target language + service-specific key params must all match (LLMs key off prompt / temperature / thinking effort; Qwen-MT off `domains`; traditional MT mostly off the source text). Changing temperature, editing prompts, toggling thinking, or editing glossary terms will miss the cache. For GTX / DeepL / DeepLX / Qwen-MT, a **non-default endpoint URL** is part of the cache key too, so pointing at a self-hosted mirror or relay never replays translations produced by a different address; the built-in default address does not participate.
 
 ### Glossary
 
 Pin fixed translations for names and domain terms so they stay consistent across a whole file — or a whole series. Character names in episode subtitles and product terms in technical docs stop drifting between runs.
 
-**Where to enable**: the "Glossary" card in the translation settings panel (shown only when the selected service supports it). A glossary status chip next to the API status badge on the main page shows the on/off state and term count — click it to jump to settings. Turning the switch on creates a default glossary automatically if you don't have one yet.
+**Where to open it**: the **Glossary** chip in the Translation API status card in the right configuration column (shown only when the selected service supports it; once enabled it carries the term count). Clicking it opens a dedicated glossary drawer, separate from **Translation service settings**. Turning the switch on creates a default glossary automatically if you don't have one yet.
 
 **Managing terms**:
 
@@ -60,22 +60,49 @@ Tuned for large documents and batch jobs:
 LLMs occasionally drop a line, return an empty response, or break formatting. When that happens:
 
 - Failed lines automatically **fall back to the original text** — never empty, so the output is always usable
-- A red alert at the top of the result panel says how many lines failed
+- A **caution panel** appears above the results with the failure count and a troubleshooting hint
 - Click **Retry failed lines** to reissue only those — completed content stays as-is and isn't re-billed
-- A copy button lets you grab the failed source rows for manual handling elsewhere
+- Click **View failed lines** to open the detail dialog: every failed row with its real source line number, target language and error reason, plus a copy-all button
+- A short toast also reports failures, so a very long result doesn't hide the problem below the fold
 
-**Multi-language batch mode**: when translating into multiple targets at once, if a whole target language fails (quota exhausted, model refusal, etc.), the failing language codes get aggregated into a dedicated panel. One-click copy them back into the "target languages" field to retry.
+**Multi-language batch mode**: when translating into multiple targets at once, if a whole target language fails (quota exhausted, model refusal, etc.), the failing language codes get aggregated into a dedicated panel. One-click copy them back into the "target languages" field to retry; the other languages are served from cache and aren't re-billed.
 
 > Network blips, 429 rate-limits, and 5xx errors retry automatically. Bad API key, timeouts, context-length-exceeded, and max_tokens truncation never retry. See [FAQ → Will failed translations retry?](/en/guide/translation/faq.md#will-failed-translations-retry-automatically-whats-not-retried) for the full list.
 
 ### Cancel and the run-time settings lock
 
-While a translation runs, an **inline progress bar** sits above the result area (lines done / total, current language, current file) with a **Cancel** button on its right:
+While a translation runs, an **inline progress strip** appears under the input area:
 
-- Cancelling **settles within a second** and the bar switches to "Stopped" — it doesn't just walk away
-- Every finished line is already in the cache, so clicking "Translate" again resumes from where you stopped and never bills twice — **the cache is the checkpoint**
+- **Run state**: starts at "Checking connection…" and then "Translating"; when the service throttles it turns amber with "Rate-limit cooldown…" and resumes by itself when the cooldown ends
+- **Numbers**: percentage, lines done / total, live elapsed time; multi-file batches add the current file, and multi-language runs add the current language plus the number of targets
+- **Cancel**: the button on the right (not a destructive action — finished lines are already cached). Cancelling **settles within a second** and switches to "Stopped"
+- **End state**: the strip collapses into one compact row — "Translation complete" / "Some content incomplete" / "Failed lines kept their original text" / "Stopped"; multi-file batches add "N files exported". Below it, **Translation timings** expands into one row per file × target language with the service / model, elapsed time and status
+- **Resume / translate again**: after an interruption the row offers **Resume** — every finished line is cached, so the run continues from the checkpoint without billing twice. With the cache off there is no checkpoint and the button reads **Translate again**. The ✕ dismisses the row and returns the result area to a clean state
 - **Settings and inputs are locked while running**: languages, provider, prompts, export format, advanced options, the upload area and the source textarea are all frozen. The whole run executes against the snapshot taken when you clicked "Translate": changing a setting mid-run structurally cannot affect the current run (yet the control would flip, so the UI would be lying), while swapping files or editing the source text mid-run genuinely **corrupts the result** (it clears the output being written, or leaves you exporting new source with old translations). Cancel first, change, translate again — the cost of doing so is now near zero
-- **Read-only actions stay available**: extract plain text, copy, and export work at any time
+- **Most read-only actions stay available**: copy and exports of finished output work at any time; **Extract text** is disabled while a run is in progress
+- **Live results**: Subtitle, Markdown and JSON translation (single-file runs) embed a **Live results** panel in the run strip — each finished line / entry shows its source and translation as soon as it arrives; untranslated lines are marked amber as "not translated", and the panel can be collapsed / expanded, with **Jump to latest** restoring auto-follow after scrolling up
+
+### Local translation history and result comparison
+
+Each translation tool keeps its own **translation history** (the "History" button in the tool header), for reviewing and comparing multiple translations of the same file:
+
+- **Stored in your browser**: records live in IndexedDB — never uploaded, never synced across devices. Only runs that actually called a translation service are recorded; pure cache replays add no new entry
+- **Grouped by file + target language**: runs over the same source content (same content hash) land in one group, and each run carries its timestamp, service / model, elapsed time and completion status (including "incomplete")
+- **Search and filter**: search by file name, language or model; switch between "All" and "Comparable" (comparable = at least two runs in the group)
+- **Three views**: **View** (a single translation), **Compare** (side by side, with a swap button), and **Diff** (line-by-line highlighting, with "Changes only" and automatic collapsing of identical lines)
+- **Import / export**: export the whole history as JSON and import it in another browser (duplicates are skipped automatically); delete a single record or clear the current tool's history
+- **Save status**: if a write fails, the button shows a small dot and "Not saved", and the drawer offers **Retry save**
+
+### Subtitle output and ASS styling
+
+Subtitle translation splits its output controls across the configuration column:
+
+- **Output mode**: translation only / bilingual / both (two files in one export)
+- **Bilingual order**: translation on top, or original on top
+- **Bilingual format**: ASS (original and translation can use separate fonts and colors) or SRT (plain text, both lines in the same time slot)
+- **Native ASS styling**: keep the source file's styles, or discard them and rebuild the layout with **ASS style** (dialogue-only subtitles)
+
+The **ASS style** drawer offers **Default / Two-color / Large / Cinematic / Anime blue outline / Streaming / Boxed / Custom** — seven presets plus a custom slot. Translation and original styles are configured separately (font size, text color, outline or box color, outline width, shadow); global options cover the font (installed system fonts can be read), alignment and bottom margin. Exports can also apply **width-aware line wrapping** based on the frame width and font size (breaking at ending punctuation first, keeping manual breaks), and the drawer shows roughly how many characters fit per line at the current size.
 
 ### RTL Language Auto-Adaptation
 
@@ -94,7 +121,10 @@ The tool switches modes based on what you upload:
 - **Batch mode** (default): drop multiple files, they queue up automatically and download as a bundle when done.
 - **Single-file mode**: upload one file or paste text — review line-by-line, edit before exporting. In Subtitle Translator, open the Bilingual Review Panel for side-by-side editing:
   - **Side-by-side proofreading**: original and translated lines align vertically, editable directly in the translation cells. Automatically uses a fixed two-column layout on narrow screens to eliminate horizontal scrollbars.
+  - **Search and edited-only**: the panel header searches the original or translated text, and "Edited only (n)" hides every untouched row; each row has **Reset row**, and the header shows the live edited count.
   - **Live sync & gate on pending edits**: the review panel tracks unapplied changes and writes them back to the main result. Copy and export are blocked while edits remain unapplied, ensuring downloaded files never lag what is visible on screen. Reverting an edit back to the original text clears the dirty flag.
+  - **Subtitle inspection strip and view switcher**: after upload you see the format, cue count and total duration at a glance, plus one-click **Extract plain text**; the result area switches between Review / Subtitle source / Extracted text / Translation result.
+  - **Markdown / JSON result views**: Markdown translation offers Preview / Compare / Source — Preview renders the translated Markdown, Compare switches between rendered and raw, edits carry an Edited badge with Reset edits. JSON translation offers JSON / Key-value / Compare — Key-value searches paths, source or translation, filters to translated rows, edits translations row by row with Reset edits and pages through the list; Compare puts source and translated JSON side by side. In multi-language mode a language tab strip above the result card switches between languages.
 
 Advanced settings let you lock to single-file mode if you prefer.
 
@@ -119,24 +149,38 @@ In single-language mode the tool also remembers your last 5 picks and surfaces t
 
 ### API Connection Status
 
-The badge at the top of the main page tells you the current API's status at a glance:
+The configuration column carries a full **Translation API** status card:
 
-- **Not configured / Needs config**: URL or API key missing
-- **Configured**: filled in but not yet tested
-- **Testing** → **✓ Connected** or **Connection failed**: test results
-- **Free API**: free, no-config services (GTX / Edge / DeepLX)
+- **Status tag**: **Needs config** (URL or API key still missing) / **Configured** (filled in, not tested yet) / **Testing** → **✓ Connected** or **Connection failed**; keyless free services show **Free API**
+- **Service and key**: switch service (searchable) and enter the API key right on the card; the current model tag next to it opens settings when clicked
+- **Test connection**: sends one real request using the current **Timeout**; failures separate timeouts from other errors
+- **Glossary chip**: appears when the current service supports glossaries, and carries the term count once enabled
+- **Cache off**: an amber reminder shown when caching is disabled — click to turn it back on
+- **Translation service settings**: the link at the bottom right opens the full settings drawer
 
-Click the badge to jump to the API settings panel.
+The whole card locks while a translation is running, so configuration can't change mid-run.
+
+### Translation service settings
+
+Click **Translation service settings** at the bottom right of the status card to open the settings drawer (not available while a run is in progress). The layout is now a two-column master–detail:
+
+- **Service list on the left**: search providers, filter by **All / Configured** (with a configured count); subscription-tier endpoints (Volcengine Ark Coding Plan, Alibaba Bailian Token Plan) stay hidden by default — expand **Advanced settings** below and turn on **Show subscription plan endpoints**
+- **Service configuration tab on the right**: **Credentials** (API URL, API key, relay switch, …), **Model** (dropdown + free text, temperature, thinking effort, domain hint, …) and a collapsible **Call parameters** section (chunk size, concurrent lines, context lines, context concurrency, delay)
+- **LLM prompts (global) tab**: system / user prompts and Prompt presets shared by every LLM service — switching services never resets them
+- **Top actions**: **Reset defaults** restores the current service's config, **Test API** verifies connectivity immediately, and the **API docs** link next to the service name opens the documentation for the currently selected endpoint (hidden when you enter a custom URL)
+- **Bottom**: **Clear cache** wipes every cached translation in this browser
+
+Services and models move with app releases: for example OpenCode's upstream renamed Zen to Console, so the entry here is **OpenCode Console** (endpoint and keys stay compatible).
 
 ### Presets: API Config, Prompts, and Glossaries, Separately
 
 API configs, prompts, and glossaries are stored as three independent preset types so they combine freely:
 
-- **API presets**: snapshot the current service's URL, key, model, temperature, etc. Useful for switching between local Ollama, a remote gateway, and a paid cloud endpoint.
-- **Prompt presets**: snapshot the system + user prompts. Switch between a "strict terminology" prompt and a "creative paraphrase" prompt without touching the API config.
-- **Glossary presets**: maintain separate term bases per show / project — see [Glossary](#glossary) above.
+- **API presets (Custom / OpenAI-compatible)**: save multiple URLs, keys, models and temperatures for custom endpoints in **Service configuration** — handy when switching between local Ollama, a remote gateway and an aggregator
+- **Prompt presets**: save system and user prompts in the **LLM prompts (global)** tab, switching between a "strict terminology" prompt and a "creative paraphrase" prompt without touching the API config
+- **Glossary presets**: maintain separate term bases per show / project in the glossary drawer — see [Glossary](#glossary) above
 
-All three types support add / load / rename / update / delete, and travel with settings import/export.
+All three types support add / load / update / delete, and travel with settings import/export.
 
 ### Post-Translation Cleanup
 
@@ -163,7 +207,12 @@ Exports go to your browser's download folder by default. Browsers with the File 
 
 ### Settings Import/Export
 
-One-click backup of every configuration: API credentials, model parameters, API presets, Prompt presets, glossaries. The exported JSON imports across devices, ideal for team sharing or moving to a new machine.
+The save icon in the configuration card's title bar offers two exports, with the import button next to it:
+
+- **Export shareable settings**: service choice, models, prompts, glossaries and every preset type — but **no credentials**: each service's API key, API URL, region, Folder ID and relay switch are stripped, so the file is safe to post in a group chat or commit to a repo
+- **Back up with credentials**: a full backup that carries API keys and connection settings **in plain text**; a confirmation dialog warns you before export. Keep it somewhere private and never share it publicly
+
+Both file kinds import across devices. After importing shareable settings you'll need to re-enter the credentials; config files exported by older versions still import fine.
 
 ### General Options
 

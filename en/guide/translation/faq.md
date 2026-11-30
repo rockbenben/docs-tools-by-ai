@@ -8,11 +8,11 @@
 
 Two different situations — check which one you have:
 
-**Only a few lines show the original text** — that's the failed-line fallback: lines that couldn't be translated keep the original text as a placeholder so the file structure stays intact. A red alert appears at the top of the result — click **Retry failed lines** to re-translate just those lines (completed content isn't re-billed). Usually it's a network blip or a flaky service; one or two retries clear it.
+**Only a few lines show the original text** — that's the failed-line fallback: lines that couldn't be translated keep the original text as a placeholder so the file structure stays intact. A caution panel appears above the results — click **Retry failed lines** to re-translate just those lines (completed content isn't re-billed), or **View failed lines** to see each row's real source line number and failure reason. Usually it's a network blip or a flaky service; one or two retries clear it.
 
 **Nothing translated at all / large blanks / null** — the API isn't getting through. Work through these in order:
 
-1. **Test the connection**: click the API status badge at the top of the page → **Test Connection** — confirms in seconds whether the API is reachable;
+1. **Test the connection**: click **Test connection** in the **Translation API** status card at the top of the page — confirms in seconds whether the API is reachable;
 2. **Read the error message**: the tool converts common failures into readable hints (invalid key, quota exhausted, timeout, …) — follow what it says;
 3. **A/B against the free API**: switch to **GTX (Free)** and translate a small sample. GTX works → the problem is the original provider's key / config / quota. GTX also fails → it's your network (proxy, firewall, regional restriction);
 4. **Clear the cache and retry**: wipe the translation cache in settings to rule out stale results.
@@ -21,7 +21,7 @@ Still stuck? Press **F12** → **Network** → click "Translate" once more → o
 
 ## Will failed translations retry automatically? What's not retried?
 
-Yes — **network blips, rate limits (429), and temporary server errors (5xx)** retry automatically, up to your "Retry count". Lines that still fail **fall back to the original text** (never empty) and collect in the red failure panel — click **Retry failed lines** to re-translate them in one go without re-billing completed content.
+Yes — **network blips, rate limits (429), and temporary server errors (5xx)** retry automatically, up to your "Retry count". Lines that still fail **fall back to the original text** (never empty) and collect in the caution panel above the results — click **Retry failed lines** to re-translate them in one go without re-billing completed content.
 
 For these errors retrying can't change the outcome, so the tool fails fast and you need a settings change:
 
@@ -62,7 +62,7 @@ If a particular model still does it frequently:
 ## How do I use AI translation for free, without a paid API key?
 
 - **Zero-config start**: the default **GTX (Free)** needs no key and runs fast — plain machine translation, but plenty for batch subtitles and everyday text. If it won't connect, switch to the equally free **Edge (Free)** or **DeepLX (Free)** — different routes, mutual backups
-- **Free LLM tiers**: several listed providers offer free quotas — **Google AI Studio** (Gemini Flash family), **OpenRouter** (models with the `:free` suffix), **OpenCode Zen** (the `(free)`-suffixed SKUs; an account with billing details is required, but there's no prepayment), **Cerebras** (1M tokens/day), **Nvidia NIM**, **SiliconFlow**, and more — see the [API guide](/en/guide/translation/api.md#provider-specific-notes). Browse the service list — many providers are included precisely because they have a free tier
+- **Free LLM tiers**: several listed providers offer free quotas — **Google AI Studio** (Gemini Flash / Flash Lite family), **OpenRouter** (models with the `:free` suffix), **OpenCode Console** (the `(free)`-suffixed SKUs; an account with billing details is required, but there's no prepayment), **Cerebras** (1M tokens/day), **Nvidia NIM**, **SiliconFlow**, and more — see the [API guide](/en/guide/translation/api.md#provider-specific-notes). Browse the service list — many providers are included precisely because they have a free tier
 
   > GitHub Models was retired by GitHub on 2026-07-30 and has been removed from the tool — don't go looking for it.
 - **Mind your network**: overseas services (Google, OpenRouter, …) need a suitable network environment — if they don't connect, check the network before blaming the config
@@ -87,7 +87,7 @@ The main value of local deployment is **privacy** (content never leaves your mac
 
 Try these in order of increasing cost:
 
-1. **Reset to defaults**: restore Translation Settings and re-test with a small segment — many "weird translations" come from previously changed parameters;
+1. **Reset to defaults**: hit **Reset defaults** in **Translation service settings** and re-test with a small segment — many "weird translations" come from previously changed parameters;
 2. **Tune temperature**: ≈0.2 for strict terminology / technical docs; 0.4–0.7 for everyday content; 0.8–1.0 for creative paraphrasing. Note that OpenAI, Claude, Gemini, Moonshot Kimi, and Azure OpenAI expose no temperature control (locked model-side — see the [API guide](/en/guide/translation/api.md)); steer those with the system prompt or thinking effort instead;
 3. **Enable context-aware translation**: dialogue and long-form text get noticeably more coherent;
 4. **Inconsistent names / terms**: pin them with the Glossary (next question);
@@ -97,7 +97,7 @@ Try these in order of increasing cost:
 
 Use the **Glossary** — no need to stuff terms into the system prompt. The glossary is more reliable (per-request injection of matched terms, automatic retry on violations, post-hoc replacement net) and doesn't waste tokens.
 
-How to use: Translation Settings → **Glossary** → Edit terms, one term per row as "**source word → required translation**" (e.g. `Spike → Спайк`). With the toggle on, it applies to every translation automatically.
+How to use: click the **Glossary** chip on the main page to open the glossary drawer → Edit terms, one term per row as "**source word → required translation**" (e.g. `Spike → Спайк`). With the toggle on, it applies to every translation automatically.
 
 For bulk import, use **TSV** (tab-separated — pastes straight from Excel / any spreadsheet):
 
@@ -153,14 +153,14 @@ Two independent causes, and people usually hit both.
 
 **Thinking models** (e.g. the Qwen3 family, enabled by default) generate a long reasoning block before the actual translation — on limited hardware (a few tokens per second), every line waits tens of seconds for reasoning you never see. In order of effectiveness:
 
-1. **Turn thinking off**: append `/no_think` at the end of the system prompt (Translation Settings → System prompt) — the Qwen3 family's soft switch; some community finetunes may not honor it
+1. **Turn thinking off**: append `/no_think` at the end of the system prompt (Translation service settings → LLM prompts (global) → System prompt) — the Qwen3 family's soft switch; some community finetunes may not honor it
 2. **Switch models**: pick an instruct variant, or select the translation-specialized [TranslateGemma](/en/guide/translation/api.md#translategemma) from the service list — no reasoning stage, solid quality from 4B, an order of magnitude faster
 3. **Check GPU offload**: single-digit tokens/s usually means most layers run on CPU — check the GPU settings in LM Studio / Ollama
-4. The Test Connection button shares the **"Request timeout"** setting with translation (default 180s) — raise it if reasoning genuinely takes that long
+4. The Test Connection button shares the **"Timeout"** setting with translation (default 180s) — raise it if reasoning genuinely takes that long
 
 ## Why does DeepL go through a relay server?
 
-DeepL's official API can't be called directly from a web page (a browser CORS restriction), so the tool routes requests through a built-in relay — **Nvidia NIM** works the same way. **OpenCode Zen, TokenHub (Tencent) and YandexGPT** use the user-controlled **"API relay"** switch instead: none of their official endpoints can be reached from a browser today, so the switch defaults to ON but can be turned off at any time. All channels only forward requests and never record your content.
+DeepL's official API can't be called directly from a web page (a browser CORS restriction), so the tool routes requests through a built-in relay (by default `https://api-translate.aishort.top/api/deepl`) — **Nvidia NIM** works the same way. **OpenCode Console / Go, TokenHub (Tencent) and YandexGPT** use the user-controlled **"API relay"** switch instead: none of their official endpoints can be reached from a browser today, so the switch defaults to ON but can be turned off at any time. All channels only forward requests and never record your content.
 
 Prefer not to route through a third party? Enter a custom API URL in settings (e.g. your own relay) — it takes precedence over every built-in channel and requests go straight to your endpoint. See [Translation API Guide → API relay & Built-in Proxy](/en/guide/translation/api.md#api-relay--built-in-proxy).
 
@@ -168,7 +168,7 @@ Prefer not to route through a third party? Enter a custom API URL in settings (e
 
 As long as the provider offers an OpenAI-compatible `/v1/chat/completions` endpoint, connect it under **Custom (OpenAI-compatible)**:
 
-1. In Translation Settings → **Select translation service**, pick **Custom (OpenAI-compatible)** at the bottom;
+1. Open **Translation service settings** and pick **Custom (OpenAI-compatible)** at the bottom of the **Aggregators & Self-hosted** group;
 2. Paste the platform's Base URL into **API URL** (e.g. `https://api.example.com/v1` — auto-completes to `/v1/chat/completions` when focus leaves the field);
 3. Enter your **API Key** from the provider's dashboard;
 4. Paste the exact **API model ID** into **LLM Model** (not the display title; multi-model aggregators usually require a `vendor/model` prefix);
@@ -178,11 +178,19 @@ If testing fails with a network or CORS error because the third-party API doesn'
 
 ## Is my API Key saved on a server?
 
-No. The API Key and all settings are stored only in the local browser; no server can access them.
+The API Key and all settings are **stored in the current browser**; they are never uploaded to this tool's servers. During translation the key travels with the request to the service you selected — and if you enable the built-in or your own relay, the relay receives it too.
+
+That is also why the two exports differ: **Export shareable settings** contains no credentials and is safe to share or commit; **Back up with credentials** carries API keys in plain text, so keep it private.
+
+Translation history is likewise local (IndexedDB) — switching computers, switching browsers or clearing site data loses it, so export it from the history drawer if you need it later.
+
+## Where is translation history stored? Does it sync across devices?
+
+In **the current browser's IndexedDB**. The three translation tools keep separate histories, nothing is uploaded and nothing syncs. A different browser, a different machine, cleared site data or a private window won't see the original records; to migrate, click **Export history** in the History drawer to save JSON, then **Import history** in the new environment (duplicates are skipped automatically). Deleting a record or clearing history only affects this machine.
 
 ## Is there a CLI, API, or desktop version?
 
-**There is a CLI.** The engine behind all three translation tools is platform-agnostic TypeScript, and the repository ships a command-line entry point — clone it and run `yarn cli`. It reuses **the same pipeline and the same format parsing/assembly code** as the web app, so batching, concurrency, retries, 429 cooldown, glossary, context translation and per-line caching behave identically; only the browser-specific pieces (fetch, cache, cancellation) are swapped for Node equivalents. All three formats — subtitles, Markdown, JSON — are built in, and it reads the settings JSON you download from the web UI's "Export settings". Full usage: [Command-line translation](/en/guide/translation/cli.md).
+**There is a CLI.** The engine behind all three translation tools is platform-agnostic TypeScript, and the repository ships a command-line entry point — clone it and run `yarn cli`. It reuses **the same pipeline and the same format parsing/assembly code** as the web app, so batching, concurrency, retries, 429 cooldown, glossary, context translation and per-line caching behave identically; only the browser-specific pieces (fetch, cache, cancellation) are swapped for Node equivalents. All three formats — subtitles, Markdown, JSON — are built in, and it reads the JSON you download from the web UI via **Back up with credentials** (the default shareable export carries no API keys). Full usage: [Command-line translation](/en/guide/translation/cli.md).
 
 **There is no hosted API, and no downloadable desktop build today**: the web app opens instantly, is always up to date, and needs no install or update. Your subtitles and API keys live only in your own browser and never touch a server.
 
@@ -217,5 +225,5 @@ In an insecure context (LAN IP over HTTP), the browser completely disables this 
   - **Whitelist your LAN IP in Chrome / Edge**: Open `chrome://flags/#unsafely-treat-insecure-origin-as-secure`, enter your LAN URL (e.g. `http://192.168.1.100:3000`), enable it, and restart the browser.
 - **Disable the browser download prompt (Quickest)**:
   - In browser Settings, search for "Downloads" and turn off **"Ask where to save each file before downloading"**. Files will be automatically saved to your default Downloads folder using the formatted filename template without prompting.
-- **Enable "Download as one ZIP" (Multi-language)**:
-  - In translation settings, turn on **"Download as one ZIP"** so all language outputs for a file are bundled into a single download.
+- **Enable ZIP packaging (multi-language)**:
+  - Turn on **"Package as ZIP"** in the configuration column so all language outputs for a file are bundled into a single download.

@@ -1,65 +1,47 @@
 > For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
 
-# JSON Key-Value Mapping Tool
+# JSON Field Value Mapper
 
-## Functionality Overview
+[JSON Field Value Mapper](https://tools.newzone.top/en/json-value-transformer) copies a field's value into a target field **in the same record**, with JSONPath batch targeting. Target fields must already exist — the tool never creates new fields.
 
-The [JSON Key-Value Mapping Tool](https://tools.newzone.top/en/json-value-transformer) is used for performing value mapping and transformation operations between JSON data structures. This tool allows users to define key mapping relationships, copy values from specific paths in the source JSON to target paths, while maintaining the integrity of the JSON structure.
+![JSON Field Value Mapper Interface](/img/json-value-transformer-en.webp "JSON Field Value Mapper Interface")
 
-![JSON Value Mapper Interface](/img/json-value-transformer-en.webp "JSON Value Mapper Interface")
+## When to use it
 
-### Main Application Scenarios
+- **Multilingual templates**: copy `en.prompt` into each language field, then let a translator fill them in
+- **Batch array filling**: `items[*].en` → `items[*].ja`, copied record by record
+- **Structure reorganization**: migrate values into another set of existing field names
 
-- Multilingual content conversion: Copy source language content to multiple target language fields
-- Data structure reorganization: Migrate data between complex JSON structures
-- Large-scale JSON data processing: Support for processing large JSON files
-- JSON path mapping: Use JSONPath syntax for precise data location
+## How to use
 
-## User Guide
+### 1. Input JSON
 
-### Basic Operation Process
+Paste JSON content, or drag a `.json` / `.txt` file into the upload area. The top level must be an object or an array.
 
-1. **Select Mapping Mode**
-   - Pick "Custom Mapping" or "Preset Mapping · AIShort" from the segmented control at the top of the Configuration card
-   - Preset mapping is optimized for AIShort multilingual processing; when selected, the 11 target keys render inline
+### 2. Choose a mode
 
-2. **Set Key Mapping Relationships**
-   - **Custom Mapping Mode**: Add input key and output key pairs
-   - **Preset Mapping Mode**: Automatically load default multilingual mapping configuration (`en.prompt` to multiple languages)
+- **Custom mapping**: add source and target fields row by row; use `Add mapping` / `Delete mapping`
+- **Preset template · AIShort**: one click copies `en.prompt` into 11 language fields (see the table below); the target field names are listed once selected, and they must already exist
 
-3. **Provide Source JSON Data**
-   - Paste JSON content in the text area
-   - Or upload `.json` or `.txt` files through the drop zone
+### 3. Fill in mappings
 
-4. **Execute Conversion**
-   - Click the "Start Processing" button to initiate the conversion process
-   - The system will verify whether input and output keys exist in the JSON
+- Fields are JSONPath expressions such as `en.prompt` or `items[*].en`
+- A source field can be a bare field name (recursive) or an absolute path starting with `$`
+- Existing field paths are suggested as you type — click one to fill it in
 
-5. **Process Results**
-   - Converted JSON will be displayed in the results area
-   - You can copy the complete result, copy specific nodes, or download the result file
+### 4. Start processing
 
-### Advanced Features
+Click "Start processing"; the result panel offers `Copy`, `Copy node`, and `Export` (JSON file).
 
-- **Large-file friendly**: upload extremely large JSON instead of pasting it
-- **File Upload**: Support for drag-and-drop or file selection upload
-- **Result Management**:
-  - Copy complete JSON result
-  - Copy specific JSON nodes
-  - Download processed JSON file
+## Pairing rules
 
-## Key Mapping Explained
+- **Record-level pairing**: source and target fields inside the same parent object are paired directly; arrays are paired by their `[*]` record identity, so values never cross records
+- Object/array values are deep-copied before writing, so multiple mappings don't affect each other
+- If input and output node counts can't be paired one-to-one, the tool processes the matching pairs and warns "Some input and output node counts don't match"
 
-### Mapping Syntax
+## Preset template details
 
-The tool uses JSONPath syntax to locate elements in JSON:
-
-- Use dot notation to represent paths, such as `en.prompt`
-- The system will find the value at the specified path and copy it to the target path
-
-### Preset Mapping Configuration
-
-Preset mode automatically configures the following mapping relationships:
+Preset mode configures the following mappings:
 
 - `en.prompt` → `ar.prompt` (Arabic)
 - `en.prompt` → `bn.prompt` (Bengali)
@@ -73,23 +55,14 @@ Preset mode automatically configures the following mapping relationships:
 - `en.prompt` → `pt.prompt` (Portuguese)
 - `en.prompt` → `ru.prompt` (Russian)
 
-## Important Notes
+## Notes
 
-1. **JSON Format Validation**
-   - Input must be valid JSON format
-   - Preprocessing and validation occur before conversion
+:::warning Target fields must already exist
+This tool never creates fields. An unmatched target path reports "Invalid target field (target field must already exist)"; to add fields, use [JSON Node Bulk Insert](/en/guide/json/json-node-inserter.md) first.
+:::
 
-2. **Key Path Validation**
-   - Ensure both input and output keys exist in the JSON
-   - The system will check and prompt for invalid key paths
-
-3. **Error Handling Mechanisms**
-   - Error prompts will display when input is empty
-   - Error notifications for invalid JSON format
-   - Specific error messages when keys don't exist
-
-4. **Performance Considerations**
-   - Upload the file instead of pasting when processing large JSON files
-   - Complex nested structures may require longer processing time
-
-Using this tool can significantly improve the efficiency of value conversion between JSON data structures, particularly suited for multilingual content processing and complex JSON restructuring scenarios.
+- **Empty source/target field**: "Source and target fields cannot be empty"
+- **Malformed path**: "Invalid path or key"
+- **Wrong top-level type**: a top level that is neither an object nor an array reports "Invalid JSON format"
+- **Number precision**: JSON numbers are parsed as floating point; integers beyond the safe range (snowflake IDs, for example) may lose precision in the output, and the tool warns beforehand
+- **Performance**: for large files, drop them into the upload area instead of pasting huge text; everything runs locally in your browser

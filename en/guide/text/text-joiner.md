@@ -10,20 +10,29 @@ It is the inverse of [Text Splitter](/en/guide/text/text-splitter.md), and pairs
 
 :::tip 30-second quickstart
 
-1. Fill in the **columns** on the left: one text per column, one entry per line
-2. Click a **preset** (CSV / Markdown link / SQL IN …) or write your own **row template** like `{1},{2}`
-3. The result updates live on the right — copy it
+1. Fill in **Columns** at the top: one text per column, one entry per line
+2. Click a **preset** (CSV / Markdown link / SQL IN …) or write your own **line template** like `{1},{2}`
+3. The result updates live on the right with an item count — copy or export it; in the empty state, example cards fill everything in for you
 
 :::
 
-## Column input
+## Layout
 
-- **Column count**: 1 to 8, adjust as needed
-- **Auto-split on spreadsheet paste**: multi-column content copied from Excel or Google Sheets can be pasted into any column box and is split by tabs across the columns ("Split as table: N rows × M columns"). Content beyond the column limit fills the first 8 and reports the overflow. Turn off the "Auto-split spreadsheet paste" switch if you'd rather it didn't
-- **Row counts**: each column header shows its current row count, making mismatches easy to spot
-- **Load example**: one click drops in runnable sample data
+Three blocks, top to bottom:
 
-## Row template
+1. **Columns** (full width): column cards, column-count stepper, per-column line count and clear button, placeholder chips; the auto-split toggle sits at the bottom
+2. **Line template** (left): preset chips, template box, placeholder chips, assembly, row handling, my templates
+3. **Result** (right): live output with an item-count badge, copy / export, character · line stats; scenario example cards appear when there's nothing to join
+
+## Columns
+
+- **Column count**: 1 to 8, via the stepper or by typing. Lowering the count never loses content — extra columns sleep in place and come back when you raise it again; the output only reads the first N columns
+- **Each column card**: the `{N}` chip on the left inserts that placeholder into the template at the cursor (columns already used in the template are highlighted); the header also shows the column's line count and a clear button
+- **Row mismatch**: when columns have different line counts, the header shows "Row counts differ"
+- **Auto-split pasted table**: multi-column content copied from Excel or Google Sheets is split by tab across the columns when pasted into any column box, and the column count follows ("Split into a table: N rows × M columns"). Above the column limit, only the first 8 are filled and an overflow warning appears. Turn the toggle off at the bottom to paste tables as-is
+- **Clear all**: empties every column
+
+## Line template
 
 The template decides what **each row** produces, referencing the current row of each column with `{1}`, `{2}`:
 
@@ -33,19 +42,19 @@ The template decides what **each row** produces, referencing the current row of 
 | `- [{1}]({2})` | `Site` / `https://…`  | `- [Site](https://…)` |
 | `'{1}'`        | `A001`                | `'A001'`              |
 
-Column numbers you haven't defined are left as-is rather than replaced with empty strings. Clicking the `{N}` chip next to a column header inserts that placeholder at the cursor.
+Column numbers you haven't defined are left as-is rather than replaced with empty strings. Clicking the `{N}` chip in a column header or below the template box inserts that placeholder at the cursor.
 
 ### Built-in presets
 
-One click fills in all four settings — template, separator, prefix, suffix:
+Eight presets fill in all four settings — template, line separator, prefix, suffix — in one click; hover a chip to preview the actual output shape:
 
 - **CSV** / **Quoted CSV** / **TSV**: rebuild tabular data
 - **Markdown list** / **Markdown link**: `- {1} {2}` / `- [{1}]({2})`
 - **JSON array**: one object per row (`{"c1": "…", "c2": "…"}`), wrapped in `[ ]` and joined with `,`
-- **SQL IN**: emits `IN ('a', 'b', 'c')`
+- **SQL IN**: emits `IN ('a', 'b', 'c')` (with template `'{1}'`)
 - **SQL VALUES**: emits a full `INSERT INTO table (col1, col2) VALUES ('…', '…'), …;`
 
-Presets are generated from the current column count — set it to 3 and the CSV preset becomes `{1},{2},{3}`.
+Presets are generated from the current column count — set it to 3 and the CSV preset becomes `{1},{2},{3}`; an active preset's template is regenerated when the count changes. A hand-written template also extends/truncates with the count (its separator and affixes are left alone).
 
 ## Assembly
 
@@ -59,16 +68,24 @@ Separators and affixes accept escapes like `\n` and `\t`. The template itself is
 ## Row handling
 
 - **When columns differ in length**:
-  - **Pad** (default): follow the longest column, filling missing cells with empty strings
+  - **Pad empty** (default): follow the longest column, filling missing cells with empty strings
   - **Truncate**: follow the shortest column, dropping the extra rows
-- **Skip fully empty rows** (on by default): a row where every column is empty produces no output
+- **Skip empty rows** (on by default): a row where every column is empty produces no output
 
 ## My templates
 
 Configurations you've tuned can be saved and reused:
 
-- **Save as / Update current / Delete**: manage several named configurations
-- **Export / Import config**: a JSON file containing all templates plus the current settings, for moving between machines or sharing with teammates
+- **Save as template / Update current template / Delete template**: manage several named configurations (loading one restores its template, separator, prefix, and suffix)
+- **Export config / Import config**: a JSON file containing all templates plus the current settings, for moving between machines or sharing with teammates
+
+## Result area
+
+The result updates live on the right:
+
+- An **item-count badge** next to the title, and character · line stats at the bottom
+- **Copy** / **Export** (saves `joined_text.txt`)
+- Three empty-state messages: scenario example cards when there's no content (CSV / SQL VALUES / JSON array / Markdown link, each labelled with columns × rows and a preview — click to fill it in); a prompt to write a template when content exists but the template is empty; and a "no output with the current settings" notice when every row is skipped
 
 ## Recipes
 

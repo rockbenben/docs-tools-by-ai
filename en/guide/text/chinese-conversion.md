@@ -2,7 +2,7 @@
 
 # Chinese Converter
 
-[Chinese Converter](https://tools.newzone.top/en/chinese-conversion) is a fully-local Chinese text converter supporting Simplified, Traditional (Taiwan / Hong Kong, each with a character-form-only and a regional-vocabulary variant / OpenCC mode), and Japanese Shinjitai — any direction. It exposes two quick buttons (Trad→Simp, Simp→Trad), a Custom Language card for arbitrary pairs, a user-editable custom replacement rules, and batch file processing.
+[Chinese Converter](https://tools.newzone.top/en/chinese-conversion) is a fully-local Chinese text converter supporting Simplified, Traditional (Taiwan / Hong Kong, each with a character-form-only and a regional-vocabulary variant / OpenCC mode), and Japanese Shinjitai — any direction. The workbench opens with side-by-side input and result panes, followed by the Traditional ➔ Simplified / Simplified ➔ Traditional buttons with an explicit **Traditional variant** selector, and finally the low-frequency options and custom-replacement strip.
 
 ![Chinese Converter interface](/img/chinese-conversion-en.webp "Chinese Converter interface")
 
@@ -22,43 +22,47 @@ The tool uses 7 internal codes:
 
 ## Page layout
 
-Two columns:
+Three tiers, top to bottom:
 
-- **Left**: input area (upload + textarea) + two quick buttons + result card
-- **Right**: Conversion Settings + Custom Language + Custom Replacement Rules panel
+1. **Comparison workbench**: input area (upload + text box, Clear all) on the left, result area (empty hint, result card, batch progress and report) on the right
+2. **Conversion bar**: Traditional ➔ Simplified / Simplified ➔ Traditional on the first row with the five **Traditional variant** options; Custom script (source / target dropdowns, swap, Custom conversion) on the second row
+3. **Options and rules strip**: Smart line break, Single file mode, Auto export, plus the custom-replacement toggle, rule counts, and Manage rules
 
-## Quick conversion (left column)
+A single text is compared in side-by-side panes; when several files are queued the panes stack — input on top, batch report below.
 
-Two primary action buttons:
+## Quick conversion
 
-- **Trad → Simp**: from some Traditional form to Simplified
-- **Simp → Trad**: from Simplified to some Traditional form
+The two main buttons convert to and from the variant selected under **Traditional variant**:
 
-Which Traditional variant is used depends on the **Convert Regional Terms** toggle on the right:
+| Selected variant        | Traditional ➔ Simplified (t2s) | Simplified ➔ Traditional (s2t) |
+| ----------------------- | ------------------------------ | ------------------------------ |
+| OpenCC standard (t)     | `t → cn`                       | `cn → t`                       |
+| Taiwan (tw)             | `tw → cn`                      | `cn → tw`                      |
+| Taiwan + terms (twp)    | `twp → cn`                     | `cn → twp`                     |
+| Hong Kong (hk)          | `hk → cn`                      | `cn → hk`                      |
+| Hong Kong + terms (hkp) | `hkp → cn`                     | `cn → hkp`                     |
 
-| Vocabulary toggle | Trad → Simp (t2s) actual | Simp → Trad (s2t) actual |
-| ----------------- | ------------------------ | ------------------------ |
-| ON                | `twp → cn`               | `cn → twp`               |
-| OFF               | `t → cn`                 | `cn → t`                 |
+The two "+ terms" options show a vocabulary-conversion example on hover. Your choice is remembered next time.
 
-## Custom Language (right column)
+## Custom script
 
 For other combinations (tw↔hk, t↔jp, etc.):
 
-1. Pick the **Source Language** from the dropdown
-2. Pick the **Target Language** from the dropdown
-3. Click **Custom Convert**
+1. Pick the source and target under **Custom source script** / **Custom target script** (all 7 codes are available)
+2. Click the **swap** button between them to reverse the pair
+3. Click **Custom conversion**
 
-⚠️ Note: when a custom pair **doesn't touch Simplified** (e.g. tw↔hk), the custom replacement rules doesn't apply. If you have rules defined, the tool shows a "rules inactive" hint.
+⚠️ Note: custom replacements only apply when one side is Simplified. When a custom pair doesn't touch Simplified (e.g. tw↔hk) and rules exist, that row shows "⚠ Custom replacement rules are inactive for this direction (requires source or target to be Simplified)".
 
-## Conversion Settings (right column)
+## Conversion options
 
-Four toggles:
+The bottom strip holds three toggles:
 
-- **Convert Regional Terms**: controls the Traditional variant used by quick buttons (see table above). The Custom Language card is unaffected.
-- **Smart Line Break**: re-merge wrap-broken lines based on Chinese end-of-sentence punctuation (OCR cleanup helper)
-- **Single File Mode**: process one file at a time; uploading a new file replaces the current one
-- **Auto Export After Conversion**: skip the preview and directly download the result — useful for batch runs
+- **Smart line break** (off by default): re-merge lines broken by OCR / PDF copying based on Chinese punctuation and re-detect paragraphs
+- **Single file mode** (off by default): process one file at a time; a new upload replaces the current one
+- **Auto export**: download the result right after conversion and skip the preview; hidden when 2+ files are queued (batch mode already exports each file)
+
+At the far right is the custom-replacement strip: the toggle, current s2t / t2s rule counts ("No rules yet" when empty), and the **Manage rules** button.
 
 ## Custom Replacement Rules
 
@@ -76,16 +80,16 @@ The custom replacement rules **only applies when one side is Simplified**:
 
 - ✅ `cn → tw/twp/hk/t/jp` → applies **s2t rules**
 - ✅ `tw/twp/hk/t/jp → cn` → applies **t2s rules**
-- ❌ `tw ↔ hk`, `t ↔ jp` and other pure-Traditional pairs → dictionary skipped
+- ❌ `tw ↔ hk`, `t ↔ jp` and other pure-Traditional pairs → rules skipped
 - ❌ When the master toggle is off → no rules applied
 
 ### Managing rules
 
-Click "Manage Rules" on the Custom Replacement Rules panel (bottom-right) to open the drawer:
+Click **Manage rules** in the custom-replacement strip to open the drawer:
 
 - Switch between s2t / t2s direction tabs
 - Add, edit, delete individual rules (from → to)
-- Batch import / export (the dictionary is shared with the Novel Processor tool)
+- Batch import / export (the dictionary is shared with the Chinese Novel Formatter tool)
 
 ### Typical use cases
 
@@ -95,24 +99,27 @@ Click "Manage Rules" on the Custom Replacement Rules panel (bottom-right) to ope
 
 ## File upload
 
-- Drag-and-drop or click; supports `.txt`, `.csv`, `.json`, `.md` and other rich-text formats
+- Drag-and-drop or click; supports `.txt`, `.csv`, `.json`, `.md`, subtitle formats and other text formats
 - Multi-file by default — drop a batch and process them all at once
-- In multi-file mode the textarea is hidden; each file exports under its original name
+- In multi-file mode the textarea is hidden and each file exports under its original name; in single-file mode you can edit the text before converting
 
 ## Result card
 
-After single-file conversion, the result card appears with:
+After a single-text conversion the result card shows:
 
+- The **conversion direction** next to the title (source script → target script)
+- A **change count** such as "3 changes (12 chars)", or "No character changes detected"
+- **Edit / Highlight diff**: switch between an editable result box and a diff view that marks each change (hover shows "original → converted"). Long texts skip diff highlighting with a notice
 - **Copy**: one-click clipboard
 - **Export**: download under the original filename (or `jianfan.txt`)
-- **Edit in place**: modify the result text directly
+- **Result ➔ Source**: write the result back into the input area for the next step
 
-With "Auto Export" enabled, the preview is skipped and the result downloads immediately.
+With **Auto export** enabled, the preview is skipped and the result downloads immediately. In batch mode the result area shows a per-file report like "Batch complete. N of M files output."
 
 ## Use cases
 
 - **Document localization**: sync content across Mainland / Taiwan / Hong Kong audiences
-- **OCR cleanup**: pair with Smart Line Break to repair scanned text
+- **OCR cleanup**: pair with Smart line break to repair scanned text
 - **Academic / classical texts**: use the custom replacement rules to preserve proper names and technical terms
 - **Content creation**: publish blogs and novels in both Simplified and Traditional versions
 - **Batch data**: process `.json` / `.csv` / multiple TXT files containing Chinese fields

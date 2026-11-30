@@ -4,7 +4,7 @@
 
 ## 系统要求
 
-- [Node.js 20.9](https://nodejs.org/) 或更高版本
+- [Node.js 24](https://nodejs.org/) 或更高版本（与本项目 `engines` 一致）
 - 支持 macOS、Windows（包括 WSL）和 Linux
 
 ## 本地部署
@@ -21,10 +21,10 @@ yarn dev
 # 构建并启动
 yarn build && npx serve@latest out
 
-# 单一语言部署
-yarn build:lang en
-yarn build:lang zh
-yarn build:lang zh-hant
+# 单一语言部署（只构建一种界面语言）
+node scripts/buildWithLang.js en
+node scripts/buildWithLang.js zh
+node scripts/buildWithLang.js zh-hant
 ```
 
 在浏览器中打开 [http://localhost:3000](http://localhost:3000) 查看结果。

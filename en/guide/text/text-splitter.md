@@ -2,30 +2,38 @@
 
 # Text Splitter
 
-The [Text Splitter](https://tools.newzone.top/en/text-splitter) chunks long text for preparing LLM context (ChatGPT, DeepSeek, Claude), threaded posting, per-sentence translation, and subtitle-script cleanup. It offers **four splitting modes** — symbol, length, Chinese, English — and the result can be copied back as one merged document or exported one file per segment.
+The [Text Splitter](https://tools.newzone.top/en/text-splitter) chunks long text for preparing LLM context (ChatGPT, DeepSeek, Claude), threaded posting, per-sentence translation, and subtitle-script cleanup. It offers **four splitting modes** — symbol, length, Chinese, English — and the result area supports grid / list views, segment-length stats, and per-segment downloads, plus copying or exporting the merged text.
 
 ![Text Splitter interface](/img/text-splitter-en.webp "Text Splitter interface")
 
 :::tip 30-second quickstart
 
 1. Paste or upload your long text (upload non-UTF-8 files rather than pasting them)
-2. Pick a **mode**:
+2. Click a mode button at the top:
    - Break on punctuation, commas, pipes, … → **Symbol** (default)
    - Fixed-size chunks → **Length**
-   - Long Chinese text by sentence → **Chinese**
-   - English by sentence → **English**
+   - Chinese text by paragraph → **Chinese**
+   - English sentences → **English**
 3. Symbol mode: enter separators + set the granularity with "separators per segment". Length mode: set the character count (empty = 5000)
-4. Run it, then choose **Copy Merged Text** / **Export Merged Text** / **Export Segment Files**
+4. Click the main button, then choose **Copy merged text** / **Export merged text** / **Export segment files**
 
 :::
 
+## Layout
+
+Three blocks, top to bottom:
+
+1. **Input** (full width): upload, text box, clear and format hint
+2. **Control area** (full width): the four mode buttons and the current mode description on the first row; parameters and the main button on the second row; merge separator, export filename, and Hide result preview on the third
+3. **Result workbench** (full width): segment-count badge, segment-length stats, copy progress, view switch, and the three export actions, followed by the segment cards
+
 ## Four splitting modes
 
-Modes are picked via the Segmented at the top of the Configuration card, labelled "Symbol / Length / Chinese / English" — hover any label for its full description. Each mode only shows its own config, so the panels stay focused.
+Modes are picked with the mode buttons at the top of the control area; the selected mode's description appears right below. Each mode only shows its own config, so the panels stay focused.
 
 ### 1. Symbol (default)
 
-Splits on the separators you supply: every match cuts off one **unit** with the separator kept at its end, then "separators per segment" merges adjacent units into the final segments.
+Splits on the separators you supply: every match cuts off one **unit** with the separator kept at its end, then "separators per segment" merges adjacent units into the final segments. The main button reads **Split by symbol**.
 
 **Two parameters**
 
@@ -49,7 +57,7 @@ Sentence punctuation follows the same rule: separators `. ? !` with separators-p
 - Chinese / Traditional Chinese / Japanese UI: `。 ？ ！`
 - Every other language: `. ? !`
 
-The two sets are deliberately kept apart, because a bare ASCII period is frequently not a sentence marker in real text — merged, `3.5` would split into `3.` and `5`, `config.json` into `config.` and `json`, and `tools.newzone.top` into three pieces. The CJK and English/Latin preset buttons under the field switch between them in one click.
+The two sets are deliberately kept apart, because a bare ASCII period is frequently not a sentence marker in real text — merged, `3.5` would split into `3.` and `5`, `config.json` into `config.` and `json`, and `tools.newzone.top` into three pieces. The **CJK** and **English/Latin** preset buttons next to the field switch between them in one click.
 
 **The separator field accepts**
 
@@ -64,13 +72,13 @@ The two sets are deliberately kept apart, because a bare ASCII period is frequen
 - Leading separators accumulate as a prefix for the next segment
 - So re-joining the result with the same separator reproduces the original characters
 
-**When nothing matches**, the tool reports "none of the separators appear in the text" and skips the split. Arabic `؟`, the Hindi danda `।`, and Thai (no sentence punctuation) fall outside the default sets — enter that language's real punctuation, or switch to a sentence mode.
+**When nothing matches**, the tool reports "None of the separators appear in the text" and skips the split. Arabic `؟`, the Hindi danda `।`, and Thai (no sentence punctuation) fall outside the default sets — enter that language's real punctuation, or switch to a paragraph mode.
 
 ### 2. Length
 
-Chunks text into blocks of a given character count. **Leaving it empty falls back to 5000** (minimum 1).
+Chunks text into blocks of a given character count. **Leaving it empty falls back to 5000** (minimum 1), and the quick values 1000 / 2000 / 5000 / 10000 are one click away. The main button reads **Split text**.
 
-5000 is the default because the remaining character-denominated hard limit comes from **machine-translation APIs** — Google Translate and DeepL both cap the free tier at 5000 characters per request and reject anything longer — whereas LLM context stopped being the bottleneck long ago (GPT-5.6 around 400K tokens; Claude / Gemini / DeepSeek at 1M, where a 2000-character chunk accomplishes nothing).
+5000 is the default because the remaining character-denominated hard limit comes from **machine-translation APIs** — Google Translate and DeepL both cap the free tier at 5000 characters per request and reject anything longer — whereas LLM context stopped being the bottleneck long ago (mainstream models already offer hundreds of thousands to a million tokens, where a 2000-character chunk accomplishes nothing).
 
 This mode has its own **separate separator field**, used for something entirely different — it only **snaps the cut points**, and only when filled in:
 
@@ -78,24 +86,24 @@ This mode has its own **separate separator field**, used for something entirely 
 - **Empty**: hard chunk by length, ignoring sentence boundaries
 
 :::warning The two separator fields are independent
-Symbol mode's "Separators" and Length mode's alignment separators are **stored separately**, because "empty" means the opposite in each: for the former, empty = nothing to split on (hence a default), while for the latter, empty = deliberately hard-cut (hence no default). Changing one never affects the other.
+Symbol mode's separators and Length mode's alignment separators are **stored separately**, because "empty" means the opposite in each: for the former, empty = nothing to split on (hence a default), while for the latter, empty = deliberately hard-cut (hence no default). Changing one never affects the other.
 :::
 
 This mode normalizes newlines to spaces before splitting.
 
 ### 3. Chinese
 
-Detects sentence boundaries using Chinese punctuation and paragraph rules, one sentence per segment. Good for articles, blog posts, and subtitle scripts. No extra config.
+Detects boundaries using Chinese punctuation and paragraph rules, one segment per paragraph (a segment may contain several sentences). Good for articles, blog posts, and subtitle scripts. No extra config.
 
 Use this one for mixed Chinese/English too — it recognizes both CJK (`。！？`) and Latin (`. ! ?`) sentence endings and won't cut inside a word.
 
 ### 4. English
 
-Uses the compromise NLP library's English sentence algorithm, one sentence per segment. Good for documents, emails, and papers. No extra config.
+Uses the browser's built-in **Intl.Segmenter** English sentence algorithm, one sentence per segment. Good for documents, emails, and papers. No extra config.
 
 ## Merge separator
 
-The lower half of the config card (below the divider) covers "what you take away". The **merge separator** decides what joins the segments for _Copy Merged Text_ and _Export Merged Text_:
+The **merge separator** decides what joins the segments for _Copy merged text_ and _Export merged text_:
 
 - Defaults to two newlines `\n\n` — a blank line between segments
 - Escapes like `\n`, `\t`, `\s` are supported
@@ -105,25 +113,31 @@ The lower half of the config card (below the divider) covers "what you take away
 Want a single CSV line? Use `,`. Want continuous text with no blank lines? Use `\n`.
 
 :::tip Merged output isn't your original layout
-Length and the Chinese / English sentence modes normalize newlines to spaces and drop blank lines first, so merging gives you re-joined text rather than the original formatting. When you need an exact round-trip, use **Symbol** mode — it keeps the separators, so merging restores the source.
+Length and the Chinese / English paragraph modes normalize newlines to spaces and drop blank lines first, so merging gives you re-joined text rather than the original formatting. When you need an exact round-trip, use **Symbol** mode — it keeps the separators, so merging restores the source.
 :::
 
-## Shared settings
+## Output settings
 
-- **Hide results**: when there are many segments (auto-triggers above 500) enable this to hide the preview and keep the page responsive. Export still works, and "Show Anyway" forces a render.
-- **Export filename**: base name for exported files. Defaults to the uploaded file's name, or `split_text` if nothing was uploaded; derived files always use `.txt`.
+- **Export filename**: base name for exported files. Defaults to the uploaded file's name, or `split_text` if nothing was uploaded; derived files always use the `.txt` suffix
+- **Hide result preview**: render no segment cards to keep a big result responsive; copying and exporting still work, and "Show anyway" in the result area brings the preview back
 
 ## Results and export
 
-The three result buttons are named by "action × shape":
+The top of the result area is a summary bar:
+
+- **Segment count badge**: how many segments were produced
+- **Segment-length stats**: shortest, average, and longest, in characters
+- **Copy progress**: "Copied N / M" while copying segment by segment
+- **View switch**: grid / list layout (hidden when the preview is hidden)
+- **Three actions**:
 
 | Button                   | What it does                                                                         |
 | ------------------------ | ------------------------------------------------------------------------------------ |
-| **Copy Merged Text**     | Joins every segment with the merge separator and copies the whole text               |
-| **Export Merged Text**   | The same document, saved as a single `.txt`                                          |
-| **Export Segment Files** | One file per segment; **over 3 segments** are zipped as `<filename>_split_files.zip` |
+| **Copy merged text**     | Joins every segment with the merge separator and copies the whole text               |
+| **Export merged text**   | The same document, saved as a single `.txt`                                          |
+| **Export segment files** | One file per segment; **over 3 segments** are zipped as `<filename>_split_files.zip` |
 
-Each segment card also has its own copy button, whose icon flips to a checkmark on success.
+Each segment card shows `#index`, its character count, and a preview, with **Download segment** and **Copy** buttons in the header; copying flips the icon to a checkmark and counts toward the copy progress. Above 500 segments the preview hides automatically with a notice, and "Show anyway" forces a render.
 
 ## Recipes
 
@@ -143,14 +157,14 @@ Each segment card also has its own copy button, whose icon flips to a checkmark 
 
 ### Splitting by length
 
-- **Feeding a machine-translation API**: Length mode, character count left empty (= 5000, exactly the Google / DeepL free-tier cap), separators `. ? !` so boundaries snap to sentence ends
+- **Feeding a machine-translation API**: Length mode, character count left empty (= 5000, exactly the Google / DeepL free-tier cap), separators `。 ？ ！` or `. ? !` so boundaries snap to sentence ends
 - **Feeding a small local model**: Length mode with the count lowered to the model's context (e.g. 2000), separators as above
 - **Code / Markdown by block**: Length mode with alignment separator `\n\n`
 
-### Splitting by sentence
+### Splitting by sentence / paragraph
 
-- **Threaded posting**: Chinese or English mode keeps sentences intact, then "Export Segment Files" to post 1/N, 2/N in order. Platform caps for reference: Twitter 280, Threads 500, Weibo 140, Xiaohongshu 1000, Douban 140, LinkedIn 3000
-- **Per-sentence translation / subtitle scripts**: sentence modes give one sentence per line for easy side-by-side review
+- **Threaded posting**: use Chinese mode for Chinese and English mode for English so nothing is cut mid-sentence, then "Export segment files" to post 1/N, 2/N in order. Platform caps for reference: Twitter 280, Threads 500, Weibo 140, Xiaohongshu 1000, Douban 140, LinkedIn 3000
+- **Per-sentence translation / subtitle scripts**: English mode gives one sentence per line, while Chinese mode splits by paragraph for easy side-by-side review
 
 ### Pairing with other tools
 

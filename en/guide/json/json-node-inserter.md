@@ -1,45 +1,48 @@
 > For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
 
-# JSON Node Inserter
+# JSON Node Bulk Insert
 
-[JSON Node Inserter Tool](https://tools.newzone.top/en/json-node-inserter) is an efficient tool for optimizing data structures. It allows you to insert one or more new fields after a specified field in a JSON document, making the data structure more logical and efficient.
+[JSON Node Bulk Insert](https://tools.newzone.top/en/json-node-inserter) inserts one or more new fields after a reference field, recursing into nested objects while preserving the original field order.
 
-![JSON Node Inserter Interface](/img/json-node-inserter-en.webp "JSON Node Inserter Interface")
+![JSON Node Bulk Insert Interface](/img/json-node-inserter-en.webp "JSON Node Bulk Insert Interface")
 
 ## Features
 
-- Precisely insert multiple new fields after a specified field.
-- Candidate field quick-pick chips: automatically parses fields from input JSON for one-click selection.
-- Support for inserting multiple fields, separated by commas (supports both English and Chinese commas).
-- Batch insertion of fields to improve data processing efficiency.
+- Precisely insert multiple new fields after the reference field
+- Reference-field suggestions: field names found in the source JSON are offered as you type
+- Recursive processing of nested objects and arrays
+- Existing same-name fields are skipped, never overwritten
+- New fields start as empty strings; original structure and field order are preserved
 
-## How to Use
+## How to use
 
-1. **Input JSON Data**
-   - Drag and drop to upload a JSON or text file.
-   - Or directly paste the JSON content into the text box.
-   - For large JSON files, upload the file instead of pasting it.
+### 1. Input JSON data
 
-2. **Set Insertion Parameters**
-   - **Reference Field**: Enter the reference field name (where you want to insert new fields after), or click a quick-pick chip below.
-   - **Insert New Field**: Enter the names of the fields to be inserted, separated by commas.
+- Drag a `.json` / `.txt` file into the upload area, or paste JSON directly into the input area
+- For large files, prefer the file upload to avoid rendering a huge text value
 
-3. **Processing and Export**
-   - Click the "Start Processing" button to execute the insertion.
-   - The processed result will be displayed in the text area below.
-   - You can choose to copy the full result, copy only the node values, or download the processed file.
+### 2. Set the insertion parameters
 
-## Usage Tips
+- **Reference field**: a field name (not a JSONPath); new fields are inserted right after it, and field names in the JSON are suggested
+- **Insert new fields**: the field names to add, comma-separated (English or Chinese commas)
 
-- Ensure that the input JSON format is correct; otherwise, it cannot be processed.
-- The reference field must exist in the JSON; otherwise, an error will be displayed.
-- New fields will be inserted in the order they are entered, immediately after the reference field.
-- If the field names are purely numeric, they will be automatically sorted by value and placed at the front.
-- For large JSON files, upload the file instead of pasting it — the page stays responsive.
+### 3. Process and export
 
-## Use Cases
+- Click "Start processing" to insert
+- The result panel offers `Copy`, `Copy node` (strips the outer `{}` / `[]`), and `Export` (JSON file)
 
-- Optimize JSON configuration file structure.
-- Adjust API response data format.
-- Batch add new attributes to existing data structures.
-- Quickly reorder system configuration parameters.
+## Usage tips
+
+- The input JSON must be parseable
+- The reference field must exist in the JSON, otherwise an error is shown
+- New fields are inserted after the reference field in the order entered
+- Purely numeric field names are sorted by value and placed first when serialized
+- Number precision: JSON numbers are parsed as floating point; integers beyond the safe range may lose precision in the output, and the tool warns beforehand
+- Back up the original data before processing
+
+## Use cases
+
+- Optimize JSON configuration file structure
+- Adjust API response data formats
+- Batch add new attributes to existing data structures
+- Quickly reorder system configuration parameters

@@ -24,11 +24,11 @@ For detailed comparisons and how to get API keys, keep reading ↓
 
 | API              | Quality | Stability | Best for                                        | Free tier                                 |
 | :--------------- | :------ | :-------- | :---------------------------------------------- | :---------------------------------------- |
-| DeepL            | ★★★★★   | ★★★★☆     | Long text, business / literature                | 500K characters/month                     |
+| DeepL            | ★★★★★   | ★★★★☆     | Long text, business / literature                | Free tier (see provider site)             |
 | DeepLX (Free)    | ★★★★☆   | ★★★☆☆     | Free DeepL fallback, zero config                | Public instances, stability varies        |
-| Google Translate | ★★★★☆   | ★★★★★     | UI strings, short sentences                     | 500K characters/month                     |
-| Azure Translate  | ★★★★☆   | ★★★★★     | Widest language coverage (90+)                  | 2M characters/month for the first year    |
-| Qwen-MT          | ★★★★★   | ★★★★★     | CN/EN translation, domain-tuned                 | Pay-per-token, free tier for new users    |
+| Google Translate | ★★★★☆   | ★★★★★     | UI strings, short sentences                     | Free tier (see provider site)             |
+| Azure Translate  | ★★★★☆   | ★★★★★     | Broad language coverage                         | Free tier (see provider site)             |
+| Qwen-MT          | ★★★★★   | ★★★★★     | CN/EN translation, domain-tuned                 | Pay-per-token                             |
 | TranslateGemma   | ★★★★☆   | ★★★★☆     | Local translation, privacy-first                | Free (self-hosted)                        |
 | MiLMMT           | ★★★★☆   | ★★★★☆     | Local translation, 47 languages incl. Cantonese | Free (self-hosted)                        |
 | GTX API (Free)   | ★★★☆☆   | ★★★★☆     | General text, zero-config default               | Shared service, auto-slows when throttled |
@@ -36,7 +36,7 @@ For detailed comparisons and how to get API keys, keep reading ↓
 
 Notes:
 
-- **DeepL** can't be called directly from the browser — the tool routes through a built-in proxy by default. If you have your own proxy, fill it in the API URL field.
+- **DeepL** can't be called directly from the browser — the tool routes through a built-in proxy (`https://api-translate.aishort.top/api/deepl`) by default. If you have your own proxy, fill in a custom API URL under **Translation service settings**.
 - **Qwen-MT** is Alibaba Cloud's translation-specialized model. See [Qwen-MT essentials](#qwen-mt-essentials) below.
 - **TranslateGemma** is Google's open-source translation-specialized Gemma model. You'll need to run it locally with LM Studio / llama.cpp / koboldcpp (**not Ollama** — see below) — see [Local Model Setup](#local-model-setup).
 - **MiLMMT** (shipped as the MiLMMT-46 weights) is Xiaomi's open-source translation model (also Gemma3-derived) — fewer languages, but it covers Cantonese. Also runs locally; see [MiLMMT](#milmmt).
@@ -64,39 +64,42 @@ Key parameters:
 
 - **Model**: pick from the dropdown or type your own. Each dropdown row shows the friendly name above the real SKU, and the provider's default model carries a `default` tag; a SKU too new to be listed can simply be typed in. For Azure OpenAI, enter the deployment name — the tool speaks the **v1 GA** API: put your resource root in the URL field and the tool appends the fixed `/openai/v1` suffix, so there is no `apiVersion` field to fill anymore.
 - **Temperature**: defaults to 0.7. Try 0.2 for technical content, 0.9 for marketing or creative paraphrasing.
-  - **Five providers have no temperature control**: OpenAI (the whole GPT-5.x / 6.x line is reasoning-only and returns 400 on any non-default value), Claude (adaptive/extended thinking on the listed SKUs rejects temperature), Gemini (3.x officially recommends keeping the default 1.0 — lowering it can trigger looping output), Kimi (Moonshot) (k2.x / k3 lock it), and Azure OpenAI. For these the parameter is never sent and the input is hidden, so the server default applies — steer the tone with the system prompt or thinking effort instead.
+  - **Five providers have no temperature control**: OpenAI (its reasoning models such as the GPT-5.x / 6.x line return 400 on any non-default value), Claude (adaptive/extended thinking on the listed SKUs rejects temperature), Gemini (officially recommends keeping the default 1.0 — lowering it can trigger looping output), Kimi (Moonshot) (reasoning models lock it server-side), and Azure OpenAI. For these the parameter is never sent and the input is hidden, so the server default applies — steer the tone with the system prompt or thinking effort instead.
 - **Thinking mode**: lets the AI think before translating — higher quality, slower and pricier. Supported models get an extra dropdown below **Model**, and the choice is **stored per model**, so switching models preserves each one's setting. Four shapes:
   - **Two levels (Off / On)**: DeepSeek (ON always uses the top tier — the API's middle tiers add nothing for translation), Doubao, Zhipu GLM, Xiaomi MiMo, MiniMax M3, Baidu ERNIE 5.0 Thinking, Mistral (Medium 3.5 / Small), Cohere Command A Reasoning, SiliconFlow — these APIs accept on/off but not an effort value
-  - **Four levels (Off / Low / Medium / High)**: every other thinking-capable provider, including Claude, OpenAI GPT-5.x / 6.x, Gemini, Qwen3, Kimi (Moonshot), xAI Grok, GPT-OSS on Groq and Cerebras, Azure OpenAI, and the thinking-tagged models on OpenRouter
-  - **The lowest level reads Min, not Off**: when the vendor ships no "off" value at all, the bottom entry is labelled **Min** — the model still reasons and still bills, so calling it Off would be a lie. That applies to Gemini 3.x, xAI Grok 4.5 / 4.6, GPT-OSS on Groq and Cerebras, Kimi K3 / K2.6, plus the single SKU **Claude Fable 5** (officially Always on — an explicit disable returns 400; its siblings Opus 5 / Sonnet 5 / Haiku 4.5 can be turned off)
+  - **Four levels (Off / Low / Medium / High)**: every other thinking-capable provider, including Claude, OpenAI, Qwen, Kimi (Moonshot), xAI Grok, GPT-OSS on Groq and Cerebras, Azure OpenAI, and the thinking-tagged models on OpenRouter. Whether thinking can actually be switched off is decided per SKU from the official declaration — if it can, the bottom level is Off; if not, see the next bullet
+  - **The lowest level reads Min, not Off**: when the vendor ships no "off" value at all, the bottom entry is labelled **Min** — the model still reasons and still bills, so calling it Off would be a lie. Which models belong to this group changes with the vendor's catalog; trust the labels in the **Model** dropdown
   - **Three-state (Off / On / Auto)**: when you type an **unlisted custom model** on a thinking-capable provider. Auto omits the thinking param to follow the model's built-in default — a fallback for strict providers that error on a non-thinking SKU; defaults to Off
-  - **No thinking control at all**: StepFun, YandexGPT, OpenCode Zen, TokenHub, Nvidia NIM, Custom (OpenAI-compatible). Aggregators front many upstreams whose "can thinking be disabled?" answer differs per model, so a blanket disable would hit models that don't accept one — they all follow the upstream model's server-side default instead
+  - **No thinking control at all**: StepFun, YandexGPT, OpenCode Console / Go, TokenHub, Nvidia NIM, Custom (OpenAI-compatible). Aggregators front many upstreams whose "can thinking be disabled?" answer differs per model, so a blanket disable would hit models that don't accept one — they all follow the upstream model's server-side default instead
 
 ### Provider-Specific Notes
 
-- **TokenHub (Tencent)**: Tencent Hunyuan has moved to TokenHub, which resells DeepSeek / GLM / Kimi / MiniMax / MiMo alongside its own hy3. ⚠ **An API key alone is not enough** — each model must first be enabled on the console's "Online Inference" page (free trial or pay-as-you-go), otherwise every call returns 400 `401006` ("service ID does not exist"). The official endpoint only sends CORS headers on successful responses and answers every preflight with 405, so direct browser calls always fail and **API relay is ON by default**.
-- **OpenCode Zen**: an aggregator whose `(free)`-suffixed SKUs cost nothing to use — an account with billing details on file is required, but there is no prepayment. The upstream sends no CORS headers and answers preflights with a 404 page, so **API relay is ON by default** here too.
-- **OpenCode Go**: same host, same account, same API key as OpenCode Zen — only three things differ: the request path (`/zen/go/v1` vs `/zen/v1`), the SKUs on offer, and the billing model. Go is a **$10/month subscription allowance** (the vendor converts it per model per month: 5 hours ≈ 20%, a week ≈ 50%, a month ≈ 100%), while Zen is a prepaid balance — so never describe Go as "top up and go". One workspace can have exactly one Go subscriber. The upstream sends no CORS headers either, so **API relay is ON by default**.
-- **Cerebras**: included for **speed**, not for its catalogue (both public models are also available on Groq / Nvidia / SiliconFlow). Cerebras advertises \~3000 tokens/s on gpt-oss-120b, which is very noticeable for the short, frequent requests line-by-line translation produces; it also grants 1M free tokens per day.
-- **YandexGPT (AI Studio)**: needs a **Folder ID** in addition to the API key (grab it from the folders page in the Yandex AI Studio console). For the model field, enter a SKU name (e.g. `yandexgpt-5.1`; open-weight SKUs like Qwen3, DeepSeek, and GPT-OSS are also offered) or paste a full `gpt://<folder_id>/<model>/latest` URI. Yandex's API sends no CORS headers, so **API relay is ON by default** (the switch stays user-controllable, and you can point the URL at your own relay instead).
-- **Removed from the service list**: GitHub Models (retired by GitHub on 2026-07-30), Perplexity Sonar (chat/completions shut down ahead of schedule), the old Tencent Hunyuan endpoint (migrated to TokenHub), and Atlas Cloud (removed November 2026). **LiteLLM** is no longer a separate entry — it is now a URL quick-pick under Custom (OpenAI-compatible); see [Self-hosted gateways and third-party inference platforms](#self-hosted-gateways-and-third-party-inference-platforms).
+- **TokenHub (Tencent)**: Tencent Hunyuan has moved to TokenHub, which resells DeepSeek / GLM / Kimi / MiniMax / MiMo alongside its own hy3 / hy4. ⚠ **An API key alone is not enough** — each model must first be enabled on the console's "Online Inference" page (free trial or pay-as-you-go), otherwise every call returns 400 `401006` ("service ID does not exist"). The official endpoint only sends CORS headers on successful responses and answers every preflight with 405, so direct browser calls always fail and **API relay is ON by default**.
+- **OpenCode Console** (formerly OpenCode Zen): an aggregator whose `(free)`-suffixed SKUs cost nothing to use — an account with billing details on file is required, but there is no prepayment. The upstream sends no CORS headers and answers preflights with a 404 page, so **API relay is ON by default** here too.
+- **OpenCode Go**: same host, same account, same API key as OpenCode Console — only three things differ: the request path (`/zen/go/v1` vs `/zen/v1`), the SKUs on offer, and the billing model. Go is a **monthly subscription allowance** with per-model monthly caps, while Console is a prepaid balance — so never describe Go as "top up and go". One workspace can have exactly one Go subscriber. The upstream sends no CORS headers either, so **API relay is ON by default**.
+- **Cerebras**: included for **speed**, not for its catalogue (gpt-oss-120b is also available on Groq). Cerebras is built for speed, which is very noticeable for the short, frequent requests line-by-line translation produces; it also has a free tier (see the vendor site).
+- **YandexGPT (AI Studio)**: needs a **Folder ID** in addition to the API key (grab it from the folders page in the Yandex AI Studio console). For the model field, enter a SKU name (e.g. `yandexgpt-5.1`; Alice AI, Qwen3 and DeepSeek SKUs are also offered) or paste a full `gpt://<folder_id>/<model>/latest` URI. Yandex's API sends no CORS headers, so **API relay is ON by default** (the switch stays user-controllable, and you can point the URL at your own relay instead).
+- **Removed from the service list**: GitHub Models (retired by GitHub), Perplexity Sonar (chat/completions shut down), the old Tencent Hunyuan endpoint (migrated to TokenHub), and Atlas Cloud. **LiteLLM** is no longer a separate entry — it is now a URL quick-pick under Custom (OpenAI-compatible); see [Self-hosted gateways and third-party inference platforms](#self-hosted-gateways-and-third-party-inference-platforms).
 
 ### Regional Endpoint Switcher
 
 Many providers run separate endpoints for Mainland China, International, and US regions. The official endpoints appear as quick-pick chips above the URL field — click to switch:
 
-| Provider           | Available regions                                    |
-| :----------------- | :--------------------------------------------------- |
-| Qwen / Qwen-MT     | Mainland CN / International / US                     |
-| Kimi (Moonshot)    | Mainland CN / International                          |
-| Zhipu GLM          | Mainland CN / International (Z.ai)                   |
-| MiniMax            | Mainland CN / International                          |
-| TokenHub (Tencent) | Mainland CN / International                          |
-| Xiaomi MiMo        | Pay-as-you-go / Token Plan (CN / Singapore / Europe) |
+| Provider           | Available regions                                       |
+| :----------------- | :------------------------------------------------------ |
+| Qwen               | Mainland CN / International / US / Hong Kong            |
+| Qwen-MT            | Mainland CN / International / US                        |
+| Kimi (Moonshot)    | Mainland CN / International                             |
+| Zhipu GLM          | Mainland CN / International (Z.ai)                      |
+| MiniMax            | Mainland CN / International (including the legacy host) |
+| TokenHub (Tencent) | Mainland CN / International                             |
+| Xiaomi MiMo        | Pay-as-you-go / Token Plan (CN / Singapore / Europe)    |
 
 ### URL Auto-Completion
 
 Claude and every OpenAI-protocol provider (including Custom, TranslateGemma, MiLMMT, Qwen / Qwen-MT, Nvidia, and YandexGPT) complete the URL to its full path the moment focus leaves the field; for the rest, a custom URL is normalized automatically before each request is sent. Paste `http://host:port` or `http://host:port/v1` and the tool fills in the rest — the classic "missing `/v1/chat/completions` → connection failure" mistake can't happen.
+
+The **API docs** link next to the service name in the settings drawer follows **the endpoint currently selected**: switch to Qwen's international endpoint or MiMo's Token Plan and it points at that endpoint's own documentation. With a manually entered custom URL it's hidden, so you're never sent to docs that don't match what you're calling.
 
 ## Free machine translation essentials
 
@@ -161,7 +164,7 @@ Qwen-MT is one of the few MT services with **native glossary support**: with the
 
 ### Unsupported Languages
 
-Qwen-MT covers \~92 languages; a number of low-resource ones aren't covered and the UI auto-blocks them with a clear message (the in-app blocklist is authoritative): e.g. Kyrgyz (ky), Turkmen (tk), Tajik (tg), Mongolian (mn), Malayalam (ml), Uyghur (ug), Amharic (am), and dozens more.
+Qwen-MT covers about 90 languages (check the vendor's current language table); a number of low-resource ones aren't covered and the UI auto-blocks them with a clear message (the in-app blocklist is authoritative): e.g. Kyrgyz (ky), Turkmen (tk), Tajik (tg), Mongolian (mn), Malayalam (ml), Uyghur (ug), Amharic (am), and dozens more.
 
 ## API relay & Built-in Proxy
 
@@ -181,7 +184,7 @@ YandexGPT (AI Studio), OpenCode Console, OpenCode Go, TokenHub (Tencent) **defau
 
 ### Built-in Proxy (no switch)
 
-DeepL and Nvidia NIM route through a separate built-in proxy by default. If you specify a custom API URL in settings, the proxy is bypassed and requests go directly to your URL.
+DeepL and Nvidia NIM route through a built-in proxy by default, at `https://api-translate.aishort.top/api/deepl` and `https://api-translate.aishort.top/api/nvidia`. If you specify a custom API URL in settings, the proxy is bypassed and requests go directly to your URL.
 
 ## Custom Third-Party APIs
 
@@ -189,7 +192,7 @@ If a third-party model aggregator, API gateway, or self-hosted endpoint isn't in
 
 ### Configuration example
 
-Open **Translation Settings** → **Select translation service**, pick **Custom (OpenAI-compatible)** at the bottom of **Aggregators & Self-hosted**, and fill in the four fields:
+Click **Translation service settings** in the API status block at the top of the page, then pick **Custom (OpenAI-compatible)** at the bottom of the **Aggregators & Self-hosted** group in the service list on the left, and fill in the four fields:
 
 | Field         | How to fill it                                                                                                                                                                                             | Example                                                          |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
@@ -206,7 +209,7 @@ Web translation runs directly inside your browser. If an unlisted third-party AP
 
 Three ways to use such an API:
 
-1. **Use the CLI (`yarn cli`, easiest)**: Node.js has no browser CORS restriction — pass `-m llm --url ... --api-key ... --model ...` directly (or export your web settings and load them with `-s`); see [Command-line translation](/en/guide/translation/cli.md)
+1. **Use the CLI (`yarn cli`, easiest)**: Node.js has no browser CORS restriction — pass `-m llm --url ... --api-key ... --model ...` directly (or export your web settings via **Back up with credentials** and load them with `-s`); see [Command-line translation](/en/guide/translation/cli.md)
 2. **Deploy your own Cloudflare Worker relay**: host [`scripts/llm-proxy-worker.js`](https://github.com/rockbenben/web-tools-by-ai/blob/main/scripts/llm-proxy-worker.js), add the target's `/chat/completions` URL to `PROVIDER_URLS.llm`, then enable **API relay** and enter your Worker origin in **Relay address**
 3. **Front it with a local CORS-enabled gateway**: route requests through LiteLLM / 9Router / OmniRoute or a local reverse proxy that adds CORS headers, then point Custom to `http://127.0.0.1:...`
 
@@ -255,13 +258,7 @@ Lower "Call Parameters → Concurrent lines" to **2-4** (or match your server's 
 These appear as quick-pick chips next to the URL field. Selecting one also surfaces that runtime's official docs link below the field — provider-level docs can't tell you how to get the server itself running.
 
 :::danger Do not use Ollama for TranslateGemma / MiLMMT
-These two pre-render their prompt and POST it to `/v1/completions`; the whole design rests on the server applying no template of its own. **Ollama still applies the Modelfile template on that endpoint** — three lines of its own source (checked against `ollama/main`, 2026-08-22):
-
-1. `api/types.go`: `// Raw set to true means that no formatting will be applied to the prompt.`
-2. `openai/openai.go`: `FromCompleteRequest` builds `api.GenerateRequest` **without setting `Raw`** → defaults to `false`
-3. `server/routes.go`: `if !req.Raw { tmpl := m.Template … }`
-
-So the carefully pre-rendered prompt gets wrapped a second time — in whatever template the imported GGUF happened to carry, which the client cannot control. Quality degrades for no visible reason and nothing errors. That is why Ollama is **absent** from these two services' chips; use LM Studio / llama.cpp / koboldcpp instead.
+These two pre-render their prompt and POST it to `/v1/completions`; the whole design rests on the server applying no template of its own. **Ollama still applies the Modelfile template on that endpoint**, so the carefully pre-rendered prompt gets wrapped a second time — in whatever template the imported GGUF happened to carry, which the client cannot control. Quality degrades for no visible reason and nothing errors. That is why Ollama is **absent** from these two services' chips; use LM Studio / llama.cpp / koboldcpp instead.
 
 (Custom (OpenAI-compatible) uses `/v1/chat/completions`, where applying the template is exactly right — unaffected.)
 :::
@@ -280,7 +277,7 @@ Google's translation-specialized Gemma model, trained specifically for translati
 - **12B's "multiple options" noise**: this is the model's own behavior, not an integration issue. In testing, 12B often returns several candidate translations for the same sentence with no fixed format — the tool can't filter them out, so the output is full of noise. On home hardware, stick with 4B; if you want to use 12B, verify the output is clean on a short sample before running a full batch
 - **Prompt settings don't apply**: like Qwen-MT, it's a machine-translation service — the prompt is built into the call format; system/user prompts only affect LLM providers
 - **Source language must be explicit** — auto-detect isn't supported
-- **Limited language coverage**: 53 mainstream languages are selectable in the tool (Google's WMT24++ benchmark scope). The other 69 — including Cantonese (yue), Bhojpuri (bho), Wolof (wo), Aragonese (an), Guarani (gn), Kurdish (ckb/kmr) — are blocked by the UI. Use DeepL / Google / Azure / Qwen-MT for broader coverage
+- **Limited language coverage**: 53 mainstream languages are selectable in the tool (Google's WMT24++ benchmark scope). Most others — including Cantonese (yue), Bhojpuri (bho), Wolof (wo), Aragonese (an), Guarani (gn), Kurdish (ckb/kmr) — are blocked by the UI. Use DeepL / Google / Azure / Qwen-MT for broader coverage
 
 ### MiLMMT
 

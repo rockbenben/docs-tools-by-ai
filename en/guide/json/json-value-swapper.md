@@ -2,48 +2,48 @@
 
 # JSON Value Swapper
 
-The [JSON Value Swapper Tool](https://tools.newzone.top/en/json-value-swapper) can automatically swap the values of two specified fields in a JSON array, making your data processing more convenient.
+[JSON Value Swapper](https://tools.newzone.top/en/json-value-swapper) swaps the values of two top-level fields across every item of a JSON array, and checks which items are missing either field.
 
 ![JSON Value Swapper Interface](/img/json-value-swapper-en.webp "JSON Value Swapper Interface")
 
 ## Features
 
-- Automatically detects and displays all available field names in the JSON.
-- Swaps the values of two top-level fields in each object of a JSON array.
+- Lists the array objects' available fields as clickable "Available fields" buttons
+- Swaps the two chosen top-level fields in every array item
+- Preserves all other fields and the overall structure
+- Missing-field detection with an item count
 
-## Usage Steps
+## Usage steps
 
-1. **Input JSON Data**:
-   - **Upload File**: Drag and drop a file containing a JSON array into the upload area, or click to select a file (supports .json and .txt formats).
-   - **Paste Data**: Directly paste your JSON array data into the text box.
+### 1. Input a JSON array
 
-2. **Select the Fields to Swap**:
-   - The system will automatically analyze your data and display all available field names.
-   - Click on the displayed field name button to quickly select, or type into the "Swap Fields 1" and "Swap Fields 2" inputs.
-   - The values corresponding to these fields will be swapped during the processing.
+Paste a JSON array into the input area, or drag a `.json` / `.txt` file into the upload area.
 
-3. **Execute the Swap Operation**:
-   - Click the "Start Swap" button to process the data.
-   - If some objects are missing the specified fields, the system will display a prompt.
+### 2. Choose the fields to swap
 
-4. **Manage Results**:
-   - After the swap is complete, the result will be displayed in the lower section.
-   - You can:
-     - Copy the complete result to the clipboard.
-     - Copy the JSON nodes without wrappers.
-     - Export the result as a JSON file, with the filename automatically appended with a timestamp.
+- The "Available fields" row lists every first-level key found in the array objects; click the buttons to fill "Swap fields 1" and "Swap fields 2"
+- You can also type the two field names manually (case-sensitive)
+- Click "Start swap" once both are filled; with only one filled, the tool asks for two field names
 
-## Advanced Options
+### 3. Run the swap
 
-- **Reset**: Clears all uploaded files, input content, and results.
-- **Large-file friendly**: when processing large JSON data, upload the file instead of pasting it.
+Click "Start swap". Only objects containing both fields are swapped; items missing either field stay unchanged and "Some items missing specified fields" reports the count.
+
+### 4. Manage the result
+
+The result panel offers `Copy`, `Copy node` (strips the outer `{}` / `[]`), and `Export`; exported files are named `json_swapped_<timestamp>.json`.
+
+:::warning First-level fields only
+Nested object fields are out of scope. If the top level is not an array, the tool reports "This tool needs a JSON array; the top level is not an array."
+:::
+
+:::warning Number precision
+JSON numbers are parsed as floating point; integers beyond the safe range (snowflake IDs, for example) may lose precision in the output, and the tool warns before processing.
+:::
 
 ## Notes
 
-- This tool only supports swapping top-level field values of objects in a JSON array and does not support swapping fields in nested objects.
-- JSON field names are case-sensitive, so please ensure the correct field names are entered.
-- If some objects in the array are missing the specified fields, the system will continue processing and provide a prompt.
-- It is recommended to back up your original data before processing important data.
-- Ensure your JSON format is correct, as the tool can only process valid JSON data.
-
-With this simple and easy-to-use tool, you can quickly swap field values in a JSON array, saving time on data processing and boosting your work efficiency.
+- Field names are case-sensitive
+- Non-object array elements are left as-is
+- Back up important data before processing
+- `Clear all` in the input card header clears the entered field names and the result too

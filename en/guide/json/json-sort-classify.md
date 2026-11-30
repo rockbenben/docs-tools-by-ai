@@ -9,10 +9,10 @@
 :::tip 30-second quickstart
 
 1. Paste or upload your JSON array
-2. Pick a **sort method** (Custom Order / Numeric Asc / Numeric Desc)
-3. Fill in the **sort field** (which key to sort by, e.g. `name`, `price`)
-4. **Group field** is optional — fill to bucket first, leave empty to sort the whole array
-5. Click **Process** — array reshuffled per your rules
+2. Pick a **sort type** (Custom order / Numeric ascending / Numeric descending)
+3. Fill in the **sort field** (which field to sort by, e.g. `name`, `price`)
+4. **Group field** is optional — fill it to bucket first and sort within each group; the button then reads **Group**
+5. Click **Sort** / **Group** — the array is reshuffled per your rules
 
 :::
 
@@ -20,16 +20,20 @@
 
 **Group field (optional)**
 
-- Empty: sorts the whole array once
-- Filled: buckets items by this field (buckets ordered by first appearance), then sorts inside each bucket
+- Empty: sorts the whole array once, and the button reads "Sort"
+- Filled: buckets items by this field (buckets ordered by first appearance), then sorts inside each bucket; the button reads "Group"
 
-**Sort strategy + sort field** always apply, whether or not you grouped. Three strategies:
+**Sort type + sort field** always apply, whether or not you grouped. Three types:
 
-| Strategy     | What it does                                                                                                                            |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Custom order | Write the desired order line-by-line in the textbox. **Values not in the list — and an empty list — keep their first-appearance order** |
-| Numeric asc  | Smallest to largest by the sort field                                                                                                   |
-| Numeric desc | Largest to smallest by the sort field                                                                                                   |
+| Type               | What it does                                                                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Custom order       | Write the desired order line-by-line under "Sort order". **Values not in the list — and an empty list — keep their first-appearance order** |
+| Numeric ascending  | Smallest to largest by the sort field; missing or unparseable values go last                                                                |
+| Numeric descending | Largest to smallest by the sort field; missing or unparseable values also go last                                                           |
+
+:::tip Within-group sorting
+With a group field set, the labels change to "Within-group sort" and "Within-group sort field" — same three types and the same field input, just scoped to each bucket.
+:::
 
 ## Example 1: single-field custom order
 
@@ -40,9 +44,9 @@
 To show them as "Banana, Apple, Orange":
 
 - Group field: leave empty
-- Sort strategy: Custom order
+- Sort type: Custom order
 - Sort field: `name`
-- Custom order:
+- Sort order:
 
 ```
 Banana
@@ -64,19 +68,20 @@ Orange
 Group by `type`, then sort each group by `price` ascending:
 
 - Group field: `type`
-- Sort strategy: Numeric asc
-- Sort field: `price`
+- Within-group sort: Numeric ascending
+- Within-group sort field: `price`
 
 Result: Fruit comes first (it appeared first), its items ordered by price asc; then all Drink items, also asc.
 
 ## Three common patterns
 
-- **Group only, preserve original within groups**: Group field = category key; strategy = Custom order with an empty list.
-- **Group then sort by another field**: Group field = category key; strategy = Numeric asc/desc, sort field = numeric key.
-- **Custom order across the whole array**: Leave group field empty; strategy = Custom order with the full list.
+- **Group only, preserve original within groups**: Group field = category key; sort type = Custom order with an empty list.
+- **Group then sort by another field**: Group field = category key; within-group sort = numeric ascending/descending, within-group sort field = numeric key.
+- **Custom order across the whole array**: Leave group field empty; sort type = Custom order with the full list under "Sort order".
 
 ## Other features
 
-- **File upload**: Drag and drop a JSON file instead of pasting.
-- **JSONPath**: Field inputs accept nested paths (e.g. `zh.name`).
-- **Export**: Copy or download the result.
+- **Input**: drag and drop a `.json` / `.txt` file, or paste JSON
+- **Field suggestions**: group and sort field inputs suggest field paths from the current JSON
+- **Export**: copy, copy node, or download the JSON result
+- **Number precision**: JSON numbers are parsed as floating point; integers beyond the safe range may lose precision in the output, and the tool warns beforehand
