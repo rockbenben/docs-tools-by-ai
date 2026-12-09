@@ -528,8 +528,8 @@
     "defaultUseRelay": false,
     "models": [
       {
-        "label": "GLM-5.3",
-        "value": "glm-5.3",
+        "label": "GLM-5.4",
+        "value": "glm-5.4",
         "thinking": true
       },
       {
@@ -572,8 +572,8 @@
         "thinking": true
       },
       {
-        "label": "MiniMax M3",
-        "value": "MiniMax-M3",
+        "label": "MiniMax M4",
+        "value": "MiniMax-M4",
         "thinking": true
       }
     ],
@@ -613,6 +613,11 @@
       {
         "label": "Step 3.7 Flash",
         "value": "step-3.7-flash",
+        "thinking": true
+      },
+      {
+        "label": "Step 5",
+        "value": "step-5",
         "thinking": true
       }
     ],
@@ -843,6 +848,16 @@
         "label": "MiniMax M3",
         "value": "minimax/minimax-m3",
         "thinking": true
+      },
+      {
+        "label": "MiniMax M4",
+        "value": "minimax/minimax-m4",
+        "thinking": true
+      },
+      {
+        "label": "GLM-5.4",
+        "value": "z-ai/glm-5.4",
+        "thinking": true
       }
     ],
     "endpoints": null
@@ -921,6 +936,16 @@
         "label": "Gemini 4 Hydrogen",
         "value": "gemini-4-hydrogen",
         "thinking": null
+      },
+      {
+        "label": "Kimi K3.1 Pro",
+        "value": "kimi-k3.1-pro",
+        "thinking": null
+      },
+      {
+        "label": "Qwen3.8 Max",
+        "value": "qwen3.8-max",
+        "thinking": null
       }
     ],
     "endpoints": null
@@ -936,11 +961,6 @@
     "defaultUseRelay": true,
     "models": [
       {
-        "label": "Hy4 Flash (free)",
-        "value": "hy4-flash-free",
-        "thinking": null
-      },
-      {
         "label": "Muse Spark 1.3 Contributor",
         "value": "muse-spark-1.3-contributor",
         "thinking": null
@@ -951,8 +971,8 @@
         "thinking": null
       },
       {
-        "label": "Hy3",
-        "value": "hy3",
+        "label": "Hy4 Flash",
+        "value": "hy4-flash",
         "thinking": null
       },
       {
@@ -981,8 +1001,8 @@
         "thinking": null
       },
       {
-        "label": "MiniMax M3",
-        "value": "minimax-m3",
+        "label": "MiniMax M4",
+        "value": "minimax-m4",
         "thinking": null
       },
       {
@@ -996,13 +1016,18 @@
         "thinking": null
       },
       {
+        "label": "Step 5",
+        "value": "step-5",
+        "thinking": null
+      },
+      {
         "label": "DeepSeek V4 Pro",
         "value": "deepseek-v4-pro",
         "thinking": null
       },
       {
-        "label": "GLM 5.3",
-        "value": "glm-5.3",
+        "label": "GLM 5.4",
+        "value": "glm-5.4",
         "thinking": null
       },
       {
@@ -1059,8 +1084,8 @@
         "thinking": true
       },
       {
-        "label": "GLM-5.3",
-        "value": "glm-5.3",
+        "label": "GLM-5.4",
+        "value": "glm-5.4",
         "thinking": true
       },
       {
@@ -1074,9 +1099,14 @@
         "thinking": true
       },
       {
-        "label": "MiniMax M3",
-        "value": "minimax-m3",
-        "thinking": true
+        "label": "MiniMax M4",
+        "value": "minimax-m4",
+        "thinking": null
+      },
+      {
+        "label": "Step 5",
+        "value": "step-5",
+        "thinking": null
       },
       {
         "label": "MiMo V2.6 Pro",
@@ -1391,11 +1421,6 @@
         "thinking": true
       },
       {
-        "label": "Kimi K3",
-        "value": "kimi-k3",
-        "thinking": null
-      },
-      {
         "label": "Kimi K3.1 Pro",
         "value": "kimi-k3.1-pro",
         "thinking": null
@@ -1449,8 +1474,8 @@
         "thinking": true
       },
       {
-        "label": "GLM-5.3",
-        "value": "glm-5.3",
+        "label": "GLM-5.4",
+        "value": "glm-5.4",
         "thinking": true
       }
     ],
