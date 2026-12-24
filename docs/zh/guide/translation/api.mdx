@@ -69,43 +69,40 @@ import SupportedLanguages from '../_gen/language-table.mdx';
 主要参数：
 
 - **模型**：可以下拉选，也可以直接输入。下拉里每条显示“友好名 + 真实 SKU”两行，该接口的默认模型带 `default` 标签；厂商刚发布、清单里还没有的 SKU 手填即可。Azure OpenAI 填部署名——工具走的是 **v1 GA** 接口：URL 里填你的资源根，工具自动接上固定的 `/openai/v1` 后缀，所以设置里**已经没有 `apiVersion`（部署版本）这一项**了。
-- **温度（Temperature）**：默认 0.7。技术文档建议 0.2 左右，营销/意译可以放到 0.9。
-  - **五个接口没有这个控件**：OpenAI（推理模型拒绝非默认温度，如 GPT-5.x / 6.x 系列直接报 400）、Claude（在册 SKU 的 adaptive / extended thinking 拒绝 temperature）、Gemini（官方建议保持默认 1.0，调低易导致循环输出）、Kimi (Moonshot)（推理模型服务端锁定温度）、Azure OpenAI。这几家不发送该参数、UI 也不显示输入框，直接用服务端默认值——想控制文风请改用系统提示词或思考强度。
-- **思考模式**：让 AI 多想一步再翻译，质量更高但更慢/更贵。支持的模型会在「模型」下方多出一个下拉，选项**按模型独立保存**，切模型不影响别的设置。形态有四种：
-  - **两档（Off / On）**：DeepSeek（开启即最高档，底层 API 的中间档位对翻译无意义）、Doubao、Zhipu GLM、Xiaomi MiMo、MiniMax M3、Baidu ERNIE 5.0 Thinking、Mistral（Medium 3.5 / Small）、Cohere Command A Reasoning、SiliconFlow —— 这几家的底层 API 只接受 on/off，不接受 effort
-  - **四档（Off / Low / Medium / High）**：其余支持思考的接口，包括 Claude、OpenAI、Qwen、Kimi (Moonshot)、xAI Grok、Groq 与 Cerebras 的 GPT-OSS、Azure OpenAI，以及 OpenRouter 上带思考标记的模型。能否真正关闭按 SKU 的官方声明判断——能关闭的最低档是 Off，不能关闭的见下一条
-  - **最低档标 Min 而不是 Off**：厂商压根没给关闭值的模型，最低一档改标 **Min** —— 它照常推理、照常计费，标成 Off 是撒谎。哪些模型属于这一档会随厂商清单变化，以「模型」下拉里当前的标注为准
-  - **三态（Off / On / Auto）**：在支持思考的接口上填**未列出的自定义模型**时。Auto = 省略思考参数、跟随模型自带默认（用于严格 provider 对非思考 SKU 会报错时的兜底）；默认 Off
-  - **不显示思考控件**：StepFun、YandexGPT、OpenCode Console / Go、TokenHub、Nvidia NIM、Custom (OpenAI-compatible)。聚合网关背后是多家上游，「能不能关思考」逐个型号不同，统一发关闭参数会打到不支持关闭的型号上，因此一律跟随上游模型的服务端默认
+- **温度（Temperature）**：仅在所选接口和模型允许调整时显示；技术文档可尝试较低温度，创意文本可尝试较高温度。固定温度的型号不发送此参数。
+- **思考强度**：仅为已核对的模型和官方端点显示。选择按模型独立保存；短选项组使用按钮，较长选项组使用下拉。**Auto** 不发送专用思考参数，交由服务端默认；**Off** 仅在可关闭时显示，最低档 **Min/Low** 仍会推理和计费。其他档位以实际界面为准。手填未核实型号或自定义地址时不猜测参数，也不强制关闭思考。
 
 ### 部分接口的特别说明
 
-- **TokenHub（腾讯）**：腾讯混元已迁到 TokenHub，除自研 hy3 / hy4 外还转售 DeepSeek / GLM / Kimi / MiniMax / MiMo。⚠ **光有 API Key 调不通** —— 每个模型都要先在控制台的「在线推理」页开通（开启免费体验或启用后付费），否则任何调用都返回 400 `401006`「输入的服务 ID 不存在」。官方端点只在成功响应上发 CORS 头、预检一律 405，浏览器直连必败，因此「中转 API」**默认开启**。
+- **TokenHub（腾讯）**：腾讯混元已迁到 TokenHub，除自研混元系列外还转售 DeepSeek / GLM / Kimi / MiniMax / MiMo。⚠ **光有 API Key 调不通** —— 每个模型都要先在控制台的「在线推理」页开通（开启免费体验或启用后付费），否则任何调用都返回 400 `401006`「输入的服务 ID 不存在」。官方端点只在成功响应上发 CORS 头、预检一律 405，浏览器直连必败，因此「中转 API」**默认开启**。
 - **OpenCode Console**（原 OpenCode Zen）：聚合网关，模型清单里带 `(free)` 后缀的 SKU 用起来免费——需要注册并绑定账单信息，但不预付费。上游完全不发 CORS 头、预检返回 404 页面，因此「中转 API」同样**默认开启**。
-- **OpenCode Go**：与 OpenCode Console **同一个 host、同一个账号、同一把 API Key**，只有三处不同——请求路径（`/zen/go/v1` 与 `/zen/v1`）、在售 SKU 集合、计费形态。Go 是**按月订阅的额度**（官方按模型设每月上限），Console 是充值余额——**别把 Go 写成「充值即用」**。官方限定一个 workspace 只能有一人订阅 Go。上游同样不发 CORS 头，「中转 API」**默认开启**。
-- **Cerebras**：收录它是为了**速度**而不是模型（gpt-oss-120b 在 Groq 上也调得到）。以速度见长，逐行翻译这类高频短请求体感明显；有免费额度（以官网为准）。
+- **OpenCode Go**：与 Console 的在售型号和计费不同，因此保留独立条目。当前 Chat API 基础路径分别为 `/inference/go/openai/v1`、`/inference/openai/v1`，旧 Zen 地址仍可使用。套餐及工作空间权益以 [Go 官方说明](https://opencode.ai/docs/console/go/) 为准。「中转 API」默认开启。
+- **Cerebras**：高吞吐推理服务，适合高频短文本请求。使用前请查阅[官方定价](https://www.cerebras.ai/pricing)及当前赠额资格，不要默认存在免费档。
 - **YandexGPT (AI Studio)**：除 API Key 外还需填写 **Folder ID**（在 Yandex AI Studio 控制台的目录页获取）。模型字段填 SKU 名（如 `yandexgpt-5.1`，也提供 Alice AI、Qwen3、DeepSeek 等 SKU），或直接粘贴完整的 `gpt://<folder_id>/<model>/latest` URI。Yandex 官方接口无 CORS 头，浏览器无法直连，「中转 API」**默认开启**（开关可关闭，也可改填自建中转地址）。
 - **已从服务列表移除的接口**：GitHub Models（官方整家退役）、Perplexity Sonar（chat/completions 下线）、Tencent Hunyuan 旧端点（迁至 TokenHub）、Atlas Cloud。**LiteLLM** 不再是独立条目，改为 Custom (OpenAI-compatible) 的一个 URL 快捷项，见下文 [自建网关与第三方推理平台](#自建网关与第三方推理平台)。
 
 ### 区域端点切换
 
-不少接口在国内、海外、美国有不同的接入地址，URL 输入框上方会以快捷标签列出官方地址，点击即可切换：
+按模型目录与服务定位选择接口：百炼是多模型聚合，千问 AI 平台以 Qwen 自有模型为主。它们是独立服务；其他共用模型目录的地域或计费端点仍可在同一个服务下切换。不同地址可能需要不同 API Key，文档和获取 Key 的入口随所选地址变化，不会自动改动您的凭证。
 
-| 提供商           | 可选区域                                      |
-| ---------------- | --------------------------------------------- |
-| Qwen             | 中国大陆 / 国际 / 美国 / 中国香港             |
-| Qwen-MT          | 中国大陆 / 国际 / 美国                        |
-| Kimi (Moonshot)  | 中国大陆 / 国际                               |
-| Zhipu GLM        | 中国大陆 / 国际（Z.ai）                       |
-| MiniMax          | 中国大陆 / 国际（含旧域名）                   |
-| TokenHub（腾讯） | 中国大陆 / 国际                               |
-| Xiaomi MiMo      | 按量付费 / Token Plan（中国 / 新加坡 / 欧洲） |
+| 提供商 | 可选端点及官方文档 |
+| --- | --- |
+| Alibaba Bailian（阿里云百炼） | [聚合模型 Chat API](https://help.aliyun.com/model-studio/qwen-api-via-openai-chat-completions)，中国大陆 / 国际 / 美国 / 香港及已核对的工作空间地域地址 |
+| Qwen AI Platform（千问 AI 平台） | [Qwen Chat API](https://platform.qianwenai.com/docs/api-reference/chat/openai-chat)，北京、新加坡、香港、美国、德国、日本；[独立 API Key](https://platform.qianwenai.com/home/api-keys) |
+| Qwen-MT | [百炼机器翻译](https://help.aliyun.com/model-studio/machine-translation)，独立翻译协议 |
+| Zhipu GLM | [智谱中国](https://docs.bigmodel.cn/cn/guide/start/model-overview) / [国际 Z.ai](https://docs.z.ai/guides/overview/quick-start) |
+| Kimi (Moonshot) | [中国](https://platform.kimi.com/docs/get-api-key) / [国际](https://platform.kimi.ai/docs/get-your-api-key) |
+| MiniMax | [中国](https://platform.minimax.cn/docs/api-reference/api-overview) / [国际](https://platform.minimax.io/docs/api-reference/api-overview) |
+| TokenHub（腾讯） | 中国大陆 / 国际 |
+| Xiaomi MiMo | [按量 API](https://mimo.mi.com/docs/api/chat/openai-api) / Token Plan（中国、新加坡、欧洲） |
+
+百炼原服务 ID 已改为 `bailian`，千问 AI 平台使用 `qwenPlatform`；旧百炼配置不自动迁移，请重新选择服务并填写相应凭证。Kimi、智谱、MiniMax、MiMo 的服务 ID 不变。注意 MiMo Token Plan、百炼 Token Plan 和方舟 Coding Plan 属专用订阅，不适用于普通批量翻译。请先查看[MiMo 订阅限制](https://mimo.mi.com/docs/tokenplan/subscription)、[百炼使用规范](https://help.aliyun.com/zh/model-studio/token-plan-permissions-and-usage)和[方舟套餐说明](https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh)，通用翻译请选择按量 API。
 
 ### URL 自动补全
 
-Claude 与全部走 OpenAI 协议的接口（含 Custom、TranslateGemma、MiLMMT、Qwen / Qwen-MT、Nvidia、YandexGPT 等）的 URL 字段，在切走焦点时会立即补全为完整路径；其余接口填写的自定义 URL 也会在请求发出前自动规范化。粘贴 `http://host:port` 或 `http://host:port/v1` 即可，不会再出现“少写 `/v1/chat/completions` 导致连不上”的问题。
+Claude 与全部走 OpenAI 协议的接口（含 Custom、TranslateGemma、MiLMMT、Alibaba Bailian / Qwen AI Platform / Qwen-MT、Nvidia、YandexGPT 等）的 URL 字段，在切走焦点时会立即补全为完整路径；其余接口填写的自定义 URL 也会在请求发出前自动规范化。粘贴 `http://host:port` 或 `http://host:port/v1` 即可，不会再出现“少写 `/v1/chat/completions` 导致连不上”的问题。
 
-设置抽屉里服务名旁边的「API 文档」链接会跟着**当前选中的端点**走：换到 Qwen 国际站或 MiMo 的 Token Plan，链接就指向那个端点自己的官方文档；手动填了自定义接口地址时不显示，避免把人带到一份对不上的文档。
+设置抽屉里服务名旁边的「API 文档」链接会跟着**当前选中的端点**走：例如 MiniMax 切换国内或国际节点时，API 文档和获取 Key 的链接均指向对应地区；手动填了自定义接口地址时不显示，避免把人带到一份对不上的文档。
 
 ## 免费机器翻译使用要点
 

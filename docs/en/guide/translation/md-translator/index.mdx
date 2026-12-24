@@ -12,7 +12,7 @@ howto:
   name: How to translate Markdown documents with md-translator
   steps:
     - name: Upload or paste your Markdown file
-      text: Drag or paste a Markdown file into the input area; multiple files can be dropped at once for batch translation. With an empty input, click Load sample to try the workbench first.
+      text: Paste Markdown into the input area or select multiple Markdown files for batch translation.
     - name: Review the structure chips
       text: Under the input, Front Matter, code blocks, formulas, and links are listed as chips marked Protected or Translate with their counts — click a chip to toggle what gets protected.
     - name: Choose the translation options
@@ -24,11 +24,7 @@ howto:
 faq:
   - q: Which free Markdown translation tool works best?
     a: >-
-      MDTranslator is a free, open-source, browser-side Markdown translator: source never leaves your machine, and the
-      API key is saved in this browser and sent with requests to the selected service. Supports Google free translate plus
-      DeepSeek, Claude, GPT, Gemini, DeepL — every translation endpoint is available, covering 130+ target languages.
-      Auto-skips code blocks, LaTeX formulas, link URLs, and Front Matter, so you can publish straight to Hugo, Jekyll,
-      Hexo, VitePress, or Docusaurus with no manual format repair.
+      MDTranslator is a free, open-source Markdown translator with browser-side parsing and export. The language picker offers 130+ target languages; actual availability varies by service. Markdown protection is enabled by default, but review results before publishing. Translation text and any required credentials are sent to the selected provider or configured relay.
   - q: How do I preserve code blocks and formulas when translating Markdown?
     a: >-
       The tool uses a placeholder-protection strategy: fenced code blocks (including nested fences inside lists and
@@ -40,20 +36,10 @@ faq:
       Translation options to Ignore formatting runs plain-text mode, where none of these protections apply.
   - q: Should I use machine translation or AI/LLM for technical documentation? Which is best?
     a: >-
-      AI/LLM is strongly recommended for technical content; machine translation is only good for quick previews.
-      AI/LLM models recognize library names, function names, and variables in context without mistranslating
-      them — Claude leads on API doc terminology accuracy, DeepSeek delivers excellent value,
-      Gemini fits book-length documentation with its long context. Machine translation (Google free, DeepL) is only suitable for quick previews — long Markdown docs get
-      truncated and technical terms slip into everyday words. Full comparison in the [API guide](../api.mdx); configs
-      are shared with [Subtitle Translator](../subtitle-translator/index.mdx) and [JSON Translator](../json-translate/index.mdx).
+      LLMs are useful when context or terminology matters; machine translation can be suitable for straightforward prose. Choose based on supported languages, cost, latency and sample output. See the [API guide](../api.mdx).
   - q: How do I translate a GitHub README or an entire VitePress / Docusaurus doc site?
     a: >-
-      Batch upload your `docs/` directory. With Translate Front Matter turned on, the whole front matter block is
-      translated, including title and description values; the tool has no field whitelist for slug / permalink / date,
-      so review those fields or restore them manually afterwards. Code blocks (including comments inside them) are
-      skipped as a whole by default, leaving only prose outside the blocks. Drop translated files back into the
-      original directory and your framework will pick them up via its `i18n.locales` config. VitePress uses `zh/`,
-      `en/` subfolders; Docusaurus uses the `i18n/{locale}/` structure.
+      Upload the README or select multiple Markdown files. Front Matter is protected by default; enabling its translation sends the whole block, so check slug, permalink and date afterwards. Code blocks are protected by default. Choose the export options and put the resulting files into your framework's locale directories, such as Docusaurus's `i18n/{locale}/`. Nested site structure is not reconstructed automatically.
   - q: Does it support GFM, MDX, or Astro Markdown dialects?
     a: >-
       Full support for standard CommonMark and GFM (GitHub Flavored Markdown) including tables, task lists,
@@ -84,12 +70,7 @@ faq:
       configurations and API keys, so switching between them needs no re-setup.
   - q: Is the translated Markdown uploaded to your server? Is it open source?
     a: >-
-      Fully client-side: Markdown reading, parsing, and translation requests all happen in your browser —
-      original content never touches our servers. LLM engine requests go directly from your browser to your
-      configured API endpoint (OpenAI, DeepSeek, etc.). API keys are saved in this browser and sent with requests
-      to the selected service; with the built-in proxy or a custom relay, the relay also receives the key and the
-      text. Translation cache uses browser IndexedDB. Source code is open on GitHub at
-      [rockbenben/md-translator](https://github.com/rockbenben/md-translator) for self-hosting or auditing.
+      File parsing, output generation, settings, translation cache and history are handled in the browser. Text to be translated and any required credentials are sent to the selected service; a built-in proxy or custom relay also receives them when enabled. Source code is available at [rockbenben/md-translator](https://github.com/rockbenben/md-translator).
 ---
 
 import Info from '../_interface.mdx';
@@ -102,7 +83,7 @@ md-translator is a free online tool purpose-built for translating technical docs
 
 :::tip 30-second quickstart
 
-1. Click **Load sample**, or drag / paste a Markdown file (multiple files at once are supported for batch translation)
+1. Paste Markdown into the input area, or drag / select one or more Markdown files for batch translation
 2. Check the structure chips under the input — format badge, N segments, and Front Matter / code blocks / formulas / links marked Protected or Translate; click a chip to toggle
 3. In Translation options, pick Preserve Markdown or Ignore formatting, and turn on the four translation toggles as needed (only link text is on by default)
 4. Pick source/target language(s), then click **Translate**
@@ -198,7 +179,7 @@ After you upload or paste content, a structure inspector appears under the input
 - Switch to Ignore formatting and the chips are replaced by the note "Plain-text line mode (formatting protection skipped)"
 - The **Extract text** button on the right (disabled while a run is in progress)
 
-With an empty input, **Load sample** appears at the top right: one click fills in the built-in sample (Front Matter, headings, bold, inline code, links, a TypeScript code block, inline and block formulas, blockquote, list) so you can try the chips and result views.
+To try the structure chips, paste a short Markdown document containing headings, links, code or formulas.
 
 ### Translation options
 
@@ -214,9 +195,11 @@ The **Translation options** panel on the right, top to bottom:
 | Translate LaTeX formulas | Off | Translate formula content; keep it off if currency symbols are misread as formulas |
 | Translate text in links | On | Translate the visible text of `[text](URL)`; URLs are always preserved |
 
-Below the toggles: **Headings, lists, quotes, inline code, and HTML tags are preserved automatically.** In multi-language mode, a **Download as one ZIP** toggle appears here too — it packs this file's translations into one ZIP to avoid browsers blocking a run of downloads (one ZIP per source file).
+Below the toggles: **Headings, lists, quotes, inline code, and HTML tags are preserved automatically.** Turn on **Download as ZIP** to package multiple outputs instead of downloading them individually.
 
 The collapsible **Advanced settings** at the bottom holds single-file mode, translation cache, retry count, timeout, remove chars after translation, and the export filename pattern.
+
+Beside Use translation cache in Advanced settings, **Clear cache** opens a confirmation showing the estimated cache size. Clearing deletes cached translations, not translation history or settings, and cannot be undone.
 
 With context-aware translation on, the workbench locks to Ignore formatting and both the segmented control and the four toggles are hidden (see Context-Aware Translation above).
 
@@ -241,7 +224,7 @@ When a single-file translation finishes, the result area appears below the input
 - **Source**: edit the translated Markdown directly; changes propagate to Preview, copy, and export. Edited languages show an Edited badge at the top of the result card (a dot on the language tab in multi-language mode), and Reset edits restores the model output
 - **Extracted text**: after you click Extract text in the input area, this view joins the segmented control with Copy and "Original text (with placeholders)" actions
 
-In multi-language mode there is still a single result card, with a language tab strip above it: one tab per target language that produced a translation, click to switch, and edited languages carry a dot. Each language downloads automatically as soon as it finishes (or lands in one ZIP when Download as one ZIP is on); when more than one target language is selected, an Exported banner above the card lists the exported languages.
+For one source with several targets, switch languages above the result card. Review first, or enable **Auto export** to save immediately and keep the preview.
 
 ### Keeping results aligned with the source
 
@@ -255,10 +238,11 @@ Each result card stores the source snapshot from the moment it was translated, s
 
 ## Batch translation and export
 
-- **Batch upload**: drop multiple Markdown files at once; they translate one after another and failures are summarized. Batch runs don't show a single result card — translated files download automatically
-- **Multi-language**: translate one document into several languages in a single pass; a language tab strip above the result card switches between translations. Translations download automatically per language when the run finishes, or as one archive when **Download as one ZIP** is on (avoiding a run of browser downloads); an Exported banner lists the languages
-- **Export**: click Export on the result card for single-file runs (plus Export all when several results exist, re-exporting the current translations including Source edits); the shared Export folder feature lets Chrome / Edge save silently into a chosen directory
-- **Extract and copy**: Extract text in the input area feeds the result area's Extracted text view, where you can copy plain text or the placeholder-bearing original; the result card copies the active language translation; failed lines keep their original text and appear in the failure panel with Retry failed lines
+Translation batches save files separately by default. Turn on **Download as ZIP** to package multiple outputs. A single output saves directly. Large batches can span multiple ZIP files, and oversized outputs save separately. The export folder only controls where files are saved.
+
+If a batch ZIP fails to save, use **Retry export** to save the pending output without translating again. Use **Resume translation** for unfinished translation work; use **Retry export** when the translations are ready and only saving failed.
+
+Single-source runs show a preview by default. Turn on **Auto export** to save immediately and keep the preview. Export includes the latest edits from the Source view.
 
 ## Use Cases
 
@@ -275,13 +259,13 @@ Before building md-translator, I tested these alternatives — both fell short:
 - **[GT4T](https://www.gt4t.cn/)**: Lets you drag a folder for batch Markdown translation, but only commercial licenses are available — even with your own API key, payment is required. Not a fit for individual users.
 - **[Markdown Docs Translator](https://github.com/ilyachch/md_docs-trans-app)**: Open-source and free, using web-based translation interfaces. Translation is slow and tends to break on long texts.
 
-md-translator differentiates on two fronts: fully free + everything runs in your browser (data never leaves your machine), with deep preservation of Markdown structure (code blocks, LaTeX, FrontMatter).
+md-translator is free to use; selected third-party services may charge for translation. Markdown parsing and structure restoration run in your browser.
 
 ## Frequently Asked Questions
 
 ### Which free Markdown translation tool works best?
 
-MDTranslator is a free, open-source, browser-side Markdown translator: source never leaves your machine, and the API key is saved in this browser and sent with requests to the selected service. Supports Google free translate plus DeepSeek, Claude, GPT, Gemini, DeepL — every translation endpoint is available, covering 130+ target languages. Auto-skips code blocks, LaTeX formulas, link URLs, and Front Matter, so you can publish straight to Hugo, Jekyll, Hexo, VitePress, or Docusaurus with no manual format repair.
+MDTranslator is a free, open-source Markdown translator with browser-side parsing and export. The language picker offers 130+ target languages; actual availability varies by service. Markdown protection is enabled by default, but review results before publishing. Translation text and any required credentials are sent to the selected provider or configured relay.
 
 ### How do I preserve code blocks and formulas when translating Markdown?
 
@@ -289,11 +273,11 @@ The tool uses a placeholder-protection strategy: fenced code blocks (including n
 
 ### Should I use machine translation or AI/LLM for technical documentation? Which is best?
 
-AI/LLM strongly recommended — models recognize library names, function names, and variables in context without mistranslating them. **Claude** leads on API doc terminology accuracy, **DeepSeek** delivers excellent value, **Gemini** fits book-length documentation with its long context. Machine translation only suits quick previews — long Markdown docs get truncated. Full engine comparison in the [API guide](../api.mdx); configs are shared across all three translation tools.
+LLMs are useful when context or terminology matters; machine translation can be suitable for straightforward prose. Choose based on supported languages, cost, latency and sample output. See the [API guide](../api.mdx).
 
 ### How do I translate a GitHub README or an entire VitePress / Docusaurus doc site?
 
-Batch upload your `docs/` directory. With Translate Front Matter turned on, the whole front matter block is translated, including title and description values; the tool has no field whitelist for slug / permalink / date, so review those fields or restore them manually afterwards. Code blocks (including comments inside them) are skipped as a whole by default, leaving only prose outside the blocks. Drop translated files back into the original directory and your framework will pick them up via its `i18n.locales` config. VitePress uses `zh/`, `en/` subfolders; Docusaurus uses the `i18n/{locale}/` structure.
+Upload the README or select multiple Markdown files. Front Matter is protected by default; enabling its translation sends the whole block, so check slug, permalink and date afterwards. Code blocks are protected by default. Choose the export options and put the resulting files into your framework's locale directories, such as Docusaurus's `i18n/{locale}/`. Nested site structure is not reconstructed automatically.
 
 ### Does it support GFM, MDX, or Astro Markdown dialects?
 

@@ -167,6 +167,11 @@
         "label": "koboldcpp",
         "url": "http://127.0.0.1:5001/v1/chat/completions",
         "docs": "https://github.com/LostRuins/koboldcpp/wiki"
+      },
+      {
+        "label": "Rapid-MLX",
+        "url": "http://127.0.0.1:8000/v1/chat/completions",
+        "docs": "https://github.com/raullenchai/Rapid-MLX"
       }
     ]
   },
@@ -211,6 +216,11 @@
         "label": "koboldcpp",
         "url": "http://127.0.0.1:5001/v1/chat/completions",
         "docs": "https://github.com/LostRuins/koboldcpp/wiki"
+      },
+      {
+        "label": "Rapid-MLX",
+        "url": "http://127.0.0.1:8000/v1/chat/completions",
+        "docs": "https://github.com/raullenchai/Rapid-MLX"
       }
     ]
   },
@@ -227,12 +237,12 @@
       {
         "label": "DeepSeek Flash",
         "value": "deepseek-flash",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "DeepSeek V4 Pro",
         "value": "deepseek-v4-pro",
-        "thinking": true
+        "thinking": null
       }
     ],
     "endpoints": null
@@ -248,24 +258,24 @@
     "defaultUseRelay": false,
     "models": [
       {
-        "label": "GPT-6.2 Astra",
-        "value": "gpt-6.2-astra",
-        "thinking": true
+        "label": "GPT-6.3 Astra",
+        "value": "gpt-6.3-astra",
+        "thinking": null
       },
       {
         "label": "GPT-6.2 Sol",
         "value": "gpt-6.2-sol",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "GPT-6.1 Terra",
         "value": "gpt-6.1-terra",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "GPT-6 Luna",
         "value": "gpt-6-luna",
-        "thinking": true
+        "thinking": null
       }
     ],
     "endpoints": null
@@ -276,29 +286,29 @@
     "category": "llm",
     "kind": "custom",
     "hidden": false,
-    "docs": "https://platform.claude.com/docs/en/intro",
-    "defaultModel": "claude-sonnet-5-5",
+    "docs": "https://platform.claude.com/docs/en/home",
+    "defaultModel": "claude-sonnet-5-6",
     "defaultUseRelay": false,
     "models": [
       {
-        "label": "Claude Opus 5.5",
-        "value": "claude-opus-5-5",
-        "thinking": true
+        "label": "Claude Opus 5.6",
+        "value": "claude-opus-5-6",
+        "thinking": null
       },
       {
-        "label": "Claude Sonnet 5.5",
-        "value": "claude-sonnet-5-5",
-        "thinking": true
+        "label": "Claude Sonnet 5.6",
+        "value": "claude-sonnet-5-6",
+        "thinking": null
       },
       {
         "label": "Claude Haiku 5.5",
         "value": "claude-haiku-5-5",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Claude Fable 5.2",
         "value": "claude-fable-5-2",
-        "thinking": true
+        "thinking": null
       }
     ],
     "endpoints": [
@@ -316,87 +326,97 @@
     "kind": "custom",
     "hidden": false,
     "docs": "https://aistudio.google.com/api-reference/generate-content",
-    "defaultModel": "gemini-4-hydrogen",
+    "defaultModel": "gemini-helium",
     "defaultUseRelay": null,
     "models": [
       {
         "label": "Gemini 4 Carbon",
         "value": "gemini-4-carbon",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Gemini 4 Neon",
         "value": "gemini-4-neon",
-        "thinking": true
+        "thinking": null
       },
       {
-        "label": "Gemini 4 Hydrogen",
-        "value": "gemini-4-hydrogen",
-        "thinking": true
+        "label": "Gemini Helium",
+        "value": "gemini-helium",
+        "thinking": null
       },
       {
         "label": "Gemini 3.5 Flash Lite",
         "value": "gemini-3.5-flash-lite",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Gemma 4 31B",
         "value": "gemma-4-31b-it",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Gemma 4 26B A4B",
         "value": "gemma-4-26b-a4b-it",
-        "thinking": true
+        "thinking": null
       }
     ],
     "endpoints": null
   },
   {
-    "key": "qwen",
-    "label": "Qwen",
+    "key": "qwenPlatform",
+    "label": "Qwen AI Platform",
     "category": "llm",
     "kind": "openai-compat",
     "hidden": false,
-    "docs": "https://help.aliyun.com/model-studio/qwen-api-via-openai-chat-completions",
+    "docs": "https://platform.qianwenai.com/docs/api-reference/chat/openai-chat",
     "defaultModel": "qwen3.8-flash",
     "defaultUseRelay": false,
     "models": [
       {
         "label": "Qwen4 Max",
         "value": "qwen4-max",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Qwen3.8 Max",
         "value": "qwen3.8-max",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Qwen3.8 Flash",
         "value": "qwen3.8-flash",
-        "thinking": true
+        "thinking": null
       }
     ],
     "endpoints": [
       {
-        "label": "Mainland (CN)",
-        "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "label": "Beijing (CN)",
+        "url": "https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1/chat/completions",
         "docs": null
       },
       {
-        "label": "International",
-        "url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",
-        "docs": null
-      },
-      {
-        "label": "US",
-        "url": "https://dashscope-us.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "label": "Singapore",
+        "url": "https://ap-southeast-1.maas.qianwenaiapi.com/compatible-mode/v1/chat/completions",
         "docs": null
       },
       {
         "label": "Hong Kong",
-        "url": "https://cn-hongkong.dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "url": "https://cn-hongkong.maas.qianwenaiapi.com/compatible-mode/v1/chat/completions",
+        "docs": null
+      },
+      {
+        "label": "US (Virginia)",
+        "url": "https://us-east-1.maas.qianwenaiapi.com/compatible-mode/v1/chat/completions",
+        "docs": null
+      },
+      {
+        "label": "Germany (Frankfurt)",
+        "url": "https://eu-central-1.maas.qianwenaiapi.com/compatible-mode/v1/chat/completions",
+        "docs": null
+      },
+      {
+        "label": "Japan (Tokyo)",
+        "url": "https://ap-northeast-1.maas.qianwenaiapi.com/compatible-mode/v1/chat/completions",
         "docs": null
       }
     ]
@@ -414,17 +434,17 @@
       {
         "label": "Kimi K3.1 Pro",
         "value": "kimi-k3.1-pro",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Kimi K3.1 Pro HighSpeed",
         "value": "kimi-k3.1-pro-highspeed",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Kimi K3",
         "value": "kimi-k3",
-        "thinking": true
+        "thinking": null
       }
     ],
     "endpoints": [
@@ -436,7 +456,7 @@
       {
         "label": "International",
         "url": "https://api.moonshot.ai/v1/chat/completions",
-        "docs": null
+        "docs": "https://platform.kimi.ai/docs/models"
       }
     ]
   },
@@ -453,22 +473,22 @@
       {
         "label": "Doubao Seed Evolving",
         "value": "doubao-seed-evolving",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Doubao Seed 2.1 Pro",
         "value": "doubao-seed-2-1-pro-260915",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Doubao Seed 2.1 Lite",
         "value": "doubao-seed-2-1-lite-260915",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Doubao Seed 2.1 Turbo",
         "value": "doubao-seed-2-1-turbo-260628",
-        "thinking": true
+        "thinking": null
       }
     ],
     "endpoints": null
@@ -486,12 +506,12 @@
       {
         "label": "MiMo V2.6 Flash",
         "value": "mimo-v2.6-flash",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "MiMo V2.6 Pro",
         "value": "mimo-v2.6-pro",
-        "thinking": true
+        "thinking": null
       }
     ],
     "endpoints": [
@@ -503,17 +523,17 @@
       {
         "label": "Token Plan (CN)",
         "url": "https://token-plan-cn.xiaomimimo.com/v1/chat/completions",
-        "docs": null
+        "docs": "https://mimo.mi.com/docs/en-US/tokenplan/Token%20Plan/quick-access"
       },
       {
         "label": "Token Plan (Singapore)",
         "url": "https://token-plan-sgp.xiaomimimo.com/v1/chat/completions",
-        "docs": null
+        "docs": "https://mimo.mi.com/docs/en-US/tokenplan/Token%20Plan/quick-access"
       },
       {
         "label": "Token Plan (Europe)",
         "url": "https://token-plan-ams.xiaomimimo.com/v1/chat/completions",
-        "docs": null
+        "docs": "https://mimo.mi.com/docs/en-US/tokenplan/Token%20Plan/quick-access"
       }
     ]
   },
@@ -530,17 +550,17 @@
       {
         "label": "GLM-5.4",
         "value": "glm-5.4",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "GLM-5.3 Flash",
         "value": "glm-5.3-flash",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "GLM-5.3 FlashX",
         "value": "glm-5.3-flashx",
-        "thinking": true
+        "thinking": null
       }
     ],
     "endpoints": [
@@ -552,7 +572,7 @@
       {
         "label": "International (Z.ai)",
         "url": "https://api.z.ai/api/paas/v4/chat/completions",
-        "docs": null
+        "docs": "https://docs.z.ai/api-reference/llm/chat-completion"
       }
     ]
   },
@@ -562,19 +582,19 @@
     "category": "llm",
     "kind": "openai-compat",
     "hidden": false,
-    "docs": "https://platform.minimax.io/docs/api-reference/text-chat-openai",
+    "docs": "https://platform.minimax.cn/docs/api-reference/text-chat-openai",
     "defaultModel": "MiniMax-M3.1-Flash",
     "defaultUseRelay": false,
     "models": [
       {
         "label": "MiniMax M3.1 Flash",
         "value": "MiniMax-M3.1-Flash",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "MiniMax M4",
         "value": "MiniMax-M4",
-        "thinking": true
+        "thinking": null
       }
     ],
     "endpoints": [
@@ -584,14 +604,9 @@
         "docs": null
       },
       {
-        "label": "Mainland (CN, legacy)",
-        "url": "https://api.minimaxi.com/v1/chat/completions",
-        "docs": null
-      },
-      {
         "label": "International",
         "url": "https://api.minimax.io/v1/chat/completions",
-        "docs": null
+        "docs": "https://platform.minimax.io/docs/api-reference/text-chat-openai"
       }
     ]
   },
@@ -613,12 +628,12 @@
       {
         "label": "Step 3.7 Flash",
         "value": "step-3.7-flash",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Step 5",
         "value": "step-5",
-        "thinking": true
+        "thinking": null
       }
     ],
     "endpoints": null
@@ -654,7 +669,7 @@
       {
         "label": "Mistral Small 4",
         "value": "mistral-small-latest",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Ministral 3 14B",
@@ -670,17 +685,33 @@
     "category": "llm",
     "kind": "openai-compat",
     "hidden": false,
-    "docs": "https://docs.x.ai/developers/models",
+    "docs": "https://docs.grok.com/developers/rest-api-reference/inference",
     "defaultModel": "grok-4.7",
     "defaultUseRelay": false,
     "models": [
       {
         "label": "Grok 4.7",
         "value": "grok-4.7",
-        "thinking": true
+        "thinking": null
       }
     ],
-    "endpoints": null
+    "endpoints": [
+      {
+        "label": "Global",
+        "url": "https://api.grok.com/v1/chat/completions",
+        "docs": null
+      },
+      {
+        "label": "United States",
+        "url": "https://us.api.grok.com/v1/chat/completions",
+        "docs": null
+      },
+      {
+        "label": "Global (Legacy)",
+        "url": "https://api.x.ai/v1/chat/completions",
+        "docs": null
+      }
+    ]
   },
   {
     "key": "cohere",
@@ -695,12 +726,12 @@
       {
         "label": "Command A Plus",
         "value": "command-a-plus-05-2026",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Command A Reasoning",
         "value": "command-a-reasoning-08-2025",
-        "thinking": true
+        "thinking": null
       }
     ],
     "endpoints": null
@@ -711,7 +742,7 @@
     "category": "llm",
     "kind": "custom",
     "hidden": false,
-    "docs": "https://aistudio.yandex.ru/en/docs/ai-studio/concepts/api",
+    "docs": "https://aistudio.yandex.ru/en/docs/ai-studio/operations/generation/completions-basic",
     "defaultModel": "yandexgpt-5.1",
     "defaultUseRelay": true,
     "models": [
@@ -741,14 +772,29 @@
         "thinking": null
       },
       {
+        "label": "Qwen4 35B A3B",
+        "value": "qwen4-35b-a3b",
+        "thinking": null
+      },
+      {
         "label": "Qwen3.6 35B",
         "value": "qwen3.6-35b-a3b",
+        "thinking": null
+      },
+      {
+        "label": "GLM-5.4",
+        "value": "glm-5.4",
         "thinking": null
       }
     ],
     "endpoints": [
       {
-        "label": "Yandex Cloud",
+        "label": "Yandex AI Studio",
+        "url": "https://ai.api.cloud.yandex.net/v1/chat/completions",
+        "docs": null
+      },
+      {
+        "label": "Yandex Cloud (Legacy)",
         "url": "https://llm.api.cloud.yandex.net/v1/chat/completions",
         "docs": null
       }
@@ -761,83 +807,78 @@
     "kind": "openai-compat",
     "hidden": false,
     "docs": "https://openrouter.ai/docs/guides/best-practices/reasoning-tokens",
-    "defaultModel": "nvidia/nemotron-3.5-lightning:free",
+    "defaultModel": "google/gemma-4-26b-a4b-it:free",
     "defaultUseRelay": false,
     "models": [
       {
+        "label": "DeepSeek V4.1 Flash 1214",
+        "value": "deepseek/deepseek-v4.1-flash-1214",
+        "thinking": null
+      },
+      {
         "label": "DeepSeek V4.1 Flash",
         "value": "deepseek/deepseek-v4.1-flash",
-        "thinking": true
+        "thinking": null
       },
       {
-        "label": "Hy3",
-        "value": "tencent/hy3",
-        "thinking": true
+        "label": "Claude Sonnet 5.6",
+        "value": "anthropic/claude-sonnet-5.6",
+        "thinking": null
       },
       {
-        "label": "Claude Sonnet 5",
-        "value": "anthropic/claude-sonnet-5",
-        "thinking": true
-      },
-      {
-        "label": "Claude Sonnet 5.5",
-        "value": "anthropic/claude-sonnet-5.5",
-        "thinking": true
-      },
-      {
-        "label": "Claude Opus 5.5",
-        "value": "anthropic/claude-opus-5.5",
-        "thinking": true
+        "label": "Claude Opus 5.6",
+        "value": "anthropic/claude-opus-5.6",
+        "thinking": null
       },
       {
         "label": "Gemini 3.8 Flash",
         "value": "google/gemini-3.8-flash",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Gemini 4 Carbon",
         "value": "google/gemini-4-carbon",
-        "thinking": true
+        "thinking": null
       },
       {
-        "label": "Gemini 4 Hydrogen",
-        "value": "google/gemini-4-hydrogen",
-        "thinking": true
+        "label": "Gemini Helium",
+        "value": "google/gemini-helium",
+        "thinking": null
       },
       {
         "label": "Qwen4 Max",
         "value": "qwen/qwen4-max",
-        "thinking": true
+        "thinking": null
       },
       {
-        "label": "GPT-6.2 Astra",
-        "value": "openai/gpt-6.2-astra",
-        "thinking": true
+        "label": "GPT-6.3 Astra",
+        "value": "openai/gpt-6.3-astra",
+        "thinking": null
       },
       {
         "label": "GPT-6 Luna",
         "value": "openai/gpt-6-luna",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "GLM-5.3",
         "value": "z-ai/glm-5.3",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Grok 4.7",
         "value": "x-ai/grok-4.7",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Kimi K3",
         "value": "moonshotai/kimi-k3",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Kimi K3.1 Pro",
         "value": "moonshotai/kimi-k3.1-pro",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Nemotron 3.5 Lightning (free)",
@@ -845,189 +886,36 @@
         "thinking": null
       },
       {
-        "label": "MiniMax M3",
-        "value": "minimax/minimax-m3",
-        "thinking": true
+        "label": "Gemma 4 26B A4B (free)",
+        "value": "google/gemma-4-26b-a4b-it:free",
+        "thinking": null
       },
       {
         "label": "MiniMax M4",
         "value": "minimax/minimax-m4",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "GLM-5.4",
         "value": "z-ai/glm-5.4",
-        "thinking": true
-      }
-    ],
-    "endpoints": null
-  },
-  {
-    "key": "opencodeZen",
-    "label": "OpenCode Console",
-    "category": "aggregator",
-    "kind": "openai-compat",
-    "hidden": false,
-    "docs": "https://opencode.ai/docs/console/models/",
-    "defaultModel": "deepseek-v4.1-flash",
-    "defaultUseRelay": true,
-    "models": [
-      {
-        "label": "Big Pickle (free)",
-        "value": "big-pickle",
-        "thinking": null
-      },
-      {
-        "label": "MiMo V2.6 Flash (free)",
-        "value": "mimo-v2.6-flash-free",
-        "thinking": null
-      },
-      {
-        "label": "Nemotron 3.5 Lightning (free)",
-        "value": "nemotron-3.5-lightning-free",
-        "thinking": null
-      },
-      {
-        "label": "Hy4 Flash (free)",
-        "value": "hy4-flash-free",
-        "thinking": null
-      },
-      {
-        "label": "DeepSeek V4.1 Flash",
-        "value": "deepseek-v4.1-flash",
-        "thinking": null
-      },
-      {
-        "label": "Qwen3.8 Flash",
-        "value": "qwen3.8-flash",
-        "thinking": null
-      },
-      {
-        "label": "GLM 5.3 Flash",
-        "value": "glm-5.3-flash",
-        "thinking": null
-      },
-      {
-        "label": "MiniMax M3",
-        "value": "minimax-m3",
-        "thinking": null
-      },
-      {
-        "label": "Qwen3.6 Plus",
-        "value": "qwen3.6-plus",
-        "thinking": null
-      },
-      {
-        "label": "GLM 5.3",
-        "value": "glm-5.3",
-        "thinking": null
-      },
-      {
-        "label": "DeepSeek V4 Pro",
-        "value": "deepseek-v4-pro",
-        "thinking": null
-      },
-      {
-        "label": "Kimi K3",
-        "value": "kimi-k3",
-        "thinking": null
-      },
-      {
-        "label": "Gemini 4 Hydrogen",
-        "value": "gemini-4-hydrogen",
-        "thinking": null
-      },
-      {
-        "label": "Kimi K3.1 Pro",
-        "value": "kimi-k3.1-pro",
-        "thinking": null
-      },
-      {
-        "label": "Qwen3.8 Max",
-        "value": "qwen3.8-max",
         "thinking": null
       }
     ],
     "endpoints": null
   },
   {
-    "key": "opencodeGo",
-    "label": "OpenCode Go",
+    "key": "bailian",
+    "label": "Alibaba Bailian",
     "category": "aggregator",
     "kind": "openai-compat",
     "hidden": false,
-    "docs": "https://opencode.ai/docs/console/go/",
-    "defaultModel": "mimo-v2.6-flash",
-    "defaultUseRelay": true,
+    "docs": "https://help.aliyun.com/model-studio/qwen-api-via-openai-chat-completions",
+    "defaultModel": "qwen3.8-flash",
+    "defaultUseRelay": false,
     "models": [
       {
-        "label": "Muse Spark 1.3 Contributor",
-        "value": "muse-spark-1.3-contributor",
-        "thinking": null
-      },
-      {
-        "label": "MiMo V2.6 Flash",
-        "value": "mimo-v2.6-flash",
-        "thinking": null
-      },
-      {
-        "label": "Hy4 Flash",
-        "value": "hy4-flash",
-        "thinking": null
-      },
-      {
-        "label": "Hy4",
-        "value": "hy4",
-        "thinking": null
-      },
-      {
-        "label": "Qwen3.8 Flash",
-        "value": "qwen3.8-flash",
-        "thinking": null
-      },
-      {
-        "label": "GLM 5.3 Flash",
-        "value": "glm-5.3-flash",
-        "thinking": null
-      },
-      {
-        "label": "DeepSeek V4.1 Flash",
-        "value": "deepseek-v4.1-flash",
-        "thinking": null
-      },
-      {
-        "label": "MiniMax M3.1 Flash",
-        "value": "minimax-m3.1-flash",
-        "thinking": null
-      },
-      {
-        "label": "MiniMax M4",
-        "value": "minimax-m4",
-        "thinking": null
-      },
-      {
-        "label": "Qwen3.7 Plus",
-        "value": "qwen3.7-plus",
-        "thinking": null
-      },
-      {
-        "label": "MiMo V2.6 Pro",
-        "value": "mimo-v2.6-pro",
-        "thinking": null
-      },
-      {
-        "label": "Step 5",
-        "value": "step-5",
-        "thinking": null
-      },
-      {
-        "label": "DeepSeek V4 Pro",
-        "value": "deepseek-v4-pro",
-        "thinking": null
-      },
-      {
-        "label": "GLM 5.4",
-        "value": "glm-5.4",
+        "label": "Qwen4 Max",
+        "value": "qwen4-max",
         "thinking": null
       },
       {
@@ -1036,17 +924,33 @@
         "thinking": null
       },
       {
-        "label": "Kimi K3",
-        "value": "kimi-k3",
-        "thinking": null
-      },
-      {
-        "label": "Kimi K3.1 Pro",
-        "value": "kimi-k3.1-pro",
+        "label": "Qwen3.8 Flash",
+        "value": "qwen3.8-flash",
         "thinking": null
       }
     ],
-    "endpoints": null
+    "endpoints": [
+      {
+        "label": "Mainland (CN)",
+        "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "docs": null
+      },
+      {
+        "label": "International",
+        "url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "docs": null
+      },
+      {
+        "label": "US",
+        "url": "https://dashscope-us.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "docs": null
+      },
+      {
+        "label": "Hong Kong",
+        "url": "https://cn-hongkong.dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "docs": null
+      }
+    ]
   },
   {
     "key": "tokenhub",
@@ -1061,17 +965,17 @@
       {
         "label": "Hunyuan hy4 Flash",
         "value": "hy4-flash",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Hunyuan hy4",
         "value": "hy4",
-        "thinking": true
+        "thinking": null
       },
       {
-        "label": "Hunyuan hy3",
-        "value": "hy3",
-        "thinking": true
+        "label": "DeepSeek V4.1 Flash 1214",
+        "value": "deepseek-v4.1-flash-1214",
+        "thinking": null
       },
       {
         "label": "DeepSeek V4.1 Flash",
@@ -1081,22 +985,22 @@
       {
         "label": "DeepSeek V4 Pro",
         "value": "deepseek-v4-pro",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "GLM-5.4",
         "value": "glm-5.4",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Kimi K3",
         "value": "kimi-k3",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Kimi K3.1 Pro",
         "value": "kimi-k3.1-pro",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "MiniMax M4",
@@ -1128,6 +1032,185 @@
     ]
   },
   {
+    "key": "siliconflow",
+    "label": "SiliconFlow",
+    "category": "aggregator",
+    "kind": "openai-compat",
+    "hidden": false,
+    "docs": "https://docs.siliconflow.cn/docs/api/chat-completions-post",
+    "defaultModel": "deepseek-ai/DeepSeek-V4-Flash",
+    "defaultUseRelay": false,
+    "models": [
+      {
+        "label": "DeepSeek V4.1 Flash 1214",
+        "value": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "thinking": null
+      },
+      {
+        "label": "DeepSeek V4 Flash",
+        "value": "deepseek-ai/DeepSeek-V4-Flash",
+        "thinking": null
+      },
+      {
+        "label": "DeepSeek V4 Pro",
+        "value": "deepseek-ai/DeepSeek-V4-Pro",
+        "thinking": null
+      },
+      {
+        "label": "GLM-5.3",
+        "value": "zai-org/GLM-5.3",
+        "thinking": null
+      },
+      {
+        "label": "Qwen3.8 27B",
+        "value": "Qwen/Qwen3.8-27B",
+        "thinking": null
+      }
+    ],
+    "endpoints": null
+  },
+  {
+    "key": "opencodeZen",
+    "label": "OpenCode Console",
+    "category": "aggregator",
+    "kind": "openai-compat",
+    "hidden": false,
+    "docs": "https://opencode.ai/docs/console/models/",
+    "defaultModel": "deepseek-v4.1-flash",
+    "defaultUseRelay": true,
+    "models": [
+      {
+        "label": "DeepSeek V4.1 Flash 1214",
+        "value": "deepseek-v4.1-flash",
+        "thinking": null
+      },
+      {
+        "label": "GLM 5.3 Flash",
+        "value": "glm-5.3-flash",
+        "thinking": null
+      },
+      {
+        "label": "MiniMax M3.1 Flash",
+        "value": "minimax-m3.1-flash",
+        "thinking": null
+      },
+      {
+        "label": "Hy4",
+        "value": "hy4",
+        "thinking": null
+      },
+      {
+        "label": "GLM 5.3",
+        "value": "glm-5.3",
+        "thinking": null
+      },
+      {
+        "label": "DeepSeek V4 Pro",
+        "value": "deepseek-v4-pro",
+        "thinking": null
+      },
+      {
+        "label": "Kimi K3",
+        "value": "kimi-k3",
+        "thinking": null
+      },
+      {
+        "label": "Kimi K3.1 Pro",
+        "value": "kimi-k3.1-pro",
+        "thinking": null
+      },
+      {
+        "label": "Qwen3.8 Max",
+        "value": "qwen3.8-max",
+        "thinking": null
+      }
+    ],
+    "endpoints": null
+  },
+  {
+    "key": "opencodeGo",
+    "label": "OpenCode Go",
+    "category": "aggregator",
+    "kind": "openai-compat",
+    "hidden": false,
+    "docs": "https://opencode.ai/docs/console/go/",
+    "defaultModel": "mimo-v2.6-flash",
+    "defaultUseRelay": true,
+    "models": [
+      {
+        "label": "Kimi K3.2 Flash",
+        "value": "kimi-k3.2-flash",
+        "thinking": null
+      },
+      {
+        "label": "MiMo V2.6 Flash",
+        "value": "mimo-v2.6-flash",
+        "thinking": null
+      },
+      {
+        "label": "Hy4 Flash",
+        "value": "hy4-flash",
+        "thinking": null
+      },
+      {
+        "label": "Hy4",
+        "value": "hy4",
+        "thinking": null
+      },
+      {
+        "label": "GLM 5.3 Flash",
+        "value": "glm-5.3-flash",
+        "thinking": null
+      },
+      {
+        "label": "DeepSeek V4.1 Flash 1214",
+        "value": "deepseek-v4.1-flash",
+        "thinking": null
+      },
+      {
+        "label": "MiniMax M3.1 Flash",
+        "value": "minimax-m3.1-flash",
+        "thinking": null
+      },
+      {
+        "label": "MiniMax M4",
+        "value": "minimax-m4",
+        "thinking": null
+      },
+      {
+        "label": "MiMo V2.6 Pro",
+        "value": "mimo-v2.6-pro",
+        "thinking": null
+      },
+      {
+        "label": "Step 5",
+        "value": "step-5",
+        "thinking": null
+      },
+      {
+        "label": "DeepSeek V4 Pro",
+        "value": "deepseek-v4-pro",
+        "thinking": null
+      },
+      {
+        "label": "GLM 5.4",
+        "value": "glm-5.4",
+        "thinking": null
+      },
+      {
+        "label": "Kimi K3",
+        "value": "kimi-k3",
+        "thinking": null
+      },
+      {
+        "label": "Kimi K3.1 Pro",
+        "value": "kimi-k3.1-pro",
+        "thinking": null
+      }
+    ],
+    "endpoints": null
+  },
+  {
     "key": "groq",
     "label": "Groq",
     "category": "aggregator",
@@ -1140,12 +1223,12 @@
       {
         "label": "GPT-OSS 20B",
         "value": "openai/gpt-oss-20b",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "GPT-OSS 120B",
         "value": "openai/gpt-oss-120b",
-        "thinking": true
+        "thinking": null
       }
     ],
     "endpoints": null
@@ -1163,44 +1246,11 @@
       {
         "label": "GPT-OSS 120B",
         "value": "gpt-oss-120b",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Qwen 3.8 27B",
         "value": "qwen-3.8-27b",
-        "thinking": true
-      }
-    ],
-    "endpoints": null
-  },
-  {
-    "key": "siliconflow",
-    "label": "SiliconFlow",
-    "category": "aggregator",
-    "kind": "openai-compat",
-    "hidden": false,
-    "docs": "https://docs.siliconflow.cn/docs/api/chat-completions-post",
-    "defaultModel": "deepseek-ai/DeepSeek-V4-Flash",
-    "defaultUseRelay": false,
-    "models": [
-      {
-        "label": "DeepSeek V4 Flash",
-        "value": "deepseek-ai/DeepSeek-V4-Flash",
-        "thinking": true
-      },
-      {
-        "label": "DeepSeek V4 Pro",
-        "value": "deepseek-ai/DeepSeek-V4-Pro",
-        "thinking": true
-      },
-      {
-        "label": "GLM-5.3",
-        "value": "zai-org/GLM-5.3",
-        "thinking": null
-      },
-      {
-        "label": "Qwen3.8 27B",
-        "value": "Qwen/Qwen3.8-27B",
         "thinking": null
       }
     ],
@@ -1260,39 +1310,39 @@
     "defaultUseRelay": null,
     "models": [
       {
-        "label": "GPT-6.2 Astra",
-        "value": "gpt-6.2-astra",
-        "thinking": true
+        "label": "GPT-6.3 Astra",
+        "value": "gpt-6.3-astra",
+        "thinking": null
       },
       {
         "label": "GPT-6.2 Sol",
         "value": "gpt-6.2-sol",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "GPT-6.1 Terra",
         "value": "gpt-6.1-terra",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "GPT-6 Luna",
         "value": "gpt-6-luna",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "GPT-5.6 Sol",
         "value": "gpt-5.6-sol",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "GPT-5.6 Terra",
         "value": "gpt-5.6-terra",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "GPT-5.6 Luna",
         "value": "gpt-5.6-luna",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "GPT-chat-latest",
@@ -1302,7 +1352,7 @@
       {
         "label": "GPT-5.4 Mini",
         "value": "gpt-5.4-mini",
-        "thinking": true
+        "thinking": null
       }
     ],
     "endpoints": null
@@ -1339,13 +1389,18 @@
         "docs": "https://github.com/LostRuins/koboldcpp/wiki"
       },
       {
+        "label": "Rapid-MLX",
+        "url": "http://127.0.0.1:8000/v1/chat/completions",
+        "docs": "https://github.com/raullenchai/Rapid-MLX"
+      },
+      {
         "label": "LiteLLM",
         "url": "http://127.0.0.1:4000/v1/chat/completions",
         "docs": "https://docs.litellm.ai/docs/"
       },
       {
         "label": "9Router",
-        "url": "http://127.0.0.1:20127/v1/chat/completions",
+        "url": "http://127.0.0.1:20128/v1/chat/completions",
         "docs": "https://github.com/decolua/9router"
       },
       {
@@ -1378,26 +1433,26 @@
       {
         "label": "Doubao Seed Evolving",
         "value": "doubao-seed-evolving",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Doubao Seed 2.1 Pro",
         "value": "doubao-seed-2.1-pro",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Doubao Seed 2.1 Lite",
         "value": "doubao-seed-2.1-lite",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Doubao Seed 2.0 Mini",
         "value": "doubao-seed-2.0-mini",
-        "thinking": true
+        "thinking": null
       },
       {
-        "label": "GLM-5.3 (glm-latest)",
-        "value": "glm-5.3",
+        "label": "GLM-5.4",
+        "value": "glm-5.4",
         "thinking": null
       },
       {
@@ -1406,23 +1461,28 @@
         "thinking": null
       },
       {
-        "label": "DeepSeek V4.1 Flash",
-        "value": "deepseek-v4.1-flash",
-        "thinking": true
+        "label": "DeepSeek V4.1 Flash 1214",
+        "value": "deepseek-v4.1-flash-1214",
+        "thinking": null
       },
       {
-        "label": "DeepSeek V4 Flash",
-        "value": "deepseek-v4-flash",
-        "thinking": true
+        "label": "DeepSeek V4.1 Flash",
+        "value": "deepseek-v4.1-flash",
+        "thinking": null
       },
       {
         "label": "DeepSeek V4 Pro",
         "value": "deepseek-v4-pro",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Kimi K3.1 Pro",
         "value": "kimi-k3.1-pro",
+        "thinking": null
+      },
+      {
+        "label": "Kimi K3.2 Flash",
+        "value": "kimi-k3.2-flash",
         "thinking": null
       }
     ],
@@ -1441,42 +1501,47 @@
       {
         "label": "Qwen4 Max",
         "value": "qwen4-max",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Qwen 3.8 Max",
         "value": "qwen3.8-max",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "Qwen 3.8 Flash",
         "value": "qwen3.8-flash",
-        "thinking": true
+        "thinking": null
+      },
+      {
+        "label": "DeepSeek V4.1 Flash 1214",
+        "value": "deepseek-v4.1-flash-1214",
+        "thinking": null
       },
       {
         "label": "DeepSeek V4.1 Flash",
         "value": "deepseek-v4.1-flash",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "DeepSeek V4 Pro",
         "value": "deepseek-v4-pro",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "DeepSeek V4 Pro 0813",
         "value": "deepseek-v4-pro-0813",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "DeepSeek V4 Flash 0731",
         "value": "deepseek-v4-flash-0731",
-        "thinking": true
+        "thinking": null
       },
       {
         "label": "GLM-5.4",
         "value": "glm-5.4",
-        "thinking": true
+        "thinking": null
       }
     ],
     "endpoints": null

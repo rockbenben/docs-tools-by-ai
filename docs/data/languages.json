@@ -2,10 +2,7 @@
   "groups": [
     {
       "key": "common",
-      "label": {
-        "zh": "常用",
-        "en": "Common"
-      },
+      "label": {},
       "codes": [
         "en",
         "zh",
@@ -27,10 +24,7 @@
     },
     {
       "key": "europe",
-      "label": {
-        "zh": "欧洲",
-        "en": "Europe"
-      },
+      "label": {},
       "codes": [
         "pl",
         "uk",
@@ -78,10 +72,7 @@
     },
     {
       "key": "middleEast",
-      "label": {
-        "zh": "中东",
-        "en": "Middle East"
-      },
+      "label": {},
       "codes": [
         "tr",
         "he",
@@ -95,10 +86,7 @@
     },
     {
       "key": "centralAsia",
-      "label": {
-        "zh": "中亚",
-        "en": "Central Asia"
-      },
+      "label": {},
       "codes": [
         "uz",
         "kk",
@@ -114,10 +102,7 @@
     },
     {
       "key": "southAsia",
-      "label": {
-        "zh": "南亚",
-        "en": "South Asia"
-      },
+      "label": {},
       "codes": [
         "bn",
         "mr",
@@ -140,10 +125,7 @@
     },
     {
       "key": "seAsia",
-      "label": {
-        "zh": "东南亚",
-        "en": "Southeast Asia"
-      },
+      "label": {},
       "codes": [
         "th",
         "lo",
@@ -161,10 +143,7 @@
     },
     {
       "key": "africa",
-      "label": {
-        "zh": "非洲",
-        "en": "Africa"
-      },
+      "label": {},
       "codes": [
         "sw",
         "ha",
@@ -193,10 +172,7 @@
     },
     {
       "key": "americasOceania",
-      "label": {
-        "zh": "美洲及大洋洲",
-        "en": "Americas & Oceania"
-      },
+      "label": {},
       "codes": [
         "ht",
         "qu",

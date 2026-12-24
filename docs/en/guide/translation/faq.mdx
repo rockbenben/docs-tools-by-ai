@@ -25,9 +25,7 @@ faq:
     a: >-
       The most effective fix is raising "Concurrent lines" — add 50–100% over the service
       default, and dial back the moment you see 429 errors. Also: keep the cache on to reuse
-      results; enable context-aware translation for AI models; switch to a faster service when
-      in a hurry (free GTX far outpaces small local models); for small local models (under 14B)
-      do the opposite — turn context OFF and let lines run concurrently.
+      results; try context-aware translation if dialogue needs more context. Test the speed of your chosen service. If a local model misses or misaligns rows, reduce batch size or try context OFF.
   - q: Translated subtitles are out of order, or several lines got merged into one — what to do?
     a: >-
       The tool ships multiple safeguards: when a model drops the line markers it no longer
@@ -51,9 +49,7 @@ faq:
       MiLMMT (from 4B): better quality than same-size generic models with low VRAM needs; pick
       either directly in the service list. They differ mainly in language coverage — MiLMMT
       adds Cantonese, Kazakh, Lao and Burmese; TranslateGemma adds Ukrainian, Serbian, the
-      Baltic three and most Indic languages. For a generic LLM go 14B+ (Qwen3-14B / 32B,
-      Gemma 3 27B); models under 8B
-      drop lines, scramble output, and can even crash on large batch jobs. In mainland China,
+      Baltic three and most Indic languages. For a generic LLM, test a representative sample and choose a suitable model based on language coverage, memory, output reliability and speed. In mainland China,
       download models from ModelScope. Local deployment is mainly for privacy — for
       non-sensitive content, free cloud APIs are better and easier.
   - q: What if the AI translation quality is unsatisfactory?
@@ -98,8 +94,7 @@ faq:
       degrades for no visible reason and nothing errors. Use LM Studio / llama.cpp / koboldcpp.
       (2) Don't configure it as a regular LLM ("Custom (OpenAI-compatible)" with
       translategemma as the model name): that path uses the generic LLM pipeline with batching
-      and context markers, and small (under 14B) models struggle to preserve the prompt structure,
-      causing dropped lines and slower runs. Fix: pick the dedicated "TranslateGemma" service
+      and context markers, which some models struggle to preserve. Fix: pick the dedicated "TranslateGemma" service
       from the dropdown — it makes line-by-line calls tailored to the Gemma translation model's
       I/O format, the most reliable option for local small models.
   - q: A local thinking model is very slow or never produces output?
@@ -140,13 +135,12 @@ faq:
       history as JSON from the History drawer and import it in the new environment (duplicates are skipped).
   - q: Is there a CLI, API, or desktop version?
     a: >-
-      There is a CLI. The translation engine is platform-agnostic TypeScript, and the repo ships
-      a command-line entry point (`yarn cli`) that reuses the exact same pipeline as the web app —
-      batching, concurrency, retries, 429 cooldown, glossary, context translation and per-line
-      caching all behave identically. It handles subtitles, Markdown and JSON, and can read the
-      settings JSON exported from the web UI via "Back up with credentials". See [Command-line translation](./cli.mdx). There is
-      no hosted API and no downloadable desktop build; on the web, batch mode, Import settings and
-      pasted language codes (zh, de, ru) cut down the manual steps.
+      All three repositories provide a CLI (`yarn cli`) using the shared translation pipeline for
+      subtitles, Markdown and JSON; see [Command-line translation](./cli.mdx). There is no hosted
+      translation API. Subtitle Translator has downloadable desktop builds for Windows, macOS and Linux on
+      [GitHub Releases](https://github.com/rockbenben/subtitle-translator/releases/latest); JSON Translate
+      and Markdown Translator are browser apps or CLI tools. On the web, batch mode, settings import, and
+      pasted language codes reduce manual steps.
   - q: How are files saved in Docker deployment? Does mounting a volume work, and why does it ask to save every file on a LAN IP?
     a: >-
       Two key architectural points: (1) Client-side execution: file parsing, translation, and export
@@ -174,7 +168,7 @@ Two different situations — check which one you have:
 1. **Test the connection**: click **Test connection** in the **Translation API** status card at the top of the page — confirms in seconds whether the API is reachable;
 2. **Read the error message**: the tool converts common failures into readable hints (invalid key, quota exhausted, timeout, …) — follow what it says;
 3. **A/B against the free API**: switch to **GTX (Free)** and translate a small sample. GTX works → the problem is the original provider's key / config / quota. GTX also fails → it's your network (proxy, firewall, regional restriction);
-4. **Clear the cache and retry**: wipe the translation cache in settings to rule out stale results.
+4. **Clear the cache and retry**: use **Clear cache** beside the cache toggle in Advanced settings (or in Translation service settings) to rule out stale results.
 
 Still stuck? Press **F12** → **Network** → click "Translate" once more → open the newest request and bring its **Status** (401/429/5xx) and **Response** error to a [GitHub issue](https://github.com/rockbenben/subtitle-translator/issues).
 
@@ -199,8 +193,8 @@ The single most effective fix: **raise "Concurrent lines"** — add 50%–100% o
 
 - **Keep the cache on** (default) — identical content is reused instantly on re-runs
 - **Enable "Context-Aware Translation" for AI models** — more coherent AND higher throughput
-- **In a hurry? Pick a faster service** — free GTX runs circles around small local models; paid DeepL is faster than Claude Opus
-- **Small local models (under 14B) need the opposite — context OFF**: small models drop lines in long batches; line-by-line concurrent mode is both faster and more reliable
+- **Choose a service based on observed speed**: compare sample output and latency.
+- **If local models miss rows or produce misaligned output**, reduce context lines or try line-by-line concurrent mode.
 
 Defaults vary per service. See [Feature Guide → Concurrent lines](./info.mdx#concurrent-lines).
 
@@ -221,7 +215,7 @@ If a particular model still does it frequently:
 ## How do I use AI translation for free, without a paid API key?
 
 - **Zero-config start**: the default **GTX (Free)** needs no key and runs fast — plain machine translation, but plenty for batch subtitles and everyday text. If it won't connect, switch to the equally free **Edge (Free)** or **DeepLX (Free)** — different routes, mutual backups
-- **Free LLM tiers**: several listed providers offer free quotas — **Google AI Studio** (Gemini Flash / Flash Lite family), **OpenRouter** (models with the `:free` suffix), **OpenCode Console** (the `(free)`-suffixed SKUs; an account with billing details is required, but there's no prepayment), **Cerebras** (1M tokens/day), **Nvidia NIM**, **SiliconFlow**, and more — see the [API guide](./api.mdx#provider-specific-notes). Browse the service list — many providers are included precisely because they have a free tier
+- **Free LLM tiers**: some services provide eligible free models or trial credits, such as selected Google AI Studio and OpenRouter free models. Availability, account requirements and limits vary; verify the current provider terms before choosing a model. Not every provider in the list offers free inference.
 
   > GitHub Models was retired by GitHub on 2026-07-30 and has been removed from the tool — don't go looking for it.
 - **Mind your network**: overseas services (Google, OpenRouter, …) need a suitable network environment — if they don't connect, check the network before blaming the config
@@ -236,17 +230,17 @@ In order of "good enough first":
    - [MiLMMT](./api.mdx#milmmt) (Xiaomi, 47 languages): includes **Cantonese** plus Kazakh / Uzbek / Azerbaijani / Lao / Burmese / Khmer / Malay; **no Ukrainian or Serbian**
 
    They share 39 languages. Any common pair (EN↔ZH/JA/KO/FR/DE/ES/RU) works on both — choose by the languages you actually need
-2. **Generic LLMs: 14B minimum** — Qwen3-14B / 32B, Gemma 3 27B, etc.; bigger is steadier. **Don't run large batch jobs on models under 8B** — they drop lines, scramble output, and long jobs can even crash the model
+2. **Generic LLMs**: test a representative sample, including longer batches. Choose by model capabilities, memory, speed and output reliability rather than a fixed parameter-count threshold.
 3. **Download source**: in mainland China, [ModelScope](https://www.modelscope.cn/models) is far faster than direct Hugging Face / LM Studio's built-in downloader
 
-The main value of local deployment is **privacy** (content never leaves your machine). For non-sensitive content, free cloud APIs (previous question) give better quality without tying up your GPU.
+When the model and endpoint are genuinely local and no relay is enabled, translation requests can stay on your machine. For non-sensitive content, compare local and cloud services on quality, cost and speed.
 
 ## What if the AI translation quality is unsatisfactory?
 
 Try these in order of increasing cost:
 
 1. **Reset to defaults**: hit **Reset defaults** in **Translation service settings** and re-test with a small segment — many "weird translations" come from previously changed parameters;
-2. **Tune temperature**: ≈0.2 for strict terminology / technical docs; 0.4–0.7 for everyday content; 0.8–1.0 for creative paraphrasing. Note that OpenAI, Claude, Gemini, Moonshot Kimi, and Azure OpenAI expose no temperature control (locked model-side — see the [API guide](./api.mdx)); steer those with the system prompt or thinking effort instead;
+2. **Tune temperature**: ≈0.2 for strict terminology / technical docs; 0.4–0.7 for everyday content; 0.8–1.0 for creative paraphrasing. If the chosen model does not expose a temperature control, use the system prompt or verified thinking effort instead;
 3. **Enable context-aware translation**: dialogue and long-form text get noticeably more coherent;
 4. **Inconsistent names / terms**: pin them with the Glossary (next question);
 5. **Switch models**: mainstream online models (DeepSeek / Claude / GPT / Gemini — including their mini / flash tiers) are all capable enough; odd output is almost always a parameter or prompt issue, not the model. Small local models do have a real ceiling — see [Which model should I pick for local translation?](#which-model-should-i-pick-for-local-translation) above.
@@ -301,7 +295,7 @@ Two independent causes, and people usually hit both.
 
 **① Drop Ollama.** TranslateGemma and MiLMMT pre-render their prompt and POST it to `/v1/completions`, which only works if the server applies no template of its own — and **Ollama still applies the Modelfile template on that endpoint** (`FromCompleteRequest` never sets `Raw`; `routes.go` does `if !req.Raw { tmpl := m.Template … }`). Your prompt gets wrapped a second time, quality degrades for no visible reason, **and nothing errors**. Use **LM Studio / llama.cpp / koboldcpp** instead — that is exactly why Ollama is missing from these two services' endpoint chips. See [Translation API Guide → Local Model Setup](./api.mdx#local-model-setup).
 
-**② Don't configure it as a regular LLM.** Picking "Custom (OpenAI-compatible)" and filling in `translategemma-4b-it` routes you through the generic LLM pipeline with batching and context markers; small (under 14B) models struggle to preserve that structure — dropped lines and slower runs.
+**② Do not configure it as a regular LLM.** Picking "Custom (OpenAI-compatible)" and filling in a TranslateGemma model routes you through the generic LLM pipeline with batching and context markers, which may result in missing rows or slower output.
 
 ✅ Fix: pick the dedicated "**TranslateGemma**" or "**MiLMMT**" service from the dropdown. They use a purpose-built line-by-line path matching the translation model's I/O format, the most reliable option for local small models.
 
@@ -350,11 +344,11 @@ In **the current browser's IndexedDB**. The three translation tools keep separat
 
 **There is a CLI.** The engine behind all three translation tools is platform-agnostic TypeScript, and the repository ships a command-line entry point — clone it and run `yarn cli`. It reuses **the same pipeline and the same format parsing/assembly code** as the web app, so batching, concurrency, retries, 429 cooldown, glossary, context translation and per-line caching behave identically; only the browser-specific pieces (fetch, cache, cancellation) are swapped for Node equivalents. All three formats — subtitles, Markdown, JSON — are built in, and it reads the JSON you download from the web UI via **Back up with credentials** (the default shareable export carries no API keys). Full usage: [Command-line translation](./cli.mdx).
 
-**There is no hosted API, and no downloadable desktop build today**: the web app opens instantly, is always up to date, and needs no install or update. Your subtitles and API keys live only in your own browser and never touch a server.
+**There is no hosted translation API.** Subtitle Translator offers Windows, macOS and Linux desktop builds via [GitHub Releases](https://github.com/rockbenben/subtitle-translator/releases/latest). JSON Translate and Markdown Translator are available as web tools and CLI. Local parsing, output and settings remain on your device; translation requests go to the selected service or relay.
 
 On the web, combine these existing features to cut down repetitive manual steps:
 
-- **Batch mode**: drag in multiple files at once — they queue automatically and download as a bundle
+- **Batch mode**: select or drop multiple files; outputs save separately by default, or group multiple outputs with Download as ZIP.
 - **Import settings**: pre-configure target languages, API config, and every other parameter from a JSON file (see [Feature Guide → Settings Import/Export](./info.mdx#settings-importexport))
 - **Quick language-code entry**: in multi-language mode, paste a string of codes (e.g. `zh, de, ru`) instead of clicking through the picker
 
