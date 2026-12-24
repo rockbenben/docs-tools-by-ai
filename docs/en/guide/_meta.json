@@ -14,5 +14,10 @@
     "type": "dir",
     "name": "json",
     "label": "JSON Tools"
+  },
+  {
+    "type": "dir",
+    "name": "data",
+    "label": "Data conversion"
   }
 ]

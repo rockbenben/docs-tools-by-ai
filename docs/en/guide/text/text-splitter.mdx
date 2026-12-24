@@ -3,7 +3,7 @@ head:
   - - meta
     - property: og:title
       content: Text Splitter - Chunk long text by symbol, length, or sentence | Tools By AI
-description: Split long text by separator, by character count, or by Chinese/English paragraph. Set how many separators go into each segment, then copy the merged text or export one file per segment — for AI input prep, threaded posting, and per-sentence translation.
+description: Split long text by separator, by character count, or by Chinese/By sentence. Set how many separators go into each segment, then copy the merged text or export one file per segment — for AI input prep, threaded posting, and per-sentence translation.
 appUrl: https://tools.newzone.top/en/text-splitter
 appName: Text Splitter
 image: https://docs.newzone.top/img/text-splitter-en.webp
@@ -17,7 +17,7 @@ howto:
     - name: Set separators and granularity
       text: In Symbol mode enter the separators (space-separated for multiple) and use "separators per segment" to decide how many separators make one break; in Length mode set the character count (quick values 1000 / 2000 / 5000 / 10000) and optionally separators to snap boundaries.
     - name: Take the result
-      text: Click the main button (Split by symbol / Split text / Chinese paragraph / English paragraph), then pick Copy merged text, Export merged text, or Export segment files (over 3 segments are zipped).
+      text: Click the main button (Split by symbol / Split text / Chinese paragraph / By sentence), then pick Copy merged text, Export merged text, or Export segment files (over 3 segments are zipped).
 faq:
   - q: What's the difference between the four splitting modes?
     a: '"Symbol" splits at the separators you supply, with "separators per segment" controlling how many separators go into one break. "Length" chunks by character count (leave it empty for 5000) and snaps boundaries to the nearest separator if you provide one. "Chinese" splits by Chinese punctuation and paragraph rules, so one segment may contain several sentences; "English" uses the built-in Intl.Segmenter to split sentences. Pick whichever matches your input and target granularity.'
@@ -30,9 +30,9 @@ faq:
   - q: Can I merge the segments back into one text?
     a: Yes. "Copy merged text" joins every segment into one document on your clipboard; "Export merged text" saves that same document as a single .txt. Both use the "Merge separator" in the control area (two newlines by default — i.e. a blank line between segments — and escapes like `\n` and `\t` are supported). Note that Length and the sentence modes normalize newlines to spaces and drop blank lines first, so the merged output is re-joined text rather than your original layout.
   - q: When does "Export segment files" package as ZIP?
-    a: Above 3 segments. ≤ 3 segments download as individual files; > 3 are bundled into a single `<filename>_split_files.zip` to avoid spamming your downloads folder.
+    a: ZIP is optional for two or three separate segments and automatic for four or more.
   - q: What does "none of the separators appear in the text" mean?
-    a: It means not one of your separators was found, so nothing was split. This is common for languages whose sentence punctuation is neither full-width nor ASCII — Arabic uses `؟` (U+061F), Hindi uses the danda `।` (U+0964), Thai has no sentence-ending punctuation at all. Enter that language's actual punctuation, or switch to Chinese paragraph / English paragraph mode.
+    a: It means not one of your separators was found, so nothing was split. This is common for languages whose sentence punctuation is neither full-width nor ASCII — Arabic uses `؟` (U+061F), Hindi uses the danda `।` (U+0964), Thai has no sentence-ending punctuation at all. Enter that language's actual punctuation, or switch to Chinese paragraph / By sentence mode.
   - q: Is anything uploaded?
     a: No. The tool runs entirely in your browser — no servers, no uploads. Process even million-character files without bandwidth concerns.
 ---
@@ -136,7 +136,7 @@ Use this one for mixed Chinese/English too — it recognizes both CJK (`。！�
 
 ### 4. English
 
-Uses the browser's built-in **Intl.Segmenter** English sentence algorithm, one sentence per segment. Good for documents, emails, and papers. No extra config.
+Use **By sentence** for multilingual input and set how many sentences go in each segment. For example, enter 9 to group a transcript in sets of nine.
 
 ## Merge separator
 
@@ -150,7 +150,7 @@ The **merge separator** decides what joins the segments for *Copy merged text* a
 Want a single CSV line? Use `,`. Want continuous text with no blank lines? Use `\n`.
 
 :::tip Merged output isn't your original layout
-Length and the Chinese / English paragraph modes normalize newlines to spaces and drop blank lines first, so merging gives you re-joined text rather than the original formatting. When you need an exact round-trip, use **Symbol** mode — it keeps the separators, so merging restores the source.
+Length and the Chinese / By sentence modes normalize newlines to spaces and drop blank lines first, so merging gives you re-joined text rather than the original formatting. When you need an exact round-trip, use **Symbol** mode — it keeps the separators, so merging restores the source.
 :::
 
 ## Output settings
@@ -160,21 +160,7 @@ Length and the Chinese / English paragraph modes normalize newlines to spaces an
 
 ## Results and export
 
-The top of the result area is a summary bar:
-
-- **Segment count badge**: how many segments were produced
-- **Segment-length stats**: shortest, average, and longest, in characters
-- **Copy progress**: "Copied N / M" while copying segment by segment
-- **View switch**: grid / list layout (hidden when the preview is hidden)
-- **Three actions**:
-
-| Button                    | What it does                                                          |
-| ------------------------- | --------------------------------------------------------------------- |
-| **Copy merged text**      | Joins every segment with the merge separator and copies the whole text |
-| **Export merged text**    | The same document, saved as a single `.txt`                            |
-| **Export segment files**  | One file per segment; **over 3 segments** are zipped as `<filename>_split_files.zip` |
-
-Each segment card shows `#index`, its character count, and a preview, with **Download segment** and **Copy** buttons in the header; copying flips the icon to a checkmark and counts toward the copy progress. Above 500 segments the preview hides automatically with a notice, and "Show anyway" forces a render.
+Use **By sentence** for multilingual input and set how many sentences go in each segment. For example, enter 9 to group a transcript in sets of nine. Export one combined file or one per segment in TXT, Markdown, JSON, CSV or TSV. ZIP is optional for two or three separate segments and automatic from four. After a failure, **Save remaining segments** skips files you already saved.
 
 ## Recipes
 

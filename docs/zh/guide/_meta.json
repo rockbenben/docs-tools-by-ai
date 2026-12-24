@@ -14,5 +14,10 @@
     "type": "dir",
     "name": "json",
     "label": "JSON 工具"
+  },
+  {
+    "type": "dir",
+    "name": "data",
+    "label": "数据转换"
   }
 ]
