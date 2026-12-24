@@ -3,13 +3,13 @@ head:
   - - meta
     - property: og:title
       content: Tools By AI Guide - Free Online Tools for Translation, JSON, Text Processing
-description: Tools By AI is a suite of free, AI-assisted online tools covering subtitle translation, Markdown translation, i18n JSON processing, text cleanup, and more. Browser-local processing — your data never leaves your machine.
+description: Tools By AI is a suite of free, AI-assisted online tools covering subtitle translation, Markdown translation, i18n JSON processing, text cleanup, and more. Files are parsed and cached in your browser. Online translation sends selected text to the configured service, sometimes via a proxy or relay.
 ---
 
 # Tools By AI
 
 :::tip One-line summary
-[Tools By AI](https://tools.newzone.top/en) is a **completely free, browser-local** suite of online tools covering translation, text processing, JSON processing, and data conversion. All data stays in your browser — sensitive content never gets uploaded to a server.
+[Tools By AI](https://tools.newzone.top/en) is a **free, open-source** suite of online tools covering translation, text processing, JSON processing, and data conversion. File reading, parsing and caching run locally; translation sends selected text and any required credentials to the configured service, directly or via a proxy or relay. Review the service privacy and billing terms before sending sensitive text.
 :::
 
 ## Tool Overview
@@ -35,7 +35,7 @@ Eight complementary text utilities covering **format conversion → content clea
 - [**Brace Expander**](./text/brace-expander.mdx) — expand one template into a full list, bash syntax
 - [**Text Diff**](./text/text-diff.mdx) — two-pane diff, first-difference locator, .patch export
 - [**Multi-Function Text Processor**](./text/text-toolbox.mdx) — regex match, dedupe, batch prefix/suffix, line ops
-- [**Data Batch**](https://tools.newzone.top/en/data-batch) — live spreadsheet dedupe, column extraction, table preview (no dedicated guide yet)
+- [**Data Batch**](./text/data-batch.md) — live spreadsheet dedupe, column extraction, table preview
 
 [→ Enter Text Tools](./text/)
 
@@ -62,9 +62,9 @@ The November 2026 redesign gave every tool the same Craft Studio shell. A few cr
 
 ## Three Steps to Start
 
-1. **No signup**: every tool is free and runs purely client-side — just open and use
-2. **No API key needed** (for translation): the default free GTX engine works out of the box; open **Translation service settings** on the tool page to switch to DeepSeek / Claude / GPT and add your key when you want higher quality
-3. **Data stays on your machine**: API keys and translation cache live only in your browser's localStorage / IndexedDB
+1. **No signup for the tools**: the web tools are free to use; third-party translation services may require an account or payment
+2. **Choose a translation service**: the default GTX engine does not require an API key; open **Translation service settings** to choose another service and add credentials if required. Availability and costs depend on the provider
+3. **Privacy**: keys and settings use localStorage; cache and history use IndexedDB. Required text and credentials travel with translation requests; see the [translation tool guide](./translation/)
 
 ---
 
@@ -79,3 +79,10 @@ Therefore, I prefer to use AI as an **assistant in tool creation** rather than h
 My preferred approach is to "toolify" specific tasks. By leveraging AI's abilities, I develop individual, controllable, and practical standalone tools to ensure that every step of the process meets expectations.
 
 [Tools By AI](https://tools.newzone.top/en) is built on this very concept. It uses AI-assisted programming to turn ideas into practical tools. This document, in turn, provides a detailed explanation of the methods and logic behind using these tools.
+
+## Data conversion
+
+- [IMGPrompt Data Generator](./data/img-prompt-data.md)
+- [Flare Bookmark Converter](./data/flare.md)
+
+[See all web tools](../projects/web-tools.md)

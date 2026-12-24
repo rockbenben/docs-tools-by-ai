@@ -7,7 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { gates, localeParity } from "./lib/gates.mjs";
+import { gates, localeParity, projectNavigation } from "./lib/gates.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = path.join(ROOT, "docs/data");
@@ -81,7 +81,18 @@ for (const f of files.filter((f) => /translation\/api\.mdx$/.test(f.rel))) {
   mtTables.push({ rel: f.rel, tableText });
 }
 
+const projects = ["zh", "en"].map((locale) => {
+  const dir = path.join(ROOT, "docs", locale, "projects");
+  return projectNavigation({
+    files: byLocale[locale].filter((file) => /^projects\/[^/]+\.mdx?$/.test(file)).map((file) => path.basename(file).replace(/\.mdx?$/, "")),
+    meta: read(path.join(dir, "_meta.json")),
+    indexText: fs.readFileSync(path.join(dir, "index.md"), "utf8"),
+  });
+});
+metas.push({ rel: "projects/_meta.json", zh: projects[0].order, en: projects[1].order });
+
 const problems = [
+  ...projects.flatMap((result, i) => result.problems.map((problem) => ({ gate: "projectNavigation", rel: "docs/" + ["zh", "en"][i] + "/projects", ...problem }))),
   ...gates({ data, files, mtTables, configText: fs.readFileSync(path.join(ROOT, "rspress.config.ts"), "utf8") }),
   ...localeParity({ zhFiles: byLocale.zh, enFiles: byLocale.en, metas }).map((p) => ({ gate: "parity", ...p })),
 ];

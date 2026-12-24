@@ -7,6 +7,7 @@ import {
   mtMembership,
   appUrlTraceable,
   localeParity,
+  projectNavigation,
 } from "../lib/gates.mjs";
 
 const DATA = {
@@ -86,4 +87,19 @@ test("判据 4：文件集合与 _meta 顺序", () => {
     localeParity({ ...base, metas: [{ rel: "text/_meta.json", zh: ["index", "x"], en: ["x", "index"] }] }).length,
     1,
   );
+});
+
+test("project navigation covers every page exactly once and links from the index", () => {
+  const base = {
+    files: ["index", "one", "two"],
+    meta: ["index", { type: "section-header", label: "Guides" }, { type: "file", name: "one" }, "two"],
+    indexText: "[One](./one.md)\n[Two](./two.mdx)",
+  };
+  assert.deepEqual(projectNavigation(base), { order: ["index", "@section", "one", "two"], problems: [] });
+  assert.match(projectNavigation({ ...base, meta: ["index", "one"] }).problems[0].detail, /missing from sidebar: two/);
+  assert.match(projectNavigation({ ...base, meta: [...base.meta, "one"] }).problems[0].detail, /Duplicate/);
+  assert.match(projectNavigation({ ...base, meta: [...base.meta, "ghost"] }).problems[0].detail, /Unknown/);
+  assert.match(projectNavigation({ ...base, indexText: "[One](./one.md)" }).problems[0].detail, /missing from landing page: two/);
+  const reordered = projectNavigation({ ...base, meta: ["index", "one", { type: "section-header", label: "Other" }, "two"] });
+  assert.equal(localeParity({ zhFiles: [], enFiles: [], metas: [{ rel: "projects/_meta.json", zh: projectNavigation(base).order, en: reordered.order }] }).length, 1);
 });

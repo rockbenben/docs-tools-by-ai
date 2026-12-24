@@ -1,0 +1,165 @@
+[
+  "index",
+  "web-tools",
+  "web",
+  "desktop",
+  "extension",
+  "dev",
+  "interactive",
+  {
+    "type": "section-header",
+    "label": "Web and self-hosting"
+  },
+  {
+    "type": "file",
+    "name": "legend-talk",
+    "label": "Legend Talk roundtables"
+  },
+  {
+    "type": "file",
+    "name": "json2card",
+    "label": "Json2Card cards"
+  },
+  {
+    "type": "file",
+    "name": "juflow",
+    "label": "JuFlow subscriptions"
+  },
+  {
+    "type": "file",
+    "name": "launchbay",
+    "label": "launchbay bookmarks"
+  },
+  {
+    "type": "file",
+    "name": "onepage",
+    "label": "OnePage website"
+  },
+  {
+    "type": "file",
+    "name": "event-prep",
+    "label": "EventPrep"
+  },
+  {
+    "type": "file",
+    "name": "reflowpdf",
+    "label": "PDF reading and splitting"
+  },
+  {
+    "type": "file",
+    "name": "minday-backup",
+    "label": "minday backup and restore"
+  },
+  {
+    "type": "section-header",
+    "label": "Desktop and mobile"
+  },
+  {
+    "type": "file",
+    "name": "fillduck",
+    "label": "FillDuck listings"
+  },
+  {
+    "type": "file",
+    "name": "quicktext",
+    "label": "QuickText snippets"
+  },
+  {
+    "type": "file",
+    "name": "zhengyin",
+    "label": "Pronunciation practice"
+  },
+  {
+    "type": "file",
+    "name": "shiye",
+    "label": "Shiye tasks"
+  },
+  {
+    "type": "file",
+    "name": "stashbay",
+    "label": "StashBay files"
+  },
+  {
+    "type": "file",
+    "name": "easyvoice",
+    "label": "EasyVoice"
+  },
+  {
+    "type": "file",
+    "name": "repo-radar",
+    "label": "Repo Radar"
+  },
+  {
+    "type": "file",
+    "name": "windowshuttle",
+    "label": "WindowShuttle"
+  },
+  {
+    "type": "file",
+    "name": "fanqie-publisher",
+    "label": "Fanqie Publisher"
+  },
+  {
+    "type": "file",
+    "name": "subtitle-workflow",
+    "label": "Audio/video to subtitles"
+  },
+  {
+    "type": "file",
+    "name": "rclone-first-copy",
+    "label": "Rclone Deck copying"
+  },
+  {
+    "type": "file",
+    "name": "publisher-draft-check",
+    "label": "md-publisher drafts"
+  },
+  {
+    "type": "file",
+    "name": "scrcpy-first-session",
+    "label": "scrcpy mirroring"
+  },
+  {
+    "type": "section-header",
+    "label": "Browser and app extensions"
+  },
+  {
+    "type": "file",
+    "name": "form-pilot",
+    "label": "FormPilot forms"
+  },
+  {
+    "type": "file",
+    "name": "hotkey-chain",
+    "label": "Hotkey Chain workflows"
+  },
+  {
+    "type": "file",
+    "name": "scene-anchor",
+    "label": "SceneAnchor"
+  },
+  {
+    "type": "file",
+    "name": "batch-download-list",
+    "label": "Batch download lists"
+  },
+  {
+    "type": "file",
+    "name": "lark-export-check",
+    "label": "Feishu / Lark exports"
+  },
+  {
+    "type": "section-header",
+    "label": "CLI and automation"
+  },
+  {
+    "type": "file",
+    "name": "ai-job-search-cn",
+    "label": "AI Job Search CN"
+  },
+  {
+    "type": "file",
+    "name": "free-llm-intel",
+    "label": "Free LLM Intel"
+  }
+]

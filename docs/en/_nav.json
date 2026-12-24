@@ -5,6 +5,11 @@
     "activeMatch": "/guide/"
   },
   {
+    "text": "All projects",
+    "link": "/projects/",
+    "activeMatch": "/projects/"
+  },
+  {
     "text": "App",
     "link": "https://tools.newzone.top/en",
     "activeMatch": "app"

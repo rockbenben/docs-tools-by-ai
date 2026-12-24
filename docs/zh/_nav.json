@@ -5,6 +5,11 @@
     "activeMatch": "/guide/"
   },
   {
+    "text": "全部项目",
+    "link": "/projects/",
+    "activeMatch": "/projects/"
+  },
+  {
     "text": "应用",
     "link": "https://tools.newzone.top/zh",
     "activeMatch": "app"

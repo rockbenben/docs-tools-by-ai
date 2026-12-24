@@ -1,0 +1,165 @@
+[
+  "index",
+  "web-tools",
+  "web",
+  "desktop",
+  "extension",
+  "dev",
+  "interactive",
+  {
+    "type": "section-header",
+    "label": "网页与自托管"
+  },
+  {
+    "type": "file",
+    "name": "legend-talk",
+    "label": "Legend Talk 圆桌"
+  },
+  {
+    "type": "file",
+    "name": "json2card",
+    "label": "Json2Card 卡片"
+  },
+  {
+    "type": "file",
+    "name": "juflow",
+    "label": "JuFlow 订阅"
+  },
+  {
+    "type": "file",
+    "name": "launchbay",
+    "label": "launchbay 书签"
+  },
+  {
+    "type": "file",
+    "name": "onepage",
+    "label": "OnePage 个人主页"
+  },
+  {
+    "type": "file",
+    "name": "event-prep",
+    "label": "EventPrep 行前准备"
+  },
+  {
+    "type": "file",
+    "name": "reflowpdf",
+    "label": "PDF 阅读与裁切"
+  },
+  {
+    "type": "file",
+    "name": "minday-backup",
+    "label": "minday 备份与恢复"
+  },
+  {
+    "type": "section-header",
+    "label": "桌面与移动"
+  },
+  {
+    "type": "file",
+    "name": "fillduck",
+    "label": "FillDuck 商店文案"
+  },
+  {
+    "type": "file",
+    "name": "quicktext",
+    "label": "QuickText 片段"
+  },
+  {
+    "type": "file",
+    "name": "zhengyin",
+    "label": "正音练习"
+  },
+  {
+    "type": "file",
+    "name": "shiye",
+    "label": "办事师爷待办"
+  },
+  {
+    "type": "file",
+    "name": "stashbay",
+    "label": "StashBay 文件中转"
+  },
+  {
+    "type": "file",
+    "name": "easyvoice",
+    "label": "EasyVoice 语音合成"
+  },
+  {
+    "type": "file",
+    "name": "repo-radar",
+    "label": "Repo Radar 看板"
+  },
+  {
+    "type": "file",
+    "name": "windowshuttle",
+    "label": "WindowShuttle 换屏"
+  },
+  {
+    "type": "file",
+    "name": "fanqie-publisher",
+    "label": "番茄发布助手"
+  },
+  {
+    "type": "file",
+    "name": "subtitle-workflow",
+    "label": "音视频转双语字幕"
+  },
+  {
+    "type": "file",
+    "name": "rclone-first-copy",
+    "label": "Rclone Deck 文件复制"
+  },
+  {
+    "type": "file",
+    "name": "publisher-draft-check",
+    "label": "md-publisher 草稿检查"
+  },
+  {
+    "type": "file",
+    "name": "scrcpy-first-session",
+    "label": "scrcpy 投屏连接"
+  },
+  {
+    "type": "section-header",
+    "label": "浏览器与应用扩展"
+  },
+  {
+    "type": "file",
+    "name": "form-pilot",
+    "label": "FormPilot 填表"
+  },
+  {
+    "type": "file",
+    "name": "hotkey-chain",
+    "label": "Hotkey Chain 动作链"
+  },
+  {
+    "type": "file",
+    "name": "scene-anchor",
+    "label": "SceneAnchor 场景树"
+  },
+  {
+    "type": "file",
+    "name": "batch-download-list",
+    "label": "批量下载清单"
+  },
+  {
+    "type": "file",
+    "name": "lark-export-check",
+    "label": "飞书 / Lark 导出"
+  },
+  {
+    "type": "section-header",
+    "label": "命令行与自动化"
+  },
+  {
+    "type": "file",
+    "name": "ai-job-search-cn",
+    "label": "AI 求职助手"
+  },
+  {
+    "type": "file",
+    "name": "free-llm-intel",
+    "label": "Free LLM Intel 情报"
+  }
+]

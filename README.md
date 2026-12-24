@@ -15,6 +15,10 @@ yarn test       # unit tests for the generators and the drift gates
 yarn check      # link check + drift gates (what CI runs)
 ```
 
+## Official documentation for independent tools
+
+The bilingual project index at `/projects/` (Chinese) and `/en/projects/` (English) is the common entry point. Add user guides there, keeping one maintained copy per guide. For projects not yet migrated, link to the existing documentation. Add a dedicated practical guide when setup, multi-step operations, data handling, API credentials, export modes or recovery need explanation; otherwise keep a concise catalog entry and link established documentation. Keep both language versions, the project index and grouped sidebar in sync. The project navigation gate checks coverage and order. Keep the existing `/guide/` URLs and source registry sync unchanged. Leave build, contributor and release documentation with each source repository; link from those repositories to the official user guide once its deployed URL is verified. Preserve old published routes or redirect them to equivalent pages, never just to the homepage.
+
 ## Where the content comes from
 
 The tools change faster than prose can keep up, so anything that is really a

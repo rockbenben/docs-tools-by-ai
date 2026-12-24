@@ -59,6 +59,35 @@ export function localeParity({ zhFiles, enFiles, metas = [] }) {
   return problems;
 }
 
+/** Project catalog: every page appears once in the sidebar, and is reachable from the landing page. */
+export function projectNavigation({ files, meta, indexText }) {
+  const problems = [];
+  const order = [];
+  const seen = new Set();
+  for (const entry of meta) {
+    if (entry?.type === "section-header") {
+      order.push("@section");
+      if (!entry.label?.trim()) problems.push({ detail: "Empty project navigation section" });
+      continue;
+    }
+    const name = typeof entry === "string" ? entry : entry?.type === "file" ? entry.name : undefined;
+    if (!name) {
+      problems.push({ detail: "Invalid project navigation entry" });
+      continue;
+    }
+    order.push(name);
+    if (seen.has(name)) problems.push({ detail: "Duplicate project navigation entry: " + name });
+    seen.add(name);
+    if (!files.includes(name)) problems.push({ detail: "Unknown project navigation entry: " + name });
+  }
+  const linked = new Set([...indexText.matchAll(/\]\(\.\/([^/()]+)\.mdx?\)/g)].map((match) => match[1]));
+  for (const name of files) {
+    if (!seen.has(name)) problems.push({ detail: "Project page missing from sidebar: " + name });
+    if (name !== "index" && !linked.has(name)) problems.push({ detail: "Project page missing from landing page: " + name });
+  }
+  return { order, problems };
+}
+
 /** 判据 5：声明了 appUrl 的页面必须命中 tools.json（没声明的跳过）。 */
 export function appUrlTraceable({ files, tools }) {
   const known = new Set(tools.flatMap((t) => [t.appUrlZh, t.appUrlEn]));
