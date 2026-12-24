@@ -7,7 +7,7 @@ url: /en/guide/index.md
 # Tools By AI
 
 :::tip One-line summary
-[Tools By AI](https://tools.newzone.top/en) is a **completely free, browser-local** suite of online tools covering translation, text processing, JSON processing, and data conversion. All data stays in your browser — sensitive content never gets uploaded to a server.
+[Tools By AI](https://tools.newzone.top/en) is a **free, open-source** suite of online tools covering translation, text processing, JSON processing, and data conversion. File reading, parsing and caching run locally; translation sends selected text and any required credentials to the configured service, directly or via a proxy or relay. Review the service privacy and billing terms before sending sensitive text.
 :::
 
 ## Tool Overview
@@ -33,7 +33,7 @@ Eight complementary text utilities covering **format conversion → content clea
 - [**Brace Expander**](/en/guide/text/brace-expander.md) — expand one template into a full list, bash syntax
 - [**Text Diff**](/en/guide/text/text-diff.md) — two-pane diff, first-difference locator, .patch export
 - [**Multi-Function Text Processor**](/en/guide/text/text-toolbox.md) — regex match, dedupe, batch prefix/suffix, line ops
-- [**Data Batch**](https://tools.newzone.top/en/data-batch) — live spreadsheet dedupe, column extraction, table preview (no dedicated guide yet)
+- [**Data Batch**](/en/guide/text/data-batch.md) — live spreadsheet dedupe, column extraction, table preview
 
 [→ Enter Text Tools](/en/guide/text.md)
 
@@ -60,9 +60,9 @@ The November 2026 redesign gave every tool the same Craft Studio shell. A few cr
 
 ## Three Steps to Start
 
-1. **No signup**: every tool is free and runs purely client-side — just open and use
-2. **No API key needed** (for translation): the default free GTX engine works out of the box; open **Translation service settings** on the tool page to switch to DeepSeek / Claude / GPT and add your key when you want higher quality
-3. **Data stays on your machine**: API keys and translation cache live only in your browser's localStorage / IndexedDB
+1. **No signup for the tools**: the web tools are free to use; third-party translation services may require an account or payment
+2. **Choose a translation service**: the default GTX engine does not require an API key; open **Translation service settings** to choose another service and add credentials if required. Availability and costs depend on the provider
+3. **Privacy**: keys and settings use localStorage; cache and history use IndexedDB. Required text and credentials travel with translation requests; see the [translation tool guide](/en/guide/translation.md)
 
 ***
 
@@ -77,6 +77,13 @@ Therefore, I prefer to use AI as an **assistant in tool creation** rather than h
 My preferred approach is to "toolify" specific tasks. By leveraging AI's abilities, I develop individual, controllable, and practical standalone tools to ensure that every step of the process meets expectations.
 
 [Tools By AI](https://tools.newzone.top/en) is built on this very concept. It uses AI-assisted programming to turn ideas into practical tools. This document, in turn, provides a detailed explanation of the methods and logic behind using these tools.
+
+## Data conversion
+
+- [IMGPrompt Data Generator](/en/guide/data/img-prompt-data.md)
+- [Flare Bookmark Converter](/en/guide/data/flare.md)
+
+[See all web tools](/en/projects/web-tools.md)
 
 
 
@@ -136,28 +143,28 @@ url: /en/guide/translation/subtitle-translator/index.md
 # Subtitle Translator | Batch AI Translation for SRT, ASS/SSA, VTT, LRC, SBV
 
 :::tip Quick summary
-Subtitle Translator is a free online batch subtitle translator supporting SRT, ASS, SSA, VTT, LRC, and SBV formats across 130+ languages. Block-compression plus parallel translation finishes a full TV episode in \~1 second. It also offers context-aware translation, a live line-by-line result stream, local cache reuse, and both free and commercial translation APIs plus AI LLM endpoints (including local Ollama / LM Studio / koboldcpp and the translation-specialized TranslateGemma / MiLMMT). The redesigned workbench splits input, configuration and results into distinct areas and adds a local translation history, result comparisons, and per-file / per-language timings.
+Subtitle Translator is a free online batch subtitle translator supporting SRT, ASS, SSA, VTT, LRC, and SBV. The language picker offers 130+ target languages; actual availability varies by service. Batching and parallel translation reduce request overhead, while speed depends on file length, the chosen service and its rate limits. The workbench supports context-aware translation, live results, local cache and history, result comparisons, and per-file / per-language timings.
 :::
 
 :::tip 30-second quickstart
 
 1. **Drag** or **paste** your subtitle file (`.srt` / `.ass` / `.ssa` / `.vtt` / `.lrc` / `.sbv`)
 2. Pick the **target language** (source defaults to Auto-detect) and the **output mode** (Translated / Bilingual / Both)
-3. Click **Translate** — exported in seconds; for multi-language output the filename auto-appends the language code (e.g. `movie.zh.srt`, `movie.fr.srt`)
+3. Click **Translate** and export when finished; for multi-language output the filename auto-appends the language code (e.g. movie.zh.srt, movie.fr.srt).
 
-No API key required — runs on free **GTX** by default. For higher quality, open **Translation service settings** on the right and switch to **DeepSeek** (best value) / DeepL / Claude; see the [API guide](/en/guide/translation/api.md).
+The default GTX service does not require an API key. Choose another service in **Translation service settings** based on language coverage and sample quality; see the [API guide](/en/guide/translation/api.md).
 :::
 
 In recent years, with the rise of online video, translations of popular foreign films and series are mostly handled by video platforms, while the once-active fansub groups have gradually faded from public view. However, the demand for subtitles for niche and self-made videos has not been effectively met, leading to a continuous increase in the number of videos without subtitles. To solve this problem, the Whisper tool can be used to automatically generate subtitles for these "raw" videos, which can then be translated into other languages using a translation API. For specific steps, you can refer to the article: [Can't find subtitles? Whisper lets you understand Japanese dramas even if you don't know the language](https://newzone.top/posts/2022-11-18-whisper_ai_subtitles.html).
 
-To address issues in the market such as slow translation speeds, lack of batch processing, and the need for manual intervention, I developed a free and comprehensive subtitle translation tool—[Subtitle Translator](https://tools.newzone.top/en/subtitle-translator). The tool supports multiple subtitle formats, including `.srt`, `.ass`, `.ssa`, `.vtt`, `.lrc`, and `.sbv`, and features second-level translation speeds to significantly improve efficiency. I have successfully transcribed over 500 videos, and the translated subtitle files can be viewed at [whisper-subtitles](https://github.com/rockbenben/whisper-subtitles).
+[Subtitle Translator](https://tools.newzone.top/en/subtitle-translator) processes several subtitle formats and supports batch translation. Examples of translated subtitles are available in [whisper-subtitles](https://github.com/rockbenben/whisper-subtitles).
 
 ## Special Features
 
 !["Batch Translation"](/img/subtitle-translator-en.webp "Batch Translation")
 
-- **Second-level Translation**: Utilizes chunk compression and parallel processing of subtitle text to finish an episode in seconds (the GTX interface is slightly slower).
-- **Batch Translation**: Process hundreds of subtitle files at once. When the run finishes you get an aggregated success/failure summary (e.g. "Exported (3/5)") — no need to check each file individually.
+- **Parallel translation**: Batching and concurrency reduce request overhead; speed varies by service, file size and rate limits.
+- **Batch translation**: Select multiple subtitle files and review the aggregated success/failure summary after the run.
 - **Translation Cache**: Automatically caches translation results locally to avoid redundant calls, saving time and API costs.
 - **Context-Aware Translation** (AI models only): The AI translates based on context, improving the coherence and accuracy of dialogue.
 - **Format Compatibility**: Automatically matches major subtitle formats (.srt / .ass / .ssa / .vtt / .lrc / .sbv). Exports preserve the original filename; when translating into multiple languages, the language code is automatically appended as a suffix (e.g. `movie.zh.srt`, `movie.fr.srt`).
@@ -256,37 +263,41 @@ Pick the language and service in the Configuration panel, then open **Translatio
 - The export button on the configuration card splits into two actions: Export shareable settings (no credentials — safe to share) and Back up with credentials (contains API keys in plain text, with a confirmation warning). The import button next to it restores a configuration file
 - For the full settings and cache reference, see the [Feature Guide](/en/guide/translation/info.md) and [API guide](/en/guide/translation/api.md).
 
+Beside Use translation cache in Advanced settings, **Clear cache** opens a confirmation showing the estimated cache size. Clearing deletes cached translations, not translation history or settings, and cannot be undone.
+
 ## Context-Aware Translation
 
 _Context-Aware Translation_ (exclusive to AI models) sends subtitles to the Large Language Model in batches, accompanied by a small amount of preceding and succeeding context, ensuring more coherent character dialogue and a more natural tone.
 
-Two parameters under Translation service settings → Service config → Call parameters fine-tune this process:
+Under Translation service settings → Service config → Call parameters:
 
-- **Concurrent lines**: Determines the number of main content lines to be translated in each batch.
-- **Context lines**: Controls the number of preceding and succeeding lines included as context.
+- **Concurrent lines**: concurrent requests when context mode is off (usually 20).
+- **Context mode concurrency**: concurrent context batches (usually 3).
+- **Context lines**: target lines per batch (usually 50); surrounding context is added automatically. Defaults vary by provider.
 
-### Tuning Strategy
+### Tuning strategy
 
-- **Increase Values**: Faster throughput and richer context, but heavier requests. More likely to hit API rate limits, token limits, or context caps. Requires high-performance API/LLMs.
-- **Decrease Values**: Lighter individual requests and higher fault tolerance, but the immediate context available for the model to reference will be reduced.
-- **Error Handling**: If you encounter errors such as 429, empty responses, or "context length exceeded," try lowering these parameters or increasing the request interval.
-
-⚠️ **Small local model tip**: Local models under 14B are prone to misaligned output or dropped lines in context mode (dropped lines fall back to the original text). Two solutions:
-
-- **Simple fix**: Turn off the "Context-Aware Translation" toggle to switch to line-by-line concurrent mode (default 10 concurrent). Fast and reliable, at the cost of slightly reduced consistency between adjacent lines.
-- **Keep context**: Lower "Context lines" to 20-30, and use a 14B+ instruction-tuned model (Qwen3-14B/32B, Gemma 3 27B-it, etc.).
+Lower concurrency when rate-limited, and reduce context lines if the model returns incomplete output or exceeds its context limit. If output still misses or misaligns rows, try disabling context mode or another model.
 
 For pure translation needs, also consider the standalone **TranslateGemma** or **MiLMMT** services in the service list (not by entering a model name under "Custom OpenAI-compatible") — they are seq2seq line-by-line services with no marker structure, the most reliable option for local deployment. Which one depends on the languages you need — see [FAQ: which model for local translation](/en/guide/translation/faq.md#which-model-should-i-pick-for-local-translation).
+
+## Batch export and recovery
+
+Translation batches save files separately by default. Turn on **Download as ZIP** to package multiple outputs. A single output saves directly. Large batches can span multiple ZIP files, and oversized outputs save separately. The export folder only controls where files are saved.
+
+If a batch ZIP fails to save, use **Retry export** to save the pending output without translating again. Use **Resume translation** for unfinished translation work; use **Retry export** when the translations are ready and only saving failed.
+
+Bilingual and translated-only versions count as separate outputs when both are selected. Review edits are reflected in the exported subtitles.
 
 ## Frequently Asked Questions
 
 ### Which subtitle formats are supported? Can it translate SRT, ASS, VTT, and LRC?
 
-Six formats supported: SRT, ASS, SSA, VTT, LRC, and SBV. SRT/VTT fit YouTube, HTML5 players, and creator dashboards (export YouTube captions with yt-dlp); ASS/SSA fit Aegisub and anime fansubs, with line-leading position tags (e.g. `\an8`) auto-restored after translation; LRC fits music lyrics; SBV is what YouTube's caption editor exports. File encoding (UTF-8 / UTF-16 / GBK / Shift-JIS) is auto-detected via jschardet. Complex inline ASS effect tags (colors, animation, karaoke) are simplified during translation.
+Six formats supported: SRT, ASS, SSA, VTT, LRC, and SBV. ASS/SSA line-leading position tags (e.g. \an8) are restored after translation; complex inline effects may be simplified. The tool tries to detect encoding, but if uncertain, save the source as UTF-8 before uploading.
 
 ### Should I use machine translation or an AI/LLM for subtitles? Which is best quality, which is cheapest?
 
-For subtitle dialogue, AI/LLM clearly wins on naturalness. **DeepSeek** is the value pick for larger batches; **Claude** or **GPT** give natural dialogue; **Gemini**'s long context handles book-length subtitles. For zero-cost quick previews use **Google**, for European languages **DeepL**. Full engine comparison and signup links in the [API guide](/en/guide/translation/api.md); configs are shared across all three translation tools.
+Machine translation can be suitable for straightforward subtitles, while LLMs can use context for dialogue and terminology. Compare sample output, language coverage, cost and latency before choosing. See the [API guide](/en/guide/translation/api.md).
 
 ### How do I preserve names, brands, and proper nouns so they aren't mistranslated?
 
@@ -298,7 +309,7 @@ No. The tool extracts structural metadata (timecodes, cue numbers, ASS headers, 
 
 ### How do I create bilingual subtitles for YouTube or language learning?
 
-Set Translation output → Output mode to Bilingual, then use Bilingual order to put the translation above (recommended for language learning) or below (recommended for watching foreign shows). For SRT/VTT sources, Bilingual format lets you choose ASS (separate font/color styling) or SRT. Upload the result to Bilibili's subtitle system or YouTube community captions, or embed ASS in Premiere/DaVinci Resolve. Choose Both to keep a translated-only copy as well.
+Set Output mode to Bilingual and choose the bilingual order. For SRT/VTT sources, Bilingual format offers ASS (separate font/color styling) or SRT. For YouTube, export UTF-8 SRT and upload it in YouTube Studio; SRT does not retain ASS styling. For other editors or platforms, check accepted subtitle formats. Choose Both to keep a translated-only copy as well.
 
 ### How do I proofread and revise the translation after translating? Can I edit it line by line?
 
@@ -306,7 +317,7 @@ In single-file Translated mode with no failed lines, a side-by-side Bilingual re
 
 ### How many subtitle files can I batch translate at once? What about a whole season of episodes?
 
-Batch upload an entire season's subtitles for simultaneous translation with no hard file limit (actual limit depends on your translation engine's concurrency and API quota). Each file translates and caches independently (IndexedDB), so refreshing the page doesn't lose translated files. Per-run timings appear under Translation timings, and the output plus run metadata are written to the local translation history so you can compare models. For shared terminology across episodes, keep a Glossary — all files use the same term base.
+Select multiple subtitle files. Each file is processed independently; matching translations can be reused from the local cache. Files export separately by default, with optional ZIP packaging. Actual capacity and speed depend on browser storage and resources, file sizes, API quotas and service limits. Per-file and per-language timings and local history help review results. Use a glossary to maintain terminology.
 
 ### How do I convert SRT to ASS? Do I need a separate subtitle format converter?
 
@@ -326,7 +337,7 @@ Every translation tool keeps its own local history (browser IndexedDB). Multiple
 
 ### Are subtitle files uploaded to your server? Is it private and secure?
 
-Fully client-side: file reading, parsing, and translation requests all happen in your browser — original content never touches our servers. LLM engine requests normally go directly from your browser to your configured API endpoint (OpenAI, DeepSeek, etc.); DeepL / Nvidia NIM go through the built-in proxy by default, and YandexGPT, OpenCode, TokenHub and friends enable **API relay** by default — those channels only forward requests and never record content. API keys and settings live only in local browser storage (localStorage) and travel with requests to the selected service or relay. Translation cache and local translation history both use browser IndexedDB and persist across sessions.
+File reading, parsing, output generation, settings, cache and history run locally in the browser. Translation requires sending the selected text and any required API credentials to the configured service, directly or via an enabled relay. Some providers use the built-in proxy or API relay by default, so the relay also receives request contents. Review the provider and relay privacy policies for sensitive text. API keys and settings are stored in browser localStorage; the translation cache and history use IndexedDB. They remain available after closing the page, subject to browser storage settings.
 
 :::tip Two kinds of settings export
 **Export shareable settings** strips API keys, API URLs and other credentials, so it is safe to share; **Back up with credentials** carries keys in plain text and is meant for private backups only.
@@ -403,7 +414,7 @@ Deployment steps:
 4. Configure the build and deployment settings:
    - **Build command**: `npm run build`
    - **Build output directory**: `out`
-   - **Environment variable**: Add `NODE_VERSION` with the value `22.14.0`
+   - **Environment variable**: Add `NODE_VERSION` with the value `24`
 5. Click the deploy button to start building!
 
 🎉 Once completed, you'll be able to access your subtitle translator page!
@@ -458,7 +469,7 @@ md-translator is a free online tool purpose-built for translating technical docs
 
 :::tip 30-second quickstart
 
-1. Click **Load sample**, or drag / paste a Markdown file (multiple files at once are supported for batch translation)
+1. Paste Markdown into the input area, or drag / select one or more Markdown files for batch translation
 2. Check the structure chips under the input — format badge, N segments, and Front Matter / code blocks / formulas / links marked Protected or Translate; click a chip to toggle
 3. In Translation options, pick Preserve Markdown or Ignore formatting, and turn on the four translation toggles as needed (only link text is on by default)
 4. Pick source/target language(s), then click **Translate**
@@ -554,7 +565,7 @@ After you upload or paste content, a structure inspector appears under the input
 - Switch to Ignore formatting and the chips are replaced by the note "Plain-text line mode (formatting protection skipped)"
 - The **Extract text** button on the right (disabled while a run is in progress)
 
-With an empty input, **Load sample** appears at the top right: one click fills in the built-in sample (Front Matter, headings, bold, inline code, links, a TypeScript code block, inline and block formulas, blockquote, list) so you can try the chips and result views.
+To try the structure chips, paste a short Markdown document containing headings, links, code or formulas.
 
 ### Translation options
 
@@ -570,9 +581,11 @@ The **Translation options** panel on the right, top to bottom:
 | Translate LaTeX formulas          | Off     | Translate formula content; keep it off if currency symbols are misread as formulas |
 | Translate text in links           | On      | Translate the visible text of `[text](URL)`; URLs are always preserved             |
 
-Below the toggles: **Headings, lists, quotes, inline code, and HTML tags are preserved automatically.** In multi-language mode, a **Download as one ZIP** toggle appears here too — it packs this file's translations into one ZIP to avoid browsers blocking a run of downloads (one ZIP per source file).
+Below the toggles: **Headings, lists, quotes, inline code, and HTML tags are preserved automatically.** Turn on **Download as ZIP** to package multiple outputs instead of downloading them individually.
 
 The collapsible **Advanced settings** at the bottom holds single-file mode, translation cache, retry count, timeout, remove chars after translation, and the export filename pattern.
+
+Beside Use translation cache in Advanced settings, **Clear cache** opens a confirmation showing the estimated cache size. Clearing deletes cached translations, not translation history or settings, and cannot be undone.
 
 With context-aware translation on, the workbench locks to Ignore formatting and both the segmented control and the four toggles are hidden (see Context-Aware Translation above).
 
@@ -597,7 +610,7 @@ When a single-file translation finishes, the result area appears below the input
 - **Source**: edit the translated Markdown directly; changes propagate to Preview, copy, and export. Edited languages show an Edited badge at the top of the result card (a dot on the language tab in multi-language mode), and Reset edits restores the model output
 - **Extracted text**: after you click Extract text in the input area, this view joins the segmented control with Copy and "Original text (with placeholders)" actions
 
-In multi-language mode there is still a single result card, with a language tab strip above it: one tab per target language that produced a translation, click to switch, and edited languages carry a dot. Each language downloads automatically as soon as it finishes (or lands in one ZIP when Download as one ZIP is on); when more than one target language is selected, an Exported banner above the card lists the exported languages.
+For one source with several targets, switch languages above the result card. Review first, or enable **Auto export** to save immediately and keep the preview.
 
 ### Keeping results aligned with the source
 
@@ -611,10 +624,11 @@ Each result card stores the source snapshot from the moment it was translated, s
 
 ## Batch translation and export
 
-- **Batch upload**: drop multiple Markdown files at once; they translate one after another and failures are summarized. Batch runs don't show a single result card — translated files download automatically
-- **Multi-language**: translate one document into several languages in a single pass; a language tab strip above the result card switches between translations. Translations download automatically per language when the run finishes, or as one archive when **Download as one ZIP** is on (avoiding a run of browser downloads); an Exported banner lists the languages
-- **Export**: click Export on the result card for single-file runs (plus Export all when several results exist, re-exporting the current translations including Source edits); the shared Export folder feature lets Chrome / Edge save silently into a chosen directory
-- **Extract and copy**: Extract text in the input area feeds the result area's Extracted text view, where you can copy plain text or the placeholder-bearing original; the result card copies the active language translation; failed lines keep their original text and appear in the failure panel with Retry failed lines
+Translation batches save files separately by default. Turn on **Download as ZIP** to package multiple outputs. A single output saves directly. Large batches can span multiple ZIP files, and oversized outputs save separately. The export folder only controls where files are saved.
+
+If a batch ZIP fails to save, use **Retry export** to save the pending output without translating again. Use **Resume translation** for unfinished translation work; use **Retry export** when the translations are ready and only saving failed.
+
+Single-source runs show a preview by default. Turn on **Auto export** to save immediately and keep the preview. Export includes the latest edits from the Source view.
 
 ## Use Cases
 
@@ -631,13 +645,13 @@ Before building md-translator, I tested these alternatives — both fell short:
 - **[GT4T](https://www.gt4t.cn/)**: Lets you drag a folder for batch Markdown translation, but only commercial licenses are available — even with your own API key, payment is required. Not a fit for individual users.
 - **[Markdown Docs Translator](https://github.com/ilyachch/md_docs-trans-app)**: Open-source and free, using web-based translation interfaces. Translation is slow and tends to break on long texts.
 
-md-translator differentiates on two fronts: fully free + everything runs in your browser (data never leaves your machine), with deep preservation of Markdown structure (code blocks, LaTeX, FrontMatter).
+md-translator is free to use; selected third-party services may charge for translation. Markdown parsing and structure restoration run in your browser.
 
 ## Frequently Asked Questions
 
 ### Which free Markdown translation tool works best?
 
-MDTranslator is a free, open-source, browser-side Markdown translator: source never leaves your machine, and the API key is saved in this browser and sent with requests to the selected service. Supports Google free translate plus DeepSeek, Claude, GPT, Gemini, DeepL — every translation endpoint is available, covering 130+ target languages. Auto-skips code blocks, LaTeX formulas, link URLs, and Front Matter, so you can publish straight to Hugo, Jekyll, Hexo, VitePress, or Docusaurus with no manual format repair.
+MDTranslator is a free, open-source Markdown translator with browser-side parsing and export. The language picker offers 130+ target languages; actual availability varies by service. Markdown protection is enabled by default, but review results before publishing. Translation text and any required credentials are sent to the selected provider or configured relay.
 
 ### How do I preserve code blocks and formulas when translating Markdown?
 
@@ -645,11 +659,11 @@ The tool uses a placeholder-protection strategy: fenced code blocks (including n
 
 ### Should I use machine translation or AI/LLM for technical documentation? Which is best?
 
-AI/LLM strongly recommended — models recognize library names, function names, and variables in context without mistranslating them. **Claude** leads on API doc terminology accuracy, **DeepSeek** delivers excellent value, **Gemini** fits book-length documentation with its long context. Machine translation only suits quick previews — long Markdown docs get truncated. Full engine comparison in the [API guide](/en/guide/translation/api.md); configs are shared across all three translation tools.
+LLMs are useful when context or terminology matters; machine translation can be suitable for straightforward prose. Choose based on supported languages, cost, latency and sample output. See the [API guide](/en/guide/translation/api.md).
 
 ### How do I translate a GitHub README or an entire VitePress / Docusaurus doc site?
 
-Batch upload your `docs/` directory. With Translate Front Matter turned on, the whole front matter block is translated, including title and description values; the tool has no field whitelist for slug / permalink / date, so review those fields or restore them manually afterwards. Code blocks (including comments inside them) are skipped as a whole by default, leaving only prose outside the blocks. Drop translated files back into the original directory and your framework will pick them up via its `i18n.locales` config. VitePress uses `zh/`, `en/` subfolders; Docusaurus uses the `i18n/{locale}/` structure.
+Upload the README or select multiple Markdown files. Front Matter is protected by default; enabling its translation sends the whole block, so check slug, permalink and date afterwards. Code blocks are protected by default. Choose the export options and put the resulting files into your framework's locale directories, such as Docusaurus's `i18n/{locale}/`. Nested site structure is not reconstructed automatically.
 
 ### Does it support GFM, MDX, or Astro Markdown dialects?
 
@@ -669,7 +683,7 @@ For subtitle files (SRT/ASS/VTT/LRC), use [Subtitle Translator](/en/guide/transl
 
 ### Is the translated Markdown uploaded to your server? Is it open source?
 
-Fully client-side: file reading, parsing, and translation requests all happen in your browser — original content never touches our servers. LLM engine requests normally go directly from your browser to your configured API endpoint (OpenAI, DeepSeek, etc.); DeepL / Nvidia NIM go through the built-in proxy by default, and YandexGPT, OpenCode, TokenHub and friends enable **API relay** by default — those channels only forward requests and never record content. API keys and settings live only in local browser storage (localStorage) and travel with requests to the selected service or relay. Translation cache and local translation history both use browser IndexedDB and persist across sessions.
+File reading, parsing, output generation, settings, cache and history run locally in the browser. Translation requires sending the selected text and any required API credentials to the configured service, directly or via an enabled relay. Some providers use the built-in proxy or API relay by default, so the relay also receives request contents. Review the provider and relay privacy policies for sensitive text. API keys and settings are stored in browser localStorage; the translation cache and history use IndexedDB. They remain available after closing the page, subject to browser storage settings.
 
 :::tip Two kinds of settings export
 **Export shareable settings** strips API keys, API URLs and other credentials, so it is safe to share; **Back up with credentials** carries keys in plain text and is meant for private backups only.
@@ -746,7 +760,7 @@ Deployment steps:
 4. Configure the build and deployment settings:
    - **Build command**: `npm run build`
    - **Build output directory**: `out`
-   - **Environment variable**: Add `NODE_VERSION` with the value `22.14.0`
+   - **Environment variable**: Add `NODE_VERSION` with the value `24`
 5. Click the deploy button to start building!
 
 🎉 Once completed, you can access your MD Translator page!
@@ -802,7 +816,7 @@ JsonTranslate is a multilingual JSON translation tool built for i18n localizatio
 
 :::tip 30-second quickstart
 
-1. Drag or paste your JSON file (or click Load sample); click Format JSON if indentation is messy
+1. Paste JSON text or upload one or more files; click Format JSON if indentation is messy
 2. Check the input inspector: `X / Y strings matched` expands a preview of the fields to translate, while the placeholder badge and number warning chips flag risks
 3. Pick a **mode** card:
    - Translate every string → **All strings**
@@ -811,9 +825,9 @@ JsonTranslate is a multilingual JSON translation tool built for i18n localizatio
    - i18n project (adds target-language fields to each object) → **i18n merge**
    - Entry lists (logs, error messages) → **By entry**
 4. Keep Placeholder syntax on the default **Auto Detect**; pick source/target languages, click **Translate**
-5. In the result area, switch between **JSON / Key-value / Compare** to verify — edit inline in Key-value, then copy or export
+5. For a single file, switch between **JSON / Key-value / Compare** to verify — edit inline in Key-value, then copy or export. In multi-file mode, completed outputs save automatically.
 
-> JSON Translate is single-file only (no batch) — built for careful, targeted edits.
+> Paste or upload one JSON file for targeted edits, or select several files to translate them as a batch. Batch outputs save separately by default; turn on Download as ZIP to group them.
 
 :::
 
@@ -835,7 +849,7 @@ Translation modes are laid out as five cards in the Configuration panel — clic
 
 Numbers, booleans, and null are never translated because they are not string values — the All strings card also states that numbers, booleans, and null values are skipped automatically while keys and structure stay intact.
 
-Below the cards sits the Placeholder syntax selector; in multi-language mode (except i18n merge) a Download as one ZIP switch appears too, followed by the collapsible Advanced settings. Switching mode or placeholder syntax clears the current results, so old translations cannot be paired with a new configuration.
+Below the cards sits the Placeholder syntax selector. When there are multiple outputs, **Download as ZIP** is available. In Advanced settings, Clear cache next to the translation-cache switch shows an estimated size before confirmation; history and settings are kept. Switching mode or placeholder syntax clears the current results.
 
 ### All strings (all keys)
 
@@ -961,7 +975,7 @@ The input card header holds Upload file / Clear, and the text box footer shows t
 - **Number warning chip**: either `Unsafe number precision` (red; hover to see the `line:column: number` location) or `High-precision decimal` (amber), whichever is detected
 - **Configuration hints**: before fields are filled in it shows Select or enter fields to translate; when the configuration matches nothing it shows No strings match current settings, sometimes with a suggestion button such as Switch to i18n merge
 
-When the input is empty, **Load sample** fills in a mode-specific example JSON — handy for learning each mode structure requirement. **Format JSON** appears while the input is not yet two-space indented (and has no unsafe numbers); clicking it clears old results first, then reformats.
+**Format JSON** appears while the input is not yet two-space indented (and has no unsafe numbers); clicking it clears old results first, then reformats.
 
 :::tip
 The inspector is a live preview only. For very large or deeply nested input it pauses with a notice, and translation still works.
@@ -1042,12 +1056,11 @@ JSON numbers pass through JavaScript number handling when parsed and exported, s
 
 ## Export and ZIP
 
-- **Result card and language tabs**: in multi-language mode a language tab strip appears above the result card (edited languages carry a dot) to switch between target languages; i18n merge produces a single merged output. The card header holds Copy / Copy node / Export, plus Export all for multiple languages
-- **Copy / Copy node**: Copy yields the full JSON; Copy node strips the outermost `{}` or `[]` and copies the inner content, ready to paste into a host object
-- **Export / Export all**: export one language at a time or every language at once; filenames follow the custom template in Advanced settings
-- **Auto export** (Advanced settings): downloads immediately after processing and skips the result preview — handy for multi-language runs
-- **ZIP packaging** (multi-language, non-i18n merge): collects all translations of the same file into one archive so the browser does not block repeated downloads. If packaging fails during auto export the page shows ZIP export failed. Translations were kept. with a **Retry ZIP export** button; retry rebuilds the archive from the current reviewed translations, never reverting to old ones, and does not re-run the translation. Manual Export all packages with the same toggle, but a failure there has no retry button — click Export all again
-- **i18n merged output**: a single file whose name carries the `.i18n` segment (e.g. `data.i18n.json`), so it never collides with the source
+Translation batches save files separately by default. Turn on **Download as ZIP** to package multiple outputs. A single output saves directly. Large batches can span multiple ZIP files, and oversized outputs save separately. The export folder only controls where files are saved.
+
+If a batch ZIP fails to save, use **Retry export** to save the pending output without translating again. Use **Resume translation** for unfinished translation work; use **Retry export** when the translations are ready and only saving failed.
+
+Single-source runs keep the preview even with **Auto export** enabled. i18n merge produces one JSON file; an invalid draft stays available for correction.
 
 ## Local translation history and timings
 
@@ -1109,11 +1122,11 @@ JSON stores data as key-value pairs, and the key uniquely identifies each item �
 
 ### Which translation engines and file sizes does this JSON translator support?
 
-Browser-side JSON i18n translator: source never leaves your machine, and the API key is saved in this browser and sent with requests to the selected service. Built-in services include Google free tier (zero config), DeepSeek, Claude, GPT, Gemini, DeepL, Azure, and Qwen-MT, plus any OpenAI-compatible endpoint (Ollama / LM Studio / vLLM self-hosted). Five modes: All strings, Selected fields, Specific paths (JSONPath), i18n merge, and By entry, with a live workbench inspector and three result views. IndexedDB cache gives incremental builds — only changed keys re-call the API.
+JSON Translate runs in your browser, supports single-file and multi-file batches and offers 130+ target languages; availability varies by service and model. Choose from GTX, Edge, DeepL(X), Google, Azure, Qwen-MT, LLMs and compatible local endpoints. Parsing and export stay local; translation requests and required credentials go to the selected provider or relay. File handling is subject to browser resources and service limits. Matching cached results are reused when caching is enabled.
 
 ### Should I use machine translation or AI/LLM for translating JSON? How do I choose?
 
-Pick by JSON value length: short UI strings (button labels, menu items, error messages) — machine translation works (**Google free tier** costs nothing, 5000 chars/call limit); longer text (product descriptions, tutorials) — use AI/LLM (**DeepSeek** value pick; **Claude** for terminology consistency; add a glossary in the System prompt to lock brand names, SKUs, and API terms). Full engine comparison in the [API guide](/en/guide/translation/api.md); configs are shared across all three translation tools.
+For short UI strings, machine translation is often suitable. Try GTX or Edge for keyless translation, subject to availability and rate limits. For longer text or terminology-sensitive content, consider an LLM with context and glossary. Compare sample output, supported languages, cost and latency. See the [API guide](/en/guide/translation/api.md).
 
 ### Does it support next-intl, i18next, vue-i18n, and react-intl JSON formats?
 
@@ -1121,7 +1134,7 @@ Yes to all. next-intl and vue-i18n nested object structures, i18next flat-key na
 
 ### How do I translate JSON into multiple languages at once?
 
-Enable Multi-Language Mode to select multiple target languages. Outside i18n merge, a language tab strip appears above the result card so you can switch between each language translation; Export saves the current language and Export all saves every language at once. i18n merge combines all target languages into one JSON whose filename carries an `.i18n` segment (e.g. `data.i18n.json`) so it never collides with the source. Auto export downloads immediately, and multi-language runs can be packaged as a ZIP; if ZIP packaging fails the translations are kept and Retry ZIP export rebuilds the archive from the current reviewed translations.
+Enable Multi-Language Mode to select multiple target languages. Outside i18n merge, a language tab strip appears above the result card so you can switch between each language translation; Export saves the current language and Export all saves every language at once. i18n merge combines all target languages into one JSON whose filename carries an `.i18n` segment (e.g. `data.i18n.json`) so it never collides with the source. Auto export downloads immediately, and multi-language runs can be packaged as a ZIP; if ZIP packaging fails the translations are kept and a failed batch export can be retried.
 
 ### How do I use JSONPath to translate only specific nodes? For example, only product name fields.
 
@@ -1137,13 +1150,13 @@ For Markdown documents (.md, .mdx), use [Markdown Translator](/en/guide/translat
 
 ### Are JSON contents uploaded to your server? Is privacy safe for large files?
 
-Fully client-side: file reading, parsing, and translation requests all happen in your browser — original content never touches our servers. LLM engine requests normally go directly from your browser to your configured API endpoint (OpenAI, DeepSeek, etc.); DeepL / Nvidia NIM go through the built-in proxy by default, and YandexGPT, OpenCode, TokenHub and friends enable **API relay** by default — those channels only forward requests and never record content. API keys and settings live only in local browser storage (localStorage) and travel with requests to the selected service or relay. Translation cache and local translation history both use browser IndexedDB and persist across sessions.
+File reading, parsing, output generation, settings, cache and history run locally in the browser. Translation requires sending the selected text and any required API credentials to the configured service, directly or via an enabled relay. Some providers use the built-in proxy or API relay by default, so the relay also receives request contents. Review the provider and relay privacy policies for sensitive text. API keys and settings are stored in browser localStorage; the translation cache and history use IndexedDB. They remain available after closing the page, subject to browser storage settings.
 
 :::tip Two kinds of settings export
 **Export shareable settings** strips API keys, API URLs and other credentials, so it is safe to share; **Back up with credentials** carries keys in plain text and is meant for private backups only.
 :::
 
-The IndexedDB cache also supports incremental updates across builds — only changed keys trigger new API calls, saving cost. Source code is open on GitHub at [rockbenben/json-translate](https://github.com/rockbenben/json-translate) for self-hosting or auditing.
+The IndexedDB cache reuses results when the source text, languages and service-specific parameters match and caching is enabled. Source code is open on GitHub at [rockbenben/json-translate](https://github.com/rockbenben/json-translate) for self-hosting or auditing.
 
 ## Configuration
 
@@ -1214,7 +1227,7 @@ Deployment steps:
 4. Configure the build and deployment settings:
    - **Build command**: `npm run build`
    - **Build output directory**: `out`
-   - **Environment variable**: Add `NODE_VERSION` with the value `22.14.0`
+   - **Environment variable**: Add `NODE_VERSION` with the value `24`
 5. Click the deploy button to start building!
 
 🎉 Once completed, you can access your own JSON Translation Tool!
@@ -1270,7 +1283,7 @@ url: /en/guide/translation/info.md
 
 Translate the same file into multiple languages in a single run — perfect for multilingual subtitles or i18n projects. For example, translate an English subtitle file into Chinese, Japanese, German, and French at once and download all versions packaged. 130+ languages supported, with more added regularly.
 
-- **Multi-language ZIP packaging**: export runs with multiple target languages can be downloaded in a single `.zip` bundle, avoiding dozens of individual browser download popups.
+- **Multi-language ZIP packaging**: enable **Download as ZIP** to group multiple outputs; large batches may be split into several ZIPs and oversized files are saved separately.
 - **Source language exclusion**: when targeting multiple languages, if the source file's language is among the selected targets, the tool automatically skips translating into itself to avoid redundant billing and noise.
 - **Export summary**: displays a breakdown of successfully downloaded languages once batch exports complete, reporting success only for languages actually written.
 
@@ -1279,9 +1292,9 @@ Translate the same file into multiple languages in a single run — perfect for 
 Translation results are saved locally in your browser. When parameters match, the tool returns the cached result and skips the API call:
 
 - **Persistent**: survives refreshes and browser restarts
-- **High capacity**: holds millions of records without bloating memory
+- **Browser storage**: IndexedDB stores translation results locally, subject to browser storage quotas.
 - **Toggle off**: disable temporarily when debugging prompts or model settings. With the cache off there is no checkpoint, so the end-of-run button reads "Translate again" instead of "Resume"
-- **One-click clear**: wipe every cached translation from **Translation service settings**
+- **Clear cache**: Beside **Use translation cache** in Advanced settings, **Clear cache** shows an estimated cache size before confirmation. Clearing deletes cached translations but keeps translation history and all settings; it cannot be undone. Browser storage quotas apply.
 - **Hit conditions**: source text + source/target language + service-specific key params must all match (LLMs key off prompt / temperature / thinking effort; Qwen-MT off `domains`; traditional MT mostly off the source text). Changing temperature, editing prompts, toggling thinking, or editing glossary terms will miss the cache. For GTX / DeepL / DeepLX / Qwen-MT, a **non-default endpoint URL** is part of the cache key too, so pointing at a self-hosted mirror or relay never replays translations produced by a different address; the built-in default address does not participate.
 
 ### Glossary
@@ -1380,7 +1393,7 @@ For bilingual ASS export, Persian (fa), Urdu (ur), Pashto (ps), Dari (prs), Sora
 
 The tool switches modes based on what you upload:
 
-- **Batch mode** (default): drop multiple files, they queue up automatically and download as a bundle when done.
+- **Batch mode** (default): select or drop several files, then start translation. Outputs are saved separately by default; turn on **Download as ZIP** to group multiple outputs.
 - **Single-file mode**: upload one file or paste text — review line-by-line, edit before exporting. In Subtitle Translator, open the Bilingual Review Panel for side-by-side editing:
   - **Side-by-side proofreading**: original and translated lines align vertically, editable directly in the translation cells. Automatically uses a fixed two-column layout on narrow screens to eliminate horizontal scrollbars.
   - **Search and edited-only**: the panel header searches the original or translated text, and "Edited only (n)" hides every untouched row; each row has **Reset row**, and the header shows the live edited count.
@@ -1390,9 +1403,7 @@ The tool switches modes based on what you upload:
 
 Advanced settings let you lock to single-file mode if you prefer.
 
-:::tip
-JSON Translate is single-file mode only.
-:::
+All three tools support single-file and multi-file workflows. The ZIP preference for multi-file batches is independent of the single-file multi-language preference.
 
 ### One-Click Source/Target Swap
 
@@ -1426,11 +1437,11 @@ The whole card locks while a translation is running, so configuration can't chan
 
 Click **Translation service settings** at the bottom right of the status card to open the settings drawer (not available while a run is in progress). The layout is now a two-column master–detail:
 
-- **Service list on the left**: search providers, filter by **All / Configured** (with a configured count); subscription-tier endpoints (Volcengine Ark Coding Plan, Alibaba Bailian Token Plan) stay hidden by default — expand **Advanced settings** below and turn on **Show subscription plan endpoints**
+- **Service list on the left**: search providers, filter by **All / Configured** (with a configured count); subscription-tier endpoints (Volcengine Ark Coding Plan, Alibaba Bailian Token Plan) stay hidden by default — visible in **Advanced settings** if enabled. Check each vendor’s usage policy; choose metered APIs for general translation
 - **Service configuration tab on the right**: **Credentials** (API URL, API key, relay switch, …), **Model** (dropdown + free text, temperature, thinking effort, domain hint, …) and a collapsible **Call parameters** section (chunk size, concurrent lines, context lines, context concurrency, delay)
 - **LLM prompts (global) tab**: system / user prompts and Prompt presets shared by every LLM service — switching services never resets them
 - **Top actions**: **Reset defaults** restores the current service's config, **Test API** verifies connectivity immediately, and the **API docs** link next to the service name opens the documentation for the currently selected endpoint (hidden when you enter a custom URL)
-- **Bottom**: **Clear cache** wipes every cached translation in this browser
+- **Bottom**: **Clear translation cache** also opens the cache-size estimate and confirmation; history and settings are kept.
 
 Services and models move with app releases: for example OpenCode's upstream renamed Zen to Console, so the entry here is **OpenCode Console** (endpoint and keys stay compatible).
 
@@ -1478,7 +1489,7 @@ Both file kinds import across devices. After importing shareable settings you'll
 
 ### General Options
 
-- **Use translation cache**: enabled by default. Reads cached results when parameters match. Disable temporarily while debugging.
+- **Use translation cache**: enabled by default. Reads cached results when parameters match. Disable temporarily while debugging; **Clear cache** is next to this switch.
 - **Retry count**: maximum retries on failure. Bump it up on shaky networks or rate-limited free endpoints.
 - **Timeout**: per-request timeout in seconds. Increase for slow models or long text. The Test Connection buttons use the same threshold - the test is never stricter than the translation it guards.
 - **Max tokens (Custom OpenAI-compatible only)**: optional output cap to prevent local small models from getting stuck in repetition loops — 2048–4096 recommended for local models. Default 0 (unlimited). When a response truncates (`finish_reason=length`), the line is marked failed and won't retry — same params would truncate again. Cloud LLMs rely on the server-side default and don't expose this control.
@@ -1515,24 +1526,24 @@ Defaults per service (reference)
 - GTX (Free): translates in batched chunks (\~5000 chars/block), not line-by-line concurrency
 - Edge (Free): 100
 - Commercial MT (Google / Azure / DeepL): 20-100
-- Cloud LLMs (Claude / Gemini / OpenAI / Qwen, etc.): 20
+- Cloud LLMs (Claude / Gemini / OpenAI / Alibaba Bailian / Qwen AI Platform, etc.): 20
 - Custom local LLM / TranslateGemma / MiLMMT / DeepLX: 10
 
 #### Context mode concurrency
 
 - **Default**: 3 (1 for some providers)
-- **What it does**: in context-aware mode, how many "target lines" go into a single request. Each request also carries the surrounding context.
-- **Trade-off**: larger values give higher throughput but force the model to emit more lines per response, raising the chance of formatting drift. Smaller values are steadier but use more requests. Stick with 3 for documents/subtitles, push to 5 for plain text.
+- **What it does**: in context-aware mode, the maximum number of translation batches processed concurrently.
+- **Trade-off**: higher concurrency may improve throughput but increase request load and rate-limit errors. Lower it if requests are throttled; it does not change the number of lines in each batch.
 
 #### Context lines
 
-How many surrounding lines accompany each batch sent to the model — more = more coherent, but heavier requests. **The default is tuned**, normally no need to change. Drop it if you hit "context length exceeded"; raise it for better dialogue flow.
+Number of text lines grouped into each context-aware translation batch. Larger batches give the model more context but use more tokens and can increase formatting errors; lower this value for context-length or output-format failures.
 
 
 Defaults per service (reference)
 
 - Cloud LLMs (Claude / Gemini / Nvidia / Azure OpenAI, …): 50
-- Custom local LLM: 30 (models under 14B tend to drop lines in long batches, hence the smaller default)
+- Custom local LLM: 30 (reduce batch size if output is incomplete)
 Earlier versions defaulted cloud LLMs to 100. In practice an over-long context made models more likely to treat context lines as content to translate, shifting the output by a line, so the default was lowered to 50.
 
 
@@ -1590,10 +1601,10 @@ For more reliable service, apply for a commercial API key — see the [API appli
 ## Large Language Models (LLMs)
 
 
-26 LLM endpoints are supported, in two groups:
+27 LLM endpoints are supported, in two groups:
 
-- **Direct vendors (16)**: DeepSeek, OpenAI, Claude, Gemini, Qwen, Kimi (Moonshot), Doubao (Volcengine), Xiaomi MiMo, Zhipu GLM, MiniMax, StepFun (阶跃星辰), Baidu ERNIE (Qianfan), Mistral, xAI (Grok), Cohere, YandexGPT (AI Studio)
-- **Aggregators & self-hosted (10)**: OpenRouter, OpenCode Console, OpenCode Go, TokenHub (Tencent), Groq, Cerebras, SiliconFlow, Nvidia NIM, Azure OpenAI, plus **Custom (OpenAI-compatible)**
+- **Direct vendors (16)**: DeepSeek, OpenAI, Claude, Gemini, Qwen AI Platform, Kimi (Moonshot), Doubao (Volcengine), Xiaomi MiMo, Zhipu GLM, MiniMax, StepFun (阶跃星辰), Baidu ERNIE (Qianfan), Mistral, xAI (Grok), Cohere, YandexGPT (AI Studio)
+- **Aggregators & self-hosted (11)**: OpenRouter, Alibaba Bailian, TokenHub (Tencent), SiliconFlow, OpenCode Console, OpenCode Go, Groq, Cerebras, Nvidia NIM, Azure OpenAI, plus **Custom (OpenAI-compatible)**
 
 The **Custom (OpenAI-compatible)** entry at the end is the catch-all: any OpenAI-protocol third-party aggregator, relay, or local runtime can be configured there, with quick-pick URLs listed right above the field (see [Custom Third-Party APIs](#custom-third-party-apis) and [Local Model Setup](#local-model-setup)).
 
@@ -1606,43 +1617,40 @@ LLMs work best for:
 Key parameters:
 
 - **Model**: pick from the dropdown or type your own. Each dropdown row shows the friendly name above the real SKU, and the provider's default model carries a `default` tag; a SKU too new to be listed can simply be typed in. For Azure OpenAI, enter the deployment name — the tool speaks the **v1 GA** API: put your resource root in the URL field and the tool appends the fixed `/openai/v1` suffix, so there is no `apiVersion` field to fill anymore.
-- **Temperature**: defaults to 0.7. Try 0.2 for technical content, 0.9 for marketing or creative paraphrasing.
-  - **Five providers have no temperature control**: OpenAI (its reasoning models such as the GPT-5.x / 6.x line return 400 on any non-default value), Claude (adaptive/extended thinking on the listed SKUs rejects temperature), Gemini (officially recommends keeping the default 1.0 — lowering it can trigger looping output), Kimi (Moonshot) (reasoning models lock it server-side), and Azure OpenAI. For these the parameter is never sent and the input is hidden, so the server default applies — steer the tone with the system prompt or thinking effort instead.
-- **Thinking mode**: lets the AI think before translating — higher quality, slower and pricier. Supported models get an extra dropdown below **Model**, and the choice is **stored per model**, so switching models preserves each one's setting. Four shapes:
-  - **Two levels (Off / On)**: DeepSeek (ON always uses the top tier — the API's middle tiers add nothing for translation), Doubao, Zhipu GLM, Xiaomi MiMo, MiniMax M3, Baidu ERNIE 5.0 Thinking, Mistral (Medium 3.5 / Small), Cohere Command A Reasoning, SiliconFlow — these APIs accept on/off but not an effort value
-  - **Four levels (Off / Low / Medium / High)**: every other thinking-capable provider, including Claude, OpenAI, Qwen, Kimi (Moonshot), xAI Grok, GPT-OSS on Groq and Cerebras, Azure OpenAI, and the thinking-tagged models on OpenRouter. Whether thinking can actually be switched off is decided per SKU from the official declaration — if it can, the bottom level is Off; if not, see the next bullet
-  - **The lowest level reads Min, not Off**: when the vendor ships no "off" value at all, the bottom entry is labelled **Min** — the model still reasons and still bills, so calling it Off would be a lie. Which models belong to this group changes with the vendor's catalog; trust the labels in the **Model** dropdown
-  - **Three-state (Off / On / Auto)**: when you type an **unlisted custom model** on a thinking-capable provider. Auto omits the thinking param to follow the model's built-in default — a fallback for strict providers that error on a non-thinking SKU; defaults to Off
-  - **No thinking control at all**: StepFun, YandexGPT, OpenCode Console / Go, TokenHub, Nvidia NIM, Custom (OpenAI-compatible). Aggregators front many upstreams whose "can thinking be disabled?" answer differs per model, so a blanket disable would hit models that don't accept one — they all follow the upstream model's server-side default instead
+- **Temperature**: shown only where the selected service and model support it. Try lower values for technical text and higher values for creative text. Models with fixed temperature omit this parameter.
+- **Thinking effort**: shown only for verified model IDs and official endpoints. Choices are saved per model, with buttons for short sets and a dropdown for longer sets. **Auto** omits dedicated thinking parameters and leaves the server default; **Off** appears only when disabling thinking is supported. **Min/Low** still reasons and may incur thinking charges. Trust the current control for other levels. Unverified manual model IDs and custom endpoints do not get guessed thinking parameters.
 
 ### Provider-Specific Notes
 
-- **TokenHub (Tencent)**: Tencent Hunyuan has moved to TokenHub, which resells DeepSeek / GLM / Kimi / MiniMax / MiMo alongside its own hy3 / hy4. ⚠ **An API key alone is not enough** — each model must first be enabled on the console's "Online Inference" page (free trial or pay-as-you-go), otherwise every call returns 400 `401006` ("service ID does not exist"). The official endpoint only sends CORS headers on successful responses and answers every preflight with 405, so direct browser calls always fail and **API relay is ON by default**.
+- **TokenHub (Tencent)**: Tencent Hunyuan has moved to TokenHub, which resells DeepSeek / GLM / Kimi / MiniMax / MiMo alongside Hunyuan models. ⚠ **An API key alone is not enough** — each model must first be enabled on the console's "Online Inference" page (free trial or pay-as-you-go), otherwise every call returns 400 `401006` ("service ID does not exist"). The official endpoint only sends CORS headers on successful responses and answers every preflight with 405, so direct browser calls always fail and **API relay is ON by default**.
 - **OpenCode Console** (formerly OpenCode Zen): an aggregator whose `(free)`-suffixed SKUs cost nothing to use — an account with billing details on file is required, but there is no prepayment. The upstream sends no CORS headers and answers preflights with a 404 page, so **API relay is ON by default** here too.
-- **OpenCode Go**: same host, same account, same API key as OpenCode Console — only three things differ: the request path (`/zen/go/v1` vs `/zen/v1`), the SKUs on offer, and the billing model. Go is a **monthly subscription allowance** with per-model monthly caps, while Console is a prepaid balance — so never describe Go as "top up and go". One workspace can have exactly one Go subscriber. The upstream sends no CORS headers either, so **API relay is ON by default**.
-- **Cerebras**: included for **speed**, not for its catalogue (gpt-oss-120b is also available on Groq). Cerebras is built for speed, which is very noticeable for the short, frequent requests line-by-line translation produces; it also has a free tier (see the vendor site).
+- **OpenCode Go**: uses separate subscription model availability and billing from Console. The current Chat API bases are `/inference/go/openai/v1` and `/inference/openai/v1` respectively; older Zen URLs remain compatible. Check [Go plans and limits](https://opencode.ai/docs/console/go/) for current workspace entitlements. The API relay is enabled by default.
+- **Cerebras**: a high-throughput inference service that can be useful for frequent short translation requests. Check [official pricing](https://www.cerebras.ai/pricing) and eligibility for current credits before using it; do not assume a free tier.
 - **YandexGPT (AI Studio)**: needs a **Folder ID** in addition to the API key (grab it from the folders page in the Yandex AI Studio console). For the model field, enter a SKU name (e.g. `yandexgpt-5.1`; Alice AI, Qwen3 and DeepSeek SKUs are also offered) or paste a full `gpt://<folder_id>/<model>/latest` URI. Yandex's API sends no CORS headers, so **API relay is ON by default** (the switch stays user-controllable, and you can point the URL at your own relay instead).
 - **Removed from the service list**: GitHub Models (retired by GitHub), Perplexity Sonar (chat/completions shut down), the old Tencent Hunyuan endpoint (migrated to TokenHub), and Atlas Cloud. **LiteLLM** is no longer a separate entry — it is now a URL quick-pick under Custom (OpenAI-compatible); see [Self-hosted gateways and third-party inference platforms](#self-hosted-gateways-and-third-party-inference-platforms).
 
 ### Regional Endpoint Switcher
 
-Many providers run separate endpoints for Mainland China, International, and US regions. The official endpoints appear as quick-pick chips above the URL field — click to switch:
+Choose providers by model catalog and product role: Alibaba Bailian aggregates multiple model vendors, while Qwen AI Platform concentrates on Qwen models. They have separate entries. Regional or billing endpoints sharing the same model catalog stay under one provider. The docs and API key links follow the selected endpoint where needed; switching endpoints does not automatically change your credentials.
 
-| Provider           | Available regions                                       |
-| :----------------- | :------------------------------------------------------ |
-| Qwen               | Mainland CN / International / US / Hong Kong            |
-| Qwen-MT            | Mainland CN / International / US                        |
-| Kimi (Moonshot)    | Mainland CN / International                             |
-| Zhipu GLM          | Mainland CN / International (Z.ai)                      |
-| MiniMax            | Mainland CN / International (including the legacy host) |
-| TokenHub (Tencent) | Mainland CN / International                             |
-| Xiaomi MiMo        | Pay-as-you-go / Token Plan (CN / Singapore / Europe)    |
+| Provider           | Endpoints and official documentation                                                                                                                                                                        |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Alibaba Bailian    | [Multi-vendor Chat API](https://help.aliyun.com/model-studio/qwen-api-via-openai-chat-completions): Mainland CN / International / US / Hong Kong, plus verified workspace regions                           |
+| Qwen AI Platform   | [Qwen Chat API](https://platform.qianwenai.com/docs/api-reference/chat/openai-chat): Beijing, Singapore, Hong Kong, US, Germany and Japan; [its own API keys](https://platform.qianwenai.com/home/api-keys) |
+| Qwen-MT            | [Bailian machine translation](https://help.aliyun.com/model-studio/machine-translation), separate translation protocol                                                                                      |
+| Zhipu GLM          | [BigModel China](https://docs.bigmodel.cn/cn/guide/start/model-overview) / [Z.ai International](https://docs.z.ai/guides/overview/quick-start)                                                              |
+| Kimi (Moonshot)    | [Mainland CN](https://platform.kimi.com/docs/get-api-key) / [International](https://platform.kimi.ai/docs/get-your-api-key)                                                                                 |
+| MiniMax            | [Mainland CN](https://platform.minimax.cn/docs/api-reference/api-overview) / [International](https://platform.minimax.io/docs/api-reference/api-overview)                                                   |
+| TokenHub (Tencent) | Mainland CN / International                                                                                                                                                                                 |
+| Xiaomi MiMo        | [Pay-as-you-go API](https://mimo.mi.com/docs/api/chat/openai-api) / Token Plan (CN, Singapore, Europe)                                                                                                      |
+
+The old Bailian service ID has changed to `bailian`, while Qwen AI Platform uses `qwenPlatform`. Older Bailian settings are not migrated automatically: reselect the service and check the endpoint and key. Existing Kimi, Zhipu, MiniMax and MiMo IDs remain unchanged. MiMo Token Plan, Bailian Token Plan and Volcengine Coding Plan are restricted subscription products, not intended for general batch translation. Review the [MiMo subscription restrictions](https://mimo.mi.com/docs/tokenplan/subscription), [Bailian usage policy](https://help.aliyun.com/en/model-studio/token-plan-permissions-and-usage), and [Volcengine plan rules](https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh); choose metered API access for general translation.
 
 ### URL Auto-Completion
 
-Claude and every OpenAI-protocol provider (including Custom, TranslateGemma, MiLMMT, Qwen / Qwen-MT, Nvidia, and YandexGPT) complete the URL to its full path the moment focus leaves the field; for the rest, a custom URL is normalized automatically before each request is sent. Paste `http://host:port` or `http://host:port/v1` and the tool fills in the rest — the classic "missing `/v1/chat/completions` → connection failure" mistake can't happen.
+Claude and every OpenAI-protocol provider (including Custom, TranslateGemma, MiLMMT, Alibaba Bailian / Qwen AI Platform / Qwen-MT, Nvidia, and YandexGPT) complete the URL to its full path the moment focus leaves the field; for the rest, a custom URL is normalized automatically before each request is sent. Paste `http://host:port` or `http://host:port/v1` and the tool fills in the rest — the classic "missing `/v1/chat/completions` → connection failure" mistake can't happen.
 
-The **API docs** link next to the service name in the settings drawer follows **the endpoint currently selected**: switch to Qwen's international endpoint or MiMo's Token Plan and it points at that endpoint's own documentation. With a manually entered custom URL it's hidden, so you're never sent to docs that don't match what you're calling.
+The **API docs** link next to the service name in the settings drawer follows **the endpoint currently selected**: switch MiniMax between mainland and international endpoints and both the docs and API key link follow the selected region. With a manually entered custom URL it's hidden, so you're never sent to docs that don't match what you're calling.
 
 ## Free machine translation essentials
 
@@ -1716,9 +1724,9 @@ Some providers' official endpoints block direct browser calls (CORS). The tool o
 ### API relay (user-controlled)
 
 
-Every LLM provider except Gemini, Nvidia NIM, Azure OpenAI — 23 in total: DeepSeek, OpenAI, Claude, Qwen, Kimi (Moonshot), Doubao (Volcengine), Xiaomi MiMo, Zhipu GLM, MiniMax, StepFun (阶跃星辰), Baidu ERNIE (Qianfan), Mistral, xAI (Grok), Cohere, YandexGPT (AI Studio), OpenRouter, OpenCode Console, OpenCode Go, TokenHub (Tencent), Groq, Cerebras, SiliconFlow, Custom (OpenAI-compatible) — offers an **API relay** toggle in settings. When enabled, requests are forwarded through the built-in Cloudflare worker (request body and auth headers only):
+Every LLM provider except Gemini, Nvidia NIM, Azure OpenAI — 24 in total: DeepSeek, OpenAI, Claude, Qwen AI Platform, Kimi (Moonshot), Doubao (Volcengine), Xiaomi MiMo, Zhipu GLM, MiniMax, StepFun (阶跃星辰), Baidu ERNIE (Qianfan), Mistral, xAI (Grok), Cohere, YandexGPT (AI Studio), OpenRouter, Alibaba Bailian, TokenHub (Tencent), SiliconFlow, OpenCode Console, OpenCode Go, Groq, Cerebras, Custom (OpenAI-compatible) — offers an **API relay** toggle in settings. When enabled, requests are forwarded through the built-in Cloudflare worker (request body and auth headers only):
 
-YandexGPT (AI Studio), OpenCode Console, OpenCode Go, TokenHub (Tencent) **default to ON** because upstream sends no CORS headers or fails preflight. The rest start on direct and can be switched on when you hit a CORS wall.
+YandexGPT (AI Studio), TokenHub (Tencent), OpenCode Console, OpenCode Go **default to ON** because upstream sends no CORS headers or fails preflight. The rest start on direct and can be switched on when you hit a CORS wall.
 
 - **The exceptions named above have no such switch**: Azure OpenAI points at your own resource root, so there is no fixed upstream for a relay to target; Nvidia NIM goes through the built-in proxy described in the next section; and Gemini puts the model name in the URL path, which a pass-through relay can't forward
 - **Custom (OpenAI-compatible) has the switch, but does not relay arbitrary URLs**: the built-in public relay is not an open proxy — for `llm` it only forwards the two declared public quick-picks (**Together AI** and **Fireworks AI**). Custom third-party URLs you enter and local/private addresses (`127.0.0.1`, etc.) are never sent to the built-in relay and go direct instead
@@ -1876,7 +1884,7 @@ That's it — local models should work now. If you're still stuck, check for por
 The tool translates between 130+ languages, grouped by region. When configuring multiple languages at once, use the codes below (e.g. `en, zh, ja, ko`):
 
 
-### Common
+### undefined
 
 | Code      | Native             | English               | 中文       |
 | --------- | ------------------ | --------------------- | -------- |
@@ -1897,7 +1905,7 @@ The tool translates between 130+ languages, grouped by region. When configuring 
 | `it`      | Italiano           | Italian               | 意大利语     |
 | `yue`     | 粵語                 | Cantonese             | 粤语       |
 
-### Europe
+### undefined
 
 | Code    | Native               | English               | 中文        |
 | ------- | -------------------- | --------------------- | --------- |
@@ -1944,7 +1952,7 @@ The tool translates between 130+ languages, grouped by region. When configuring 
 | `la`    | Latina               | Latin                 | 拉丁语       |
 | `eo`    | Esperanto            | Esperanto             | 世界语       |
 
-### Middle East
+### undefined
 
 | Code  | Native | English            | 中文    |
 | ----- | ------ | ------------------ | ----- |
@@ -1957,7 +1965,7 @@ The tool translates between 130+ languages, grouped by region. When configuring 
 | `ckb` | کوردی  | Kurdish (Sorani)   | 中库尔德语 |
 | `kmr` | Kurdî  | Kurdish (Kurmanji) | 北库尔德语 |
 
-### Central Asia
+### undefined
 
 | Code | Native     | English     | 中文    |
 | ---- | ---------- | ----------- | ----- |
@@ -1972,7 +1980,7 @@ The tool translates between 130+ languages, grouped by region. When configuring 
 | `tt` | Татар теле | Tatar       | 鞑靼语   |
 | `ug` | ئۇيغۇرچە   | Uyghur      | 维吾尔语  |
 
-### South Asia
+### undefined
 
 | Code  | Native    | English      | 中文     |
 | ----- | --------- | ------------ | ------ |
@@ -1994,7 +2002,7 @@ The tool translates between 130+ languages, grouped by region. When configuring 
 | `dv`  | ދިވެހި    | Dhivehi      | 迪维希语   |
 | `or`  | ଓଡ଼ିଆ     | Odia (Oriya) | 奥里亚语   |
 
-### Southeast Asia
+### undefined
 
 | Code  | Native             | English            | 中文         |
 | ----- | ------------------ | ------------------ | ---------- |
@@ -2011,7 +2019,7 @@ The tool translates between 130+ languages, grouped by region. When configuring 
 | `pam` | Kapampangan        | Kapampangan        | 邦板牙语       |
 | `ceb` | Cebuano            | Cebuano            | 宿务语        |
 
-### Africa
+### undefined
 
 | Code | Native            | English         | 中文    |
 | ---- | ----------------- | --------------- | ----- |
@@ -2039,7 +2047,7 @@ The tool translates between 130+ languages, grouped by region. When configuring 
 | `tw` | Twi               | Twi             | 契维语   |
 | `yo` | Yorùbá            | Yoruba          | 约鲁巴语  |
 
-### Americas & Oceania
+### undefined
 
 | Code | Native         | English        | 中文      |
 | ---- | -------------- | -------------- | ------- |
@@ -2072,7 +2080,7 @@ Two different situations — check which one you have:
 1. **Test the connection**: click **Test connection** in the **Translation API** status card at the top of the page — confirms in seconds whether the API is reachable;
 2. **Read the error message**: the tool converts common failures into readable hints (invalid key, quota exhausted, timeout, …) — follow what it says;
 3. **A/B against the free API**: switch to **GTX (Free)** and translate a small sample. GTX works → the problem is the original provider's key / config / quota. GTX also fails → it's your network (proxy, firewall, regional restriction);
-4. **Clear the cache and retry**: wipe the translation cache in settings to rule out stale results.
+4. **Clear the cache and retry**: use **Clear cache** beside the cache toggle in Advanced settings (or in Translation service settings) to rule out stale results.
 
 Still stuck? Press **F12** → **Network** → click "Translate" once more → open the newest request and bring its **Status** (401/429/5xx) and **Response** error to a [GitHub issue](https://github.com/rockbenben/subtitle-translator/issues).
 
@@ -2097,8 +2105,8 @@ The single most effective fix: **raise "Concurrent lines"** — add 50%–100% o
 
 - **Keep the cache on** (default) — identical content is reused instantly on re-runs
 - **Enable "Context-Aware Translation" for AI models** — more coherent AND higher throughput
-- **In a hurry? Pick a faster service** — free GTX runs circles around small local models; paid DeepL is faster than Claude Opus
-- **Small local models (under 14B) need the opposite — context OFF**: small models drop lines in long batches; line-by-line concurrent mode is both faster and more reliable
+- **Choose a service based on observed speed**: compare sample output and latency.
+- **If local models miss rows or produce misaligned output**, reduce context lines or try line-by-line concurrent mode.
 
 Defaults vary per service. See [Feature Guide → Concurrent lines](/en/guide/translation/info.md#concurrent-lines).
 
@@ -2119,7 +2127,7 @@ If a particular model still does it frequently:
 ## How do I use AI translation for free, without a paid API key?
 
 - **Zero-config start**: the default **GTX (Free)** needs no key and runs fast — plain machine translation, but plenty for batch subtitles and everyday text. If it won't connect, switch to the equally free **Edge (Free)** or **DeepLX (Free)** — different routes, mutual backups
-- **Free LLM tiers**: several listed providers offer free quotas — **Google AI Studio** (Gemini Flash / Flash Lite family), **OpenRouter** (models with the `:free` suffix), **OpenCode Console** (the `(free)`-suffixed SKUs; an account with billing details is required, but there's no prepayment), **Cerebras** (1M tokens/day), **Nvidia NIM**, **SiliconFlow**, and more — see the [API guide](/en/guide/translation/api.md#provider-specific-notes). Browse the service list — many providers are included precisely because they have a free tier
+- **Free LLM tiers**: some services provide eligible free models or trial credits, such as selected Google AI Studio and OpenRouter free models. Availability, account requirements and limits vary; verify the current provider terms before choosing a model. Not every provider in the list offers free inference.
 
   > GitHub Models was retired by GitHub on 2026-07-30 and has been removed from the tool — don't go looking for it.
 - **Mind your network**: overseas services (Google, OpenRouter, …) need a suitable network environment — if they don't connect, check the network before blaming the config
@@ -2135,17 +2143,17 @@ In order of "good enough first":
    - [MiLMMT](/en/guide/translation/api.md#milmmt) (Xiaomi, 47 languages): includes **Cantonese** plus Kazakh / Uzbek / Azerbaijani / Lao / Burmese / Khmer / Malay; **no Ukrainian or Serbian**
 
    They share 39 languages. Any common pair (EN↔ZH/JA/KO/FR/DE/ES/RU) works on both — choose by the languages you actually need
-2. **Generic LLMs: 14B minimum** — Qwen3-14B / 32B, Gemma 3 27B, etc.; bigger is steadier. **Don't run large batch jobs on models under 8B** — they drop lines, scramble output, and long jobs can even crash the model
+2. **Generic LLMs**: test a representative sample, including longer batches. Choose by model capabilities, memory, speed and output reliability rather than a fixed parameter-count threshold.
 3. **Download source**: in mainland China, [ModelScope](https://www.modelscope.cn/models) is far faster than direct Hugging Face / LM Studio's built-in downloader
 
-The main value of local deployment is **privacy** (content never leaves your machine). For non-sensitive content, free cloud APIs (previous question) give better quality without tying up your GPU.
+When the model and endpoint are genuinely local and no relay is enabled, translation requests can stay on your machine. For non-sensitive content, compare local and cloud services on quality, cost and speed.
 
 ## What if the AI translation quality is unsatisfactory?
 
 Try these in order of increasing cost:
 
 1. **Reset to defaults**: hit **Reset defaults** in **Translation service settings** and re-test with a small segment — many "weird translations" come from previously changed parameters;
-2. **Tune temperature**: ≈0.2 for strict terminology / technical docs; 0.4–0.7 for everyday content; 0.8–1.0 for creative paraphrasing. Note that OpenAI, Claude, Gemini, Moonshot Kimi, and Azure OpenAI expose no temperature control (locked model-side — see the [API guide](/en/guide/translation/api.md)); steer those with the system prompt or thinking effort instead;
+2. **Tune temperature**: ≈0.2 for strict terminology / technical docs; 0.4–0.7 for everyday content; 0.8–1.0 for creative paraphrasing. If the chosen model does not expose a temperature control, use the system prompt or verified thinking effort instead;
 3. **Enable context-aware translation**: dialogue and long-form text get noticeably more coherent;
 4. **Inconsistent names / terms**: pin them with the Glossary (next question);
 5. **Switch models**: mainstream online models (DeepSeek / Claude / GPT / Gemini — including their mini / flash tiers) are all capable enough; odd output is almost always a parameter or prompt issue, not the model. Small local models do have a real ceiling — see [Which model should I pick for local translation?](#which-model-should-i-pick-for-local-translation) above.
@@ -2200,7 +2208,7 @@ Two independent causes, and people usually hit both.
 
 **① Drop Ollama.** TranslateGemma and MiLMMT pre-render their prompt and POST it to `/v1/completions`, which only works if the server applies no template of its own — and **Ollama still applies the Modelfile template on that endpoint** (`FromCompleteRequest` never sets `Raw`; `routes.go` does `if !req.Raw { tmpl := m.Template … }`). Your prompt gets wrapped a second time, quality degrades for no visible reason, **and nothing errors**. Use **LM Studio / llama.cpp / koboldcpp** instead — that is exactly why Ollama is missing from these two services' endpoint chips. See [Translation API Guide → Local Model Setup](/en/guide/translation/api.md#local-model-setup).
 
-**② Don't configure it as a regular LLM.** Picking "Custom (OpenAI-compatible)" and filling in `translategemma-4b-it` routes you through the generic LLM pipeline with batching and context markers; small (under 14B) models struggle to preserve that structure — dropped lines and slower runs.
+**② Do not configure it as a regular LLM.** Picking "Custom (OpenAI-compatible)" and filling in a TranslateGemma model routes you through the generic LLM pipeline with batching and context markers, which may result in missing rows or slower output.
 
 ✅ Fix: pick the dedicated "**TranslateGemma**" or "**MiLMMT**" service from the dropdown. They use a purpose-built line-by-line path matching the translation model's I/O format, the most reliable option for local small models.
 
@@ -2249,11 +2257,11 @@ In **the current browser's IndexedDB**. The three translation tools keep separat
 
 **There is a CLI.** The engine behind all three translation tools is platform-agnostic TypeScript, and the repository ships a command-line entry point — clone it and run `yarn cli`. It reuses **the same pipeline and the same format parsing/assembly code** as the web app, so batching, concurrency, retries, 429 cooldown, glossary, context translation and per-line caching behave identically; only the browser-specific pieces (fetch, cache, cancellation) are swapped for Node equivalents. All three formats — subtitles, Markdown, JSON — are built in, and it reads the JSON you download from the web UI via **Back up with credentials** (the default shareable export carries no API keys). Full usage: [Command-line translation](/en/guide/translation/cli.md).
 
-**There is no hosted API, and no downloadable desktop build today**: the web app opens instantly, is always up to date, and needs no install or update. Your subtitles and API keys live only in your own browser and never touch a server.
+**There is no hosted translation API.** Subtitle Translator offers Windows, macOS and Linux desktop builds via [GitHub Releases](https://github.com/rockbenben/subtitle-translator/releases/latest). JSON Translate and Markdown Translator are available as web tools and CLI. Local parsing, output and settings remain on your device; translation requests go to the selected service or relay.
 
 On the web, combine these existing features to cut down repetitive manual steps:
 
-- **Batch mode**: drag in multiple files at once — they queue automatically and download as a bundle
+- **Batch mode**: select or drop multiple files; outputs save separately by default, or group multiple outputs with Download as ZIP.
 - **Import settings**: pre-configure target languages, API config, and every other parameter from a JSON file (see [Feature Guide → Settings Import/Export](/en/guide/translation/info.md#settings-importexport))
 - **Quick language-code entry**: in multi-language mode, paste a string of codes (e.g. `zh, de, ru`) instead of clicking through the picker
 
@@ -2630,6 +2638,8 @@ Click **Manage rules** in the custom-replacement strip to open the drawer:
 
 ## Result card
 
+Batch processing saves successful, nonempty results. One output saves directly; two or three can be packed as ZIP, and four or more are packed automatically. Check the batch result before retrying. If ZIP saving fails, retry it or save the files separately without converting them again.
+
 After a single-text conversion the result card shows:
 
 - The **conversion direction** next to the title (source script → target script)
@@ -2758,6 +2768,8 @@ The complete pipeline triggered by the main button:
 HTML-formatted long texts are processed section by section, and section boundaries are never merged away — cleanup only touches layout, never welds body paragraphs into one line.
 
 ## Result card
+
+Batch processing saves successful, nonempty results. One output saves directly; two or three can be packed as ZIP, and four or more are packed automatically. If ZIP saving fails, retry it or save separately without processing the novels again.
 
 The result card appears below after processing:
 
@@ -2901,7 +2913,7 @@ Use this one for mixed Chinese/English too — it recognizes both CJK (`。！�
 
 ### 4. English
 
-Uses the browser's built-in **Intl.Segmenter** English sentence algorithm, one sentence per segment. Good for documents, emails, and papers. No extra config.
+Use **By sentence** for multilingual input and set how many sentences go in each segment. For example, enter 9 to group a transcript in sets of nine.
 
 ## Merge separator
 
@@ -2915,7 +2927,7 @@ The **merge separator** decides what joins the segments for _Copy merged text_ a
 Want a single CSV line? Use `,`. Want continuous text with no blank lines? Use `\n`.
 
 :::tip Merged output isn't your original layout
-Length and the Chinese / English paragraph modes normalize newlines to spaces and drop blank lines first, so merging gives you re-joined text rather than the original formatting. When you need an exact round-trip, use **Symbol** mode — it keeps the separators, so merging restores the source.
+Length and the Chinese / By sentence modes normalize newlines to spaces and drop blank lines first, so merging gives you re-joined text rather than the original formatting. When you need an exact round-trip, use **Symbol** mode — it keeps the separators, so merging restores the source.
 :::
 
 ## Output settings
@@ -2925,21 +2937,7 @@ Length and the Chinese / English paragraph modes normalize newlines to spaces an
 
 ## Results and export
 
-The top of the result area is a summary bar:
-
-- **Segment count badge**: how many segments were produced
-- **Segment-length stats**: shortest, average, and longest, in characters
-- **Copy progress**: "Copied N / M" while copying segment by segment
-- **View switch**: grid / list layout (hidden when the preview is hidden)
-- **Three actions**:
-
-| Button                   | What it does                                                                         |
-| ------------------------ | ------------------------------------------------------------------------------------ |
-| **Copy merged text**     | Joins every segment with the merge separator and copies the whole text               |
-| **Export merged text**   | The same document, saved as a single `.txt`                                          |
-| **Export segment files** | One file per segment; **over 3 segments** are zipped as `<filename>_split_files.zip` |
-
-Each segment card shows `#index`, its character count, and a preview, with **Download segment** and **Copy** buttons in the header; copying flips the icon to a checkmark and counts toward the copy progress. Above 500 segments the preview hides automatically with a notice, and "Show anyway" forces a render.
+Use **By sentence** for multilingual input and set how many sentences go in each segment. For example, enter 9 to group a transcript in sets of nine. Export one combined file or one per segment in TXT, Markdown, JSON, CSV or TSV. ZIP is optional for two or three separate segments and automatic from four. After a failure, **Save remaining segments** skips files you already saved.
 
 ## Recipes
 
@@ -3073,7 +3071,7 @@ Configurations you've tuned can be saved and reused:
 The result updates live on the right:
 
 - An **item-count badge** next to the title, and character · line stats at the bottom
-- **Copy** / **Export** (saves `joined_text.txt`)
+- Choose TXT, CSV, TSV, Markdown, JSON or SQL in the result toolbar. Presets suggest an extension but changing it does not rewrite the result. JSON export is blocked while the result is invalid; fix the template or save the same text as TXT.
 - Three empty-state messages: scenario example cards when there's no content (CSV / SQL VALUES / JSON array / Markdown link, each labelled with columns × rows and a preview — click to fill it in); a prompt to write a template when content exists but the template is empty; and a "no output with the current settings" notice when every row is skipped
 
 ## Recipes
@@ -3172,6 +3170,8 @@ Both modes produce **exactly the same items**; only the arrangement changes.
 Several template lines always concatenate in line order — the switch only applies to groups within a single line.
 
 ## Output assembly
+
+The **JSON array** preset exports `expanded.json`. Other presets and custom wrappers export `expanded.txt`. Check the extension on the export button before saving.
 
 **Output assembly** wraps the expanded list into a common format. One click fills the line separator, prefix, and suffix (all three remain editable, and escapes such as `\n` and `\t` are supported):
 
@@ -3284,8 +3284,7 @@ Uploaded files are auto-detected as UTF-8, GBK, Big5, UTF-16LE, and other common
 
 ## Export
 
-- **Copy A / Copy B**: copy either side out
-- **Export diff**: generate a standard unified diff (`.patch`) for `git apply` or a code review tool. The filename defaults to B's filename
+**HTML and PDF** use the current side-by-side, inline or redline view, comparison options and unchanged-line context. HTML can be opened offline. **CriticMarkup** exports the full comparison with the current comparison options; **.patch** preserves the original A/B text for use with tools such as `git apply`. Export filenames use the name of B, then A, then `text-diff`.
 
 ## Common patterns
 
@@ -3474,6 +3473,44 @@ Resolving Weibo detail pages sends requests, so it is slow and the chain waits f
 - Prefer chaining over repeated "Result ➔ Source" round-trips — the latter clears your steps
 
 Everything runs in your browser and **nothing is uploaded** (the Weibo link converter is the one step that makes network requests), so sensitive text is safe to process here.
+
+
+
+---
+url: /en/guide/text/data-batch.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Data batch processor
+
+[Open the tool](https://tools.newzone.top/en/data-batch). Deduplicate spreadsheet text, extract columns and generate prefixed links; this is not a full Excel editor.
+
+## Example: deduplicate by ID and extract tasks
+
+Paste the CSV below (CSV, TSV and TXT import also supported):
+
+```csv
+ID,Status,Task
+1001,Pending,Plan draft
+1001,Pending,Old draft
+1002,Approved,Publish
+1002,Approved,Review
+```
+
+1. Choose comma delimiter, skip the header and select column 3. Switch between comma and tab if detection is wrong; quote CSV cells containing commas.
+2. Deduplicate by first column. The first row for each ID remains: Plan draft and Publish. Full-row deduplication keeps all four because they differ.
+3. Inspect kept, duplicate and skipped counts. Preview displays limited rows and columns; export uses the processing result.
+4. Set text or URL prefixes. URL generation uses column one, not the target column; generated strings are not verified links.
+
+## Rules
+
+- First column: first occurrence of each ID.
+- First two columns: first occurrence of their combination.
+- Full row: duplicates only when all columns match.
+- Approval status: if column two is exactly Approved, the key includes the first two columns and the extraction column; otherwise it uses the first two. This is not an automatic approval decision.
+
+Missing or empty extraction values are skipped. Verify delimiter, header, selected column, deduplication mode and counts before copying or exporting.
 
 
 
@@ -4619,6 +4656,1293 @@ When a source record has zh.title containing "失效", the tool sets the write f
 - Prefix/suffix, find-replace or full-value overwrite in place: [JSON Node Bulk Edit](/en/guide/json/json-node-edit.md)
 - Add empty fields to the source before backfilling: [JSON Node Bulk Insert](/en/guide/json/json-node-inserter.md)
 - Pull out the fields that will participate in matching: [JSON Field Value Extractor](/en/guide/json/json-value-extractor.md)
+
+
+
+---
+url: /en/guide/data/index.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Data conversion
+
+- [IMGPrompt Data Generator](/en/guide/data/img-prompt-data.md)
+- [Flare Bookmark Converter](/en/guide/data/flare.md)
+
+
+
+---
+url: /en/guide/data/img-prompt-data.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# IMGPrompt tag-data builder
+
+[Open the data builder](https://tools.newzone.top/en/data-parser/img-prompt). It prepares custom prompt-tag libraries, not generated images. For importing and using them in IMGPrompt, see its [separate official documentation](https://prompt.newzone.top/en/guide/data).
+
+## Verify column order with a small sample
+
+Import TXT, TSV, CSV or JSON, or paste grouped text:
+
+```text
+[Landscape / Weather]
+misty mountains: Mist-covered mountains
+clear sky: Clear sky
+misty mountains: Foggy peaks
+```
+
+1. Confirm prompt-first column order, or switch it if your input begins with the display label.
+2. A section header supplies object and attribute. Ungrouped entries use current defaults; pin a group before changing defaults for the next one.
+3. Inspect tag preview and JSON view. Deduplication uses displayName; decide which translation to keep explicitly if labels differ. Review comma normalization and missing-category warnings.
+4. Export JSON and import a small sample into IMGPrompt to verify tags, grouping and displayed labels.
+
+## Output requirements
+
+Each tag requires displayName, object and attribute; langName is the display label and description/preview are optional. Full-width commas and whitespace around ASCII commas trigger validation; inspect meaning after normalization. IMGPrompt's local tag library has a 2 MB file limit; divide larger libraries into groups. Verify remote preview URLs and use only images you have rights to use.
+
+
+
+---
+url: /en/guide/data/flare.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Flare bookmark converter
+
+[Open the bookmark converter](https://tools.newzone.top/en/data-parser/flare). Convert browser bookmark HTML into Flare YAML entries, or convert existing App/Bookmark entries.
+
+## Export and convert
+
+1. Export HTML from the browser's bookmark manager and retain the original. Import or paste a small file or a few bookmarks.
+2. Select App or Bookmark. App generates desc; Bookmark generates category and requires the target category ID.
+3. Preview the YAML and inspect names, links, icons and category. Nested folder structure is not reconstructed; process separate groups and assign categories manually.
+4. Import a few records into a test Flare configuration before replacing production data. Verify links and YAML punctuation such as quotes and colons.
+
+## Convert between formats
+
+For example, an existing App entry:
+
+```yaml
+- name: Demo
+  link: https://example.com
+  icon: Demo
+  desc: Test entry
+```
+
+Converting to Bookmark replaces desc with the chosen category. Converting back uses the name as desc. Original descriptions and categories are not preserved losslessly in both directions. Back up existing YAML and review destination configuration before replacing it.
+
+
+
+---
+url: /en/projects/index.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Open-source project documentation
+
+Find tools by category, or start with a practical task. Site guides cover workflows, suitability and limits; project repositories remain the source for full configuration, version details and development instructions. Projects with their own official documentation link there directly.
+
+## Project catalog
+
+- [Tools By AI web tools](/en/projects/web-tools.md)
+- [Web and self-hosting](/en/projects/web.md)
+- [Desktop and mobile apps](/en/projects/desktop.md)
+- [Browser and app extensions](/en/projects/extension.md)
+- [CLI, development and automation](/en/projects/dev.md)
+- [Interactive works and reading](/en/projects/interactive.md)
+
+## Practical guides
+
+### Web and self-hosting
+
+- [Legend Talk: turn a roundtable into useful advice](/en/projects/legend-talk.md)
+- [Json2Card: generate shareable cards from JSON](/en/projects/json2card.md)
+- [JuFlow: aggregate subscriptions and notifications](/en/projects/juflow.md)
+- [launchbay: self-hosted bookmarks and safe backups](/en/projects/launchbay.md)
+- [OnePage: publish a personal website without a terminal](/en/projects/onepage.md)
+- [EventPrep: turn an agenda into a preparation checklist](/en/projects/event-prep.md)
+- [ReflowPDF: mobile reading, column splitting and offline HTML](/en/projects/reflowpdf.md)
+- [minday: first capture, backup and restore](/en/projects/minday-backup.md)
+
+### Desktop and mobile
+
+- [FillDuck: fill extension store listings in batches](/en/projects/fillduck.md)
+- [QuickText: reusable snippets and templates](/en/projects/quicktext.md)
+- [Zhengyin: phoneme-level pronunciation practice](/en/projects/zhengyin.md)
+- [Shiye: turn quick captures into actionable tasks](/en/projects/shiye.md)
+- [StashBay: stage files and write back safely](/en/projects/stashbay.md)
+- [EasyVoice: choose a package and synthesize speech](/en/projects/easyvoice.md)
+- [Repo Radar: organize work across repositories](/en/projects/repo-radar.md)
+- [WindowShuttle: move windows across displays and undo](/en/projects/windowshuttle.md)
+- [Fanqie Publisher: upload, schedule and verify chapters](/en/projects/fanqie-publisher.md)
+- [Create bilingual subtitles from audio and video](/en/projects/subtitle-workflow.md)
+- [Rclone Deck: preview before copying](/en/projects/rclone-first-copy.md)
+- [md-publisher: fill, save and publish are distinct](/en/projects/publisher-draft-check.md)
+- [scrcpy Helper: wired, wireless and quick input](/en/projects/scrcpy-first-session.md)
+
+### Browser and app extensions
+
+- [FormPilot: fill, review and remember forms](/en/projects/form-pilot.md)
+- [Hotkey Chain: from one action to a workflow](/en/projects/hotkey-chain.md)
+- [SceneAnchor: organize an OBS scene tree](/en/projects/scene-anchor.md)
+- [Batch downloading: from template to a link list](/en/projects/batch-download-list.md)
+- [Feishu / Lark: verify batch exports and backups](/en/projects/lark-export-check.md)
+
+### CLI and automation
+
+- [AI Job Search CN: find, assess and review jobs](/en/projects/ai-job-search-cn.md)
+- [Free LLM Intel: find quotas, track changes and subscribe](/en/projects/free-llm-intel.md)
+
+
+
+---
+url: /en/projects/web-tools.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Tools By AI web suite (complete index)
+
+## Translation
+
+- [Subtitle Translator](/en/guide/translation/subtitle-translator/index.md) · [Open tool](https://tools.newzone.top/en/subtitle-translator)
+- [Markdown Translator](/en/guide/translation/md-translator/index.md) · [Open tool](https://tools.newzone.top/en/md-translator)
+- [JSON Multi-Language Translator](/en/guide/translation/json-translate/index.md) · [Open tool](https://tools.newzone.top/en/json-translate)
+
+## Text and tables
+
+- [Chinese Novel Formatter](/en/guide/text/novel-processor.md) · [Open tool](https://tools.newzone.top/en/novel-processor)
+- [Chinese Conversion](/en/guide/text/chinese-conversion.md) · [Open tool](https://tools.newzone.top/en/chinese-conversion)
+- [Text Splitter](/en/guide/text/text-splitter.md) · [Open tool](https://tools.newzone.top/en/text-splitter)
+- [Multi-Function Text Processor](/en/guide/text/text-toolbox.md) · [Open tool](https://tools.newzone.top/en/text-toolbox)
+- [Text Diff](/en/guide/text/text-diff.md) · [Open tool](https://tools.newzone.top/en/text-diff)
+- [Text Joiner](/en/guide/text/text-joiner.md) · [Open tool](https://tools.newzone.top/en/text-joiner)
+- [Batch Data Processor](/en/guide/text/data-batch.md) · [Open tool](https://tools.newzone.top/en/data-batch)
+- [Brace Expander](/en/guide/text/brace-expander.md) · [Open tool](https://tools.newzone.top/en/brace-expander)
+
+## JSON tools
+
+- [JSON Field Value Extractor](/en/guide/json/json-value-extractor.md) · [Open tool](https://tools.newzone.top/en/json-value-extractor)
+- [JSON Sort & Group](/en/guide/json/json-sort-classify.md) · [Open tool](https://tools.newzone.top/en/json-sort-classify)
+- [JSON Node Bulk Edit](/en/guide/json/json-node-edit.md) · [Open tool](https://tools.newzone.top/en/json-node-edit)
+- [JSON Node Bulk Insert](/en/guide/json/json-node-inserter.md) · [Open tool](https://tools.newzone.top/en/json-node-inserter)
+- [JSON Field Value Mapper](/en/guide/json/json-value-transformer.md) · [Open tool](https://tools.newzone.top/en/json-value-transformer)
+- [JSON Value Swapper](/en/guide/json/json-value-swapper.md) · [Open tool](https://tools.newzone.top/en/json-value-swapper)
+- [JSON Match Update](/en/guide/json/json-match-update.md) · [Open tool](https://tools.newzone.top/en/json-match-update)
+
+## Data conversion
+
+- [IMGPrompt Data Gen](/en/guide/data/img-prompt-data.md) · [Open tool](https://tools.newzone.top/en/data-parser/img-prompt)
+- [Flare Bookmark Converter](/en/guide/data/flare.md) · [Open tool](https://tools.newzone.top/en/data-parser/flare)
+
+
+
+---
+url: /en/projects/web.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Web and self-hosted tools
+
+## Legend Talk
+
+Chat with historical figures — one-on-one or round-table
+
+[Demo](https://talk.newzone.top/) · [Project instructions and source](https://github.com/rockbenben/legend-talk) · [Usage guide](/en/projects/legend-talk.md)
+
+## Json2Card
+
+Turn any JSON into beautiful shareable card images — Web UI, CLI and REST API
+
+[Project instructions and source](https://github.com/rockbenben/json2card) · [Usage guide](/en/projects/json2card.md)
+
+## JuFlow
+
+Aggregated reader for Chinese bloggers across 14 platforms
+
+[Project instructions and source](https://github.com/rockbenben/juflow) · [Usage guide](/en/projects/juflow.md)
+
+## Soundlings
+
+A quiet sound box for kids 3-10 — local, no tracking, open-licensed content
+
+[Demo](https://sound.newzone.top/) · [Project instructions and source](https://github.com/rockbenben/soundlings)
+
+## Markbook
+
+Turn scattered .md/.txt files into one readable, searchable, exportable book — fully local
+
+[Demo](https://markbook.newzone.top) · [Project instructions and source](https://github.com/rockbenben/markbook)
+
+[Existing usage or topic guide](https://github.com/rockbenben/markbook/blob/main/docs/USAGE.md)
+
+## ReflowPDF
+
+Reflow PDFs for phone reading in-browser via WebAssembly k2pdfopt — no upload
+
+[Guide](/en/projects/reflowpdf.md) · [Open app](https://pdf.newzone.top/en/) · [Project instructions and source](https://github.com/rockbenben/reflowpdf)
+
+## OnePage
+
+Personal homepage template: edit one YAML, build a pure static site
+
+[Demo](https://me.newzone.top/) · [Project instructions and source](https://github.com/rockbenben/onepage) · [Usage guide](/en/projects/onepage.md)
+
+## Idea Hub
+
+Idea collection & showcase for the 365 plan
+
+[Demo](https://365.aishort.top) · [Project instructions and source](https://github.com/rockbenben/idea-hub)
+
+## Text2Handwriting
+
+Lay out text as handwriting and export PNG or PDF.
+
+[Demo](https://shouxie.newzone.top) · [Project instructions and source](https://github.com/rockbenben/text2handwriting)
+
+## launchbay
+
+Organize, save, and reopen frequently used bookmarks.
+
+[Project instructions and source](https://github.com/rockbenben/launchbay) · [Usage guide](/en/projects/launchbay.md)
+
+## GDP Equivalence Map
+
+Compare provinces, states and countries on population, area and economic measures.
+
+[Demo](https://gdp.newzone.top/) · [Project instructions and source](https://github.com/rockbenben/gdp-map)
+
+## EventPrep
+
+Browse event schedules, check conflicts, and prepare a checklist.
+
+[Demo](https://event.newzone.top/) · [Project instructions and source](https://github.com/rockbenben/event-prep) · [Usage guide](/en/projects/event-prep.md)
+
+## minday
+
+Capture notes and tasks for later review with a self-hosted Docker deployment.
+
+[Deploy and back up (Chinese)](https://github.com/rockbenben/minday#快速开始) · [Project instructions and source](https://github.com/rockbenben/minday)
+
+[Practical guide](/en/projects/minday-backup.md)
+
+## IMGPrompt
+
+[Official deployment guide](https://prompt.newzone.top/en/guide/deploy.html) · [Official tag library guide](https://prompt.newzone.top/en/guide/data)
+
+
+
+---
+url: /en/projects/desktop.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Desktop and mobile apps
+
+## FunASR Subtitle
+
+Windows local audio/video transcription; CPU supported, initial model download required
+
+[Guide](/en/projects/subtitle-workflow.md) · [Project instructions and source](https://github.com/rockbenben/funasr-subtitle)
+
+## FillDuck
+
+Store-listing assistant: one local i18n JSON auto-fills Chrome/Edge/Firefox dashboards
+
+[Project instructions and source](https://github.com/rockbenben/fillduck) · [Usage guide](/en/projects/fillduck.md)
+
+## EasyVoice
+
+Local multilingual speech synthesis tool.
+
+[Project instructions and source](https://github.com/rockbenben/easyvoice) · [Usage guide](/en/projects/easyvoice.md)
+
+## scrcpy Helper
+
+No-install Chinese GUI for scrcpy on Windows — wired/wireless mirroring in one click
+
+[Project instructions and source](https://github.com/rockbenben/scrcpy-helper)
+
+[Practical guide](/en/projects/scrcpy-first-session.md)
+
+## Clockwork
+
+Windows tray tool: startup launcher, timed reminders, system startup items, one-tap action groups
+
+[Project instructions and source](https://github.com/rockbenben/Clockwork)
+
+[Existing usage or topic guide](https://github.com/rockbenben/Clockwork/blob/main/docs/USAGE.md)
+
+## QuickText
+
+Windows tray snippet manager & text expander — abbreviations, variable templates, images
+
+[Project instructions and source](https://github.com/rockbenben/QuickText) · [Usage guide](/en/projects/quicktext.md)
+
+## Salvaging Cracked Android Screens
+
+Cracked screen? Confine the Android display to the intact area and keep using it
+
+[Project instructions and source](https://github.com/rockbenben/salvaging-cracked-android-screens)
+
+## Repo Radar
+
+Watches every local Git repo and queues the few that need you — unfinished work, PRs, failing CI, stale projects
+
+[Project instructions and source](https://github.com/rockbenben/repo-radar) · [Usage guide](/en/projects/repo-radar.md)
+
+## Zhengyin
+
+Local phoneme evaluation, reference A/B, review queue and articulation statistics; optional AI explanations
+
+[Project instructions and source](https://github.com/rockbenben/zhengyin) · [Usage guide](/en/projects/zhengyin.md)
+
+## WindowShuttle
+
+Windows tray tool: flick a window onto another monitor or swap whole screens; geometry rescaled for mixed DPI, not copied
+
+[Project instructions and source](https://github.com/rockbenben/WindowShuttle) · [Usage guide](/en/projects/windowshuttle.md)
+
+## Shiye
+
+Turn captures into tasks and reminders across web, desktop, mobile and CLI; local data, AI requests depend on configured provider
+
+[Project instructions and source](https://github.com/rockbenben/shiye) · [Usage guide](/en/projects/shiye.md)
+
+## Shuzhai
+
+Your folder is your library: thousands of txt files become a cover-lined shelf with auto chapters and paragraph-level progress
+
+[Project instructions and source](https://github.com/rockbenben/shuzhai)
+
+## rclone-deck
+
+Configure local and remote locations, then review differences before running rclone operations.
+
+[Download](https://github.com/rockbenben/rclone-deck/releases) · [Project instructions and source](https://github.com/rockbenben/rclone-deck)
+
+[Practical guide](/en/projects/rclone-first-copy.md)
+
+## md-publisher
+
+Fill publishing editors from Markdown; final publication stays with the user.
+
+[Download](https://github.com/rockbenben/md-publisher/releases) · [Project instructions and source](https://github.com/rockbenben/md-publisher)
+
+[Practical guide](/en/projects/publisher-draft-check.md)
+
+## Life Guide
+
+Browse a daily handbook and manage tasks and reminders.
+
+[Download](https://github.com/rockbenben/life-guide/releases) · [Demo](https://life.newzone.top/) · [Project instructions and source](https://github.com/rockbenben/life-guide)
+
+[Existing usage or topic guide](https://github.com/rockbenben/life-guide/blob/main/docs/使用指南.md)
+
+## StashBay
+
+Put selected files on a temporary shelf and drag them into a destination window.
+
+[Download](https://github.com/rockbenben/stashbay/releases) · [Project instructions and source](https://github.com/rockbenben/stashbay) · [Usage guide](/en/projects/stashbay.md)
+
+## Fanqie Publisher
+
+Local workflow for chapter upload, scheduling, rescheduling and gap checks.
+
+[Project instructions and source](https://github.com/rockbenben/fanqie-publisher) · [Usage guide](/en/projects/fanqie-publisher.md)
+
+## CapsWriter-Offline
+
+Local speech-to-text; this is a separately maintained upstream fork.
+
+[Project instructions and source](https://github.com/rockbenben/CapsWriter-Offline)
+
+[Existing usage or topic guide](https://github.com/rockbenben/CapsWriter-Offline/blob/main/docs/常见问题.md)
+
+
+
+---
+url: /en/projects/extension.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Browser and app extensions
+
+## Explorer Sort Order
+
+Switch file sorting in the VS Code Explorer.
+
+[Project instructions and source](https://github.com/rockbenben/explorer-sort-order)
+
+## Native Batch Downloader
+
+Batch download via the browser's native channel — works even for login-protected files
+
+[Chrome Store](https://chromewebstore.google.com/detail/native-batch-downloader/fmmihnoplefjcfoggfgpeiomlbmjnfpm) · [Project instructions and source](https://github.com/rockbenben/native-batch-downloader)
+
+[Practical guide](/en/projects/batch-download-list.md)
+
+## Bring Obsidian to Front
+
+Auto-raise the Obsidian window when notifications appear, with keyword filters and quiet hours
+
+[Demo](https://community.obsidian.md/plugins/bring-to-front) · [Project instructions and source](https://github.com/rockbenben/bring-obsidian-to-front)
+
+## FormPilot
+
+Job-application auto-fill extension — resume data stays local
+
+[Chrome Store](https://chromewebstore.google.com/detail/formpilot/hhmmkjhbonceogplepkeildfepmcjaah) · [Project instructions and source](https://github.com/rockbenben/form-pilot) · [Usage guide](/en/projects/form-pilot.md)
+
+[Existing usage or topic guide](https://github.com/rockbenben/form-pilot/blob/main/docs/resume-import.md)
+
+## Hotkey Chain
+
+Chain browser actions and trigger them together.
+
+[Chrome Store](https://chromewebstore.google.com/detail/hotkey-chain/kcinhmiihahdgckoonemglanjpggdldb) · [Project instructions and source](https://github.com/rockbenben/hotkey-chain) · [Usage guide](/en/projects/hotkey-chain.md)
+
+## Feishu / Lark Batch Export
+
+Tick a batch in the wiki tree, get one zip — images saved locally before their 24h links expire
+
+[Chrome Store](https://chromewebstore.google.com/detail/lomkhccnocgfifghblhfidifhnilcgdi) · [Project instructions and source](https://github.com/rockbenben/feishu-lark-batch-export)
+
+[Practical guide](/en/projects/lark-export-check.md)
+
+## SceneAnchor
+
+Folder tree for the OBS 32 scene list, stored inside the scene collection itself, so copies and renames never lose it
+
+[Project instructions and source](https://github.com/rockbenben/scene-anchor) · [Usage guide](/en/projects/scene-anchor.md)
+
+## AiShort
+
+[AiShort official docs](https://www.aishort.top/en/docs/guides/getting-started)
+
+
+
+---
+url: /en/projects/dev.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# CLI, development and automation
+
+## Whisper Subtitles
+
+A guide and reference material for transcribing and translating subtitles with Whisper.
+
+[Project instructions and source](https://github.com/rockbenben/whisper-subtitles)
+
+## AI Job Search (CN)
+
+Organize job listings, matches, and application materials locally.
+
+[Project instructions and source](https://github.com/rockbenben/ai-job-search-cn) · [Usage guide](/en/projects/ai-job-search-cn.md)
+
+## html-shot
+
+Shoot any HTML, URL or SVG as a pixel-perfect image — og cards, icon sets, screenshots, CJK and emoji included
+
+[Project instructions and source](https://github.com/rockbenben/aishort-skills/tree/main/skills/html-shot)
+
+## Free LLM Intel
+
+Check official free quotas and trials, or subscribe to full-text vendor news.
+
+[Demo](https://free-llm-intel.aishort.top) · [RSS](https://free-llm-intel.aishort.top/feeds/llm-news-all.en.xml) · [Project instructions and source](https://github.com/rockbenben/free-llm-intel) · [Usage guide](/en/projects/free-llm-intel.md)
+
+## AiShort Skills
+
+Reusable skills for AI coding assistants.
+
+[Project instructions and source](https://github.com/rockbenben/aishort-skills)
+
+## js-opencc
+
+JavaScript conversion between Chinese scripts and regional vocabularies.
+
+[Usage docs](https://www.npmjs.com/package/js-opencc) · [Project instructions and source](https://github.com/rockbenben/js-opencc)
+
+## LearnData
+
+Template for a personal knowledge base and blog.
+
+[Project instructions and source](https://github.com/rockbenben/LearnData)
+
+## Docsify Server
+
+Project for serving a Docsify site.
+
+[Project instructions and source](https://github.com/rockbenben/docsify-server)
+
+## Huginn Chinese Guides
+
+Chinese-language material about Huginn agents.
+
+[Project instructions and source](https://github.com/rockbenben/HuginnAgentsInChinese)
+
+
+
+---
+url: /en/projects/interactive.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Interactive works and reading
+
+## Thousand Lives
+
+AI-driven life simulator — 10 scripts, 61 achievements, runs fully in-browser
+
+[Demo](https://lives.newzone.top) · [Project instructions and source](https://github.com/rockbenben/thousand-lives)
+
+[Existing usage or topic guide](https://github.com/rockbenben/thousand-lives/blob/main/docs/gameplay.md)
+
+## Shanhe: Fourteen Years
+
+Interactive narrative from historical records: 1931 Mukden → 1945 victory
+
+[Demo](https://shanhe14.newzone.top/) · [Project instructions and source](https://github.com/rockbenben/shanhe-14)
+
+## Kuafu
+
+Silhouette mythology runner: chase a sun you can never reach
+
+[Demo](https://kuafu.newzone.top/) · [Project instructions and source](https://github.com/rockbenben/kuafu)
+
+## Gods Brawl
+
+Arcade fighter for phones: floating stick, five buttons, 12 gods with 8 moves each, a fresh lineup every run
+
+[Demo](https://fight.newzone.top/) · [Project instructions and source](https://github.com/rockbenben/shenxian-fight)
+
+## Awulubo Picture Books
+
+Interactive Chinese picture books for browser reading or printing.
+
+[Demo](https://awulubo.newzone.top/) · [Project instructions and source](https://github.com/rockbenben/awulubo)
+
+## If Lines
+
+Explore sourced accounts and compare different decisions in the same situation.
+
+[Demo](https://if.newzone.top/) · [Project instructions and source](https://github.com/rockbenben/if-lines)
+
+
+
+---
+url: /en/projects/legend-talk.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Legend Talk: turn a roundtable into useful advice
+
+[Project README and source](https://github.com/rockbenben/legend-talk)
+
+[Start a conversation](https://talk.newzone.top/). Use it for decisions with competing viewpoints, such as whether a small open-source tool should pursue adoption or revenue first.
+
+## Choose a mode
+
+| Mode                 | When to use it                                |
+| -------------------- | --------------------------------------------- |
+| One-to-one           | Explore one character's perspective           |
+| Automatic roundtable | Let the moderator select complementary guests |
+| Custom roundtable    | Choose the guests yourself                    |
+
+Suggested and random rosters are also available.
+
+## Run a discussion
+
+1. Ask a concrete question with constraints such as budget, deadline and current situation.
+2. Read independent opening opinions. The second round engages with the same case; the moderator advances unresolved points and may pause to ask you for information.
+3. Address participants directly. When changing direction, review the discussion-focus card and refine or replace the topic.
+4. Read the conclusion; continue if issues remain. Automatic progression runs at most ten rounds per new or revised topic, not necessarily all ten.
+5. Export important results as Markdown or JSON. Check share links for private information.
+
+Characters are AI simulations, not verified quotations. Third-party requests follow provider fees, privacy and rate limits.
+
+
+
+---
+url: /en/projects/json2card.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Json2Card: generate shareable cards from JSON
+
+[Project README and source](https://github.com/rockbenben/json2card)
+
+Use this for conversation, quote, changelog or FAQ cards.
+
+## Make a sample
+
+With Docker installed:
+
+```bash
+docker run -d -p 3000:3000 ghcr.io/rockbenben/json2card:latest
+```
+
+Open [http://localhost:3000](http://localhost:3000) and import:
+
+```json
+[["Question","How do I start?"],["Answer","Make a small example."]]
+```
+
+Select a ratio and preset, preview the text, then download individual PNGs or a long image. For arbitrary object arrays, map label and text fields.
+
+## Automation and limits
+
+POST /api/generate accepts data and config and returns a ZIP; POST /api/generate-long returns a PNG. See the README for request examples. Only text is rendered; attachments are skipped and Markdown is not a complete page renderer. Data goes to your running server; configure rate limits and access controls before exposing it. If rendering fails, check Chromium and fonts.
+
+
+
+---
+url: /en/projects/juflow.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# JuFlow: aggregate subscriptions and notifications
+
+[Project README and source](https://github.com/rockbenben/juflow)
+
+Follow several content platforms in one reader.
+
+## Start with one subscription
+
+1. Follow the Docker Compose instructions, generate configuration and start the service. Do not expose development database ports.
+2. Sign in, select Add subscription, and paste the author's profile URL; WeChat accounts can be entered by name.
+3. Select a reasonable refresh interval. Confirm the correct author and content before adding more or importing OPML.
+4. Configure WeCom, Telegram or email in Settings → Notifications. Verify a source before setting quiet hours.
+
+## Errors and account security
+
+For sites requiring cookies, sign in normally. Cookies are sensitive: use a server you trust. If one source fails, check its URL, login, service restrictions and refresh interval. If all stop, inspect the worker and scheduler. Administrators should trust adapter code before installing; restart the worker as documented. OPML backs up subscriptions, not full articles or credentials.
+
+
+
+---
+url: /en/projects/launchbay.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# launchbay: self-hosted bookmarks and safe backups
+
+[Project README and source](https://github.com/rockbenben/launchbay)
+
+## Initialize a profile
+
+1. Prepare the data directory as documented for Docker Compose. Set your own LAUNCHBAY_ADMIN_TOKEN before starting; on Linux/NAS set ownership as documented.
+2. Open the dashboard, create a profile and PIN, and add two nonsensitive links. Check groups, icons and opening behavior.
+3. Create separate profiles for other users. Admin token, personal PIN and API tokens have distinct permissions.
+4. Export a profile under Backup and history, keep it separately, and test restoration with an empty test profile.
+
+## Automation and limits
+
+Enable script tokens before using POST /api/v1/batch with expectedRev to prevent stale writes. Use --dry-run for name cleanup. Bookmarks are plaintext JSON on disk; HTTP is suitable only for a trusted LAN. Public access requires TLS and suitable access controls. Follow the documented rebuild procedure for corrupted profiles.
+
+
+
+---
+url: /en/projects/onepage.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# OnePage: publish a personal website without a terminal
+
+[Project README and source](https://github.com/rockbenben/onepage)
+
+## Publish the first version
+
+1. Create a GitHub repository using the project template. For a user homepage, name it username.github.io.
+2. Edit src/data/projects.yaml, starting with the name, introduction and one project. Preserve YAML indentation.
+3. Commit and wait for Actions. For initial setup choose Deploy from a branch, gh-pages and the root directory in Settings → Pages.
+4. Open your homepage and verify the name, project links and sharing preview. Update src/data/projects.en.yaml if the English page still contains sample content.
+5. After deployment, use /edit to generate configuration from a form, then replace the YAML. This does not commit changes automatically.
+
+Check Actions logs and YAML indentation before changing Pages settings. Public configuration must not contain private contact details or credentials.
+
+
+
+---
+url: /en/projects/event-prep.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# EventPrep: turn an agenda into a preparation checklist
+
+[Project README and source](https://github.com/rockbenben/event-prep)
+
+## Attend an event
+
+1. Open the [website](https://event.newzone.top/), choose an event and verify date, venue and time zone.
+2. Expand the agenda and routes, identify must-attend sessions and resolve conflicting times.
+3. Complete preparation items; confirm tickets, transportation and changes with the organizer.
+4. Checklist and reading state remain in this browser and do not sync automatically.
+
+## Maintain an event
+
+After installing dependencies in the local project:
+
+```bash
+npm run new -- 2026-11-example --title "Example Event"
+npm run build
+npm run preview
+```
+
+Edit the generated `content/<slug>/event.md`, preserving structure and providing sourced dates, venues and agenda. Never publish ticket QR codes, phone numbers or identity details in content/. The site is a static snapshot, not realtime organizer notifications.
+
+
+
+---
+url: /en/projects/reflowpdf.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# ReflowPDF: mobile reading, column splitting and offline HTML
+
+[Open the tool](https://pdf.newzone.top/en/) · [Project documentation](https://github.com/rockbenben/reflowpdf).
+
+## Choose by goal
+
+| Goal                             | Tool                                     | Limit                                                 |
+| -------------------------------- | ---------------------------------------- | ----------------------------------------------------- |
+| Read papers or reports on mobile | Auto adapt; start with magnified reading | Text reflow may change layout; scans are not OCR      |
+| Trifold or multi-column layout   | Column split                             | Cross-column titles or images may be cut              |
+| Read offline in a browser        | PDF to HTML                              | Image-based body text is not searchable or selectable |
+
+The first auto-adapt run downloads an approximately 36 MB engine. The other two tools do not require it.
+
+## Example: split a two-page trifold into six pages
+
+1. Download the trifold example from the [quick start](https://github.com/rockbenben/reflowpdf#quick-start) and drop it into the tool.
+2. Choose Column split → 3 columns, separate odd and even pages, and set C → A → B for odd pages and A → B → C for even pages. Adjust cut lines.
+3. Confirm the cover comes first and numbers 01–06 are in order before downloading.
+4. For mixed layouts, use specified pages or keep whole pages. Priority: keep whole page > specified pages > odd/even > default. Recheck cut lines and page rules after changing files.
+
+## Batch and offline reading
+
+Choose multiple PDFs with shared settings, preview representative files and check ranges and failures. After conversion or splitting, export to HTML as a standalone file or ZIP as needed. The offline reader supports page navigation, contents, fit width/original size and display modes. Dark mode does not make scans searchable. Processing is local; open the actual offline artifact to verify order, images, navigation and readability.
+
+
+
+---
+url: /en/projects/minday-backup.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# minday: first capture, backup and restore
+
+## Get started
+
+Run Docker Compose as described in the [project instructions](https://github.com/rockbenben/minday), set APP_PASSWORD and configure a model after signing in. Without AI configuration, captures can be queued safely. Write a simple task and verify the generated card, reminder and time zone. Scheduled reports require the running service.
+
+## Backup rehearsal
+
+1. Confirm whether you use a named volume or a host bind mount. Save an identifiable test note.
+2. Stop and verify the container is stopped. For a named volume:
+
+```bash
+docker compose stop minday
+docker compose cp minday:/app/data ./minday-backup
+docker compose start minday
+```
+
+Use a new backup path. For a bind mount, copy the whole directory. Keep app.db-wal with its matching app.db if present. Do not directly copy a live database as a consistent backup.
+
+3. Restore a copy into a separate test volume with a separate port and network/notifications isolated. Verify both the test note and existing records.
+4. Use the validated procedure for production only afterward; never run two instances writing to the same SQLite database.
+
+Backups may contain keys, tokens and personal records; do not upload them to issues.
+
+
+
+---
+url: /en/projects/fillduck.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# FillDuck: fill extension store listings in batches
+
+[Project README and source](https://github.com/rockbenben/fillduck)
+
+Use FillDuck to maintain multilingual store listings. Filling a form does not submit it for review.
+
+## Configure the first project
+
+1. Install Node.js. Run start.bat on Windows or ./start.sh on macOS/Linux and open [http://localhost:4599](http://localhost:4599).
+2. Create a project with Chrome/Edge/Firefox dashboard links and description JSON. Edge search terms can use a separate JSON file; follow repository examples.
+3. Choose Log in and authenticate normally. Local .auth-profile/ contains sensitive session data.
+4. Select a small set of copy for one store. Inspect logs and actual dashboard fields and languages before expanding.
+5. Review required fields and submit manually.
+
+Each project has independent links and copy. Verify the selected project before running. For changed platform layouts or unknown languages, retain logs rather than placing copy in the wrong fields.
+
+
+
+---
+url: /en/projects/quicktext.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# QuickText: reusable snippets and templates
+
+[Project README and source](https://github.com/rockbenben/QuickText)
+
+## First use
+
+1. Start the Windows tray application. In its manager, create a category and snippet with a name, body and memorable abbreviation.
+2. Return to a test editor, place the caret, open the panel, search by name or pinyin and press Enter.
+3. Enable variables or abbreviation expansion only for snippets that need them. Try one placeholder and inspect the generated text.
+4. Choose direct paste or copy-only, and preserve prior clipboard contents if needed. If an app rejects paste, try copy-only.
+
+## Data and recovery
+
+The default data folder is Documents / QuickText and can be changed in settings. Back up the whole directory (index.json, categories, trash.json, images/). Check the trash for accidental deletion. If the index cannot be read, stop writing. Review abbreviation conflicts and pause automatic expansion if necessary.
+
+
+
+---
+url: /en/projects/zhengyin.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Zhengyin: phoneme-level pronunciation practice
+
+[Project README and source](https://github.com/rockbenben/zhengyin)
+
+## Create a practice loop
+
+1. Get the Windows x64 desktop release from [Releases](https://github.com/rockbenben/zhengyin/releases). Phoneme evaluation requires an initial model download. See the repository for other runtimes.
+2. Look up a familiar word such as seat or thin, listen to the reference, record yourself and compare A/B playback.
+3. Select an incorrect phoneme for articulation details and example words. Practice one weak sound; the review queue updates with progress.
+4. Check statistics for recurring articulation patterns. A single evaluation score is not a definitive judgment.
+
+## Optional AI
+
+Lookup, evaluation and review do not require AI configuration. Before connecting a service or local CLI, review consent: errors, profiles and notes may be sent to the selected service. Inspect AI organization changes and undo the batch if needed. Back up records before changing computers, then import rather than overwriting history.
+
+
+
+---
+url: /en/projects/shiye.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Shiye: turn quick captures into actionable tasks
+
+[Project README and source](https://github.com/rockbenben/shiye)
+
+## First use
+
+Run the platform-specific startup script (Windows: 启动.cmd). Requirements and shutdown steps are in the project instructions.
+
+1. Capture a concrete task, such as Reply to the client tomorrow morning.
+2. Review its generated title, time and source. Blue denotes AI-authored or inferred content; confirm the deadline independently.
+3. Find tasks in Today or by source; reschedule, remind or complete. Multi-select related tasks for batch operations.
+4. Set a noncritical reminder a few minutes ahead to validate the runtime and time zone.
+
+## Self-hosting and data
+
+Set separate SHIYE_ADMIN_TOKEN and SHIYE_DEVICE_TOKEN values in Docker, configure the time zone, and ensure only one service writes to the same data/ directory. Follow the repository instructions for LAN and paired devices. Test model calls, saved records and reminder delivery separately using nonsensitive tasks.
+
+
+
+---
+url: /en/projects/stashbay.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# StashBay: stage files and write back safely
+
+[Project README and source](https://github.com/rockbenben/stashbay)
+
+## Ordinary file staging
+
+1. Start the Windows app and use Win+Alt+S to open the shelf.
+2. Select files in Explorer and press the shortcut again or drag in. Staging creates content snapshots, not symlinks to original paths.
+3. Drag to the target window or select a directory in the workbench. Check whether paths are preserved, filenames only, or flattened.
+
+## Write to another Git branch
+
+1. Stage the files you need, note the original branch and directory, and inspect uncommitted changes before switching.
+2. Preview writeback paths and conflicts on the target branch. Ask before overwriting.
+3. Check operation history. Retry failed items only; restore overwritten files from the saved backup if needed.
+4. Check Git status and confirm changes before committing. Snapshots do not replace Git history or full repository backups.
+
+If a target is locked, save and close the relevant application before retrying.
+
+
+
+---
+url: /en/projects/easyvoice.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# EasyVoice: choose a package and synthesize speech
+
+[Project README and source](https://github.com/rockbenben/easyvoice)
+
+## First synthesis
+
+1. Choose a full or slim CPU package from [Releases](https://github.com/rockbenben/easyvoice/releases). For split full packages, download every part and use the supplied merge/extract script.
+2. Run Start EasyVoice.bat and wait for the runtime and model. The slim CPU package downloads a model initially.
+3. Try a short sentence in the browser, preview pronunciation, pace and pauses, then move to long-form or subtitle dubbing.
+4. Use voice material you have rights and appropriate consent to use. If using a reference clip, choose short, clear single-speaker speech without background music.
+5. Save output before quitting through the webpage or closing the command window. Closing a browser tab alone does not stop the service.
+
+CPU is suitable for short trials; long and batch tasks may take time. Do not repeatedly restart simply because output is delayed. See development instructions for other systems.
+
+
+
+---
+url: /en/projects/repo-radar.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Repo Radar: organize work across repositories
+
+[Project README and source](https://github.com/rockbenben/repo-radar)
+
+## Start by scanning
+
+1. Install a [release](https://github.com/rockbenben/repo-radar/releases) and add the parent folder containing your repositories.
+2. Inspect alerts: uncommitted, unpushed, behind remote, stash and detached HEAD differ. Save a view for uncommitted or unpushed work.
+3. Inspect repository branches, working trees and diffs; edit your changes rather than blindly discarding them.
+4. For remote PRs/issues/CI, configure local gh and refresh when needed. Cached results may be stale.
+5. Review every selected repository and branch before batch fetch/pull/push, especially the push target and scope. Export work records by date and author as Markdown.
+
+Inventory exports rebuild the dashboard, not repository files. See the [configuration reference](https://github.com/rockbenben/repo-radar/blob/main/docs/configuration.md).
+
+
+
+---
+url: /en/projects/windowshuttle.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# WindowShuttle: move windows across displays and undo
+
+[Project README and source](https://github.com/rockbenben/WindowShuttle)
+
+## Check your displays first
+
+1. Open the display map and choose Identify screens. Confirm the desktop's primary screen and layout match the physical arrangement.
+2. Try Ctrl+right-button drag toward another display on a disposable test window; inspect its size and position.
+3. Use Ctrl+Alt+2 to undo and confirm the previous position is restored.
+4. Then try Ctrl+Alt+1 to swap entire displays. This moves groups of windows, not just the active one. Do not use it to move a single window.
+
+Mouse gestures target the window under the pointer when pressed; hotkeys, tray menus and CLI target the foreground window. Check shortcut conflicts and scaling on different DPI displays. If a window moves incorrectly, identify display positions again rather than repeatedly swapping.
+
+
+
+---
+url: /en/projects/fanqie-publisher.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Fanqie Publisher: upload, schedule and verify chapters
+
+[Project README and source](https://github.com/rockbenben/fanqie-publisher)
+
+## First upload
+
+1. Install Python 3.10+. Run run.bat on Windows or bash run.sh on macOS/Linux.
+2. Choose Login / New and enter a local account label. Sign in normally, then save the session before closing the browser.
+3. Select the correct work, volume and chapter folder. Inspect titles, chapter numbers and content; do not merge volumes that each start numbering at 1.
+4. Test a small, explicitly chosen draft range and verify chapter order and status. Before real scheduling, review dates, target month and account limits.
+5. Inspect gaps and failed chapter numbers afterward. Filter by chapter number to retry missing items only. Verify the actual platform chapter list even when logs report success.
+
+Daily/monthly quotas vary by account and time; rescheduling may also consume the relevant quota. Verify edits close to publication. Do not resend already uploaded chapters blindly or share sessions or unpublished manuscripts in issue reports.
+
+
+
+---
+url: /en/projects/subtitle-workflow.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Create bilingual subtitles from audio and video
+
+## Transcribe first, translate next
+
+1. On Windows, download a [FunASR Subtitle release](https://github.com/rockbenben/funasr-subtitle/releases/latest). The CPU package is a good starting point; full CUDA packages require all parts and the supplied merge process. Download the corresponding model initially for later offline transcription.
+2. Drop a short audio or video file and run file transcription. Use auto language detection initially; tune hotwords, line width and punctuation as needed.
+3. Review omissions, names and timecodes, then export SRT (VTT, TXT and JSON also available). Export before quitting.
+4. Drop the SRT into [Subtitle Translator](https://tools.newzone.top/en/subtitle-translator), select language and bilingual output. See the [guide](/en/guide/translation/subtitle-translator/index.md).
+5. Check timing and bilingual order in a player. YouTube Studio accepts UTF-8 SRT; styled subtitles need a supported format and player.
+
+## File versus live transcription
+
+Microphone or computer-audio live transcription requires the separate Chinese Paraformer live model. Choose a shared source with an audio track for computer audio. Live mode does not separate speakers and estimates times by audio blocks; use file transcription for accurate alignment. Do not run both modes simultaneously.
+
+FunASR transcribes locally. If you choose a cloud translation engine, subtitle text goes to the selected service.
+
+
+
+---
+url: /en/projects/rclone-first-copy.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Rclone Deck: preview before copying
+
+Use this when copying a local folder to cloud storage for the first time or reviewing differences between existing folders.
+
+## Verify connection and direction
+
+1. Install rclone and configure the remote with rclone config. The dashboard does not create new remote credentials. If the backend fails, set rclone's absolute executable path and restart.
+2. Create two test folders with source-only files, destination-only files, and files with the same name but different contents.
+3. Create a location pair, choose Copy (keep extra destination files), verify direction and scope, then preview differences.
+4. Verify additions and differences before running. Inspect results and logs. Destination-only files should remain; same-name files can be overwritten, so back up old versions.
+
+## When to sync
+
+One-way synchronization deletes extra destination files; it is not copy. Generate a deletion list first and review scope and direction. Comparison ordinarily uses filenames, sizes and modification times. For stricter content verification, configure check_by_hash as documented; expect slower checks. Restart after configuration changes. See the [project quick start](https://github.com/rockbenben/rclone-deck).
+
+
+
+---
+url: /en/projects/publisher-draft-check.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# md-publisher: fill, save and publish are distinct
+
+## Begin with one platform
+
+1. Install from [Releases](https://github.com/rockbenben/md-publisher/releases), then sign in to the target platform in the automation browser.
+2. Select a short public or fictional article and one platform. The tool fills the editor; final publication is your decision.
+3. Verify title, body, images, cover, category and tags. Platform formatting differs; choose categories and tags manually.
+4. Save a draft in the platform, return to the drafts list, and reopen it to verify text and images. If no draft location exists, record it as filled, not saved.
+5. Publish only after confirming accuracy, then open the published page. Repeat per platform; successful logs are not proof of publication.
+
+## Troubleshooting
+
+A changed platform editor may report success without actually filling content. Inspect editor state and logs. The v0.5.0 WeChat adapter formats with online Doocs; for unpublished material, consider [local Doocs](https://github.com/doocs/md) and paste manually. Disabling automatic cover confirmation does not prevent upload.
+
+
+
+---
+url: /en/projects/scrcpy-first-session.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# scrcpy Helper: wired, wireless and quick input
+
+## Establish wired mirroring
+
+1. Download and fully extract the [Windows ZIP](https://github.com/rockbenben/scrcpy-helper/releases/latest), then run the startup script.
+2. Tap the Android build number repeatedly to enable Developer options and USB debugging. Connect with a data cable, unlock and authorize your own computer.
+3. Start ordinary mirroring on the default main screen. Test video and control. If changing phones makes a saved display ID invalid, restore the default screen.
+4. Focus a phone input field, press Ctrl+Shift+F8 for quick input, type with Windows IME and press Enter to send; Shift+Enter inserts a newline. Clipboard contents may retain sent text; do not test with passwords.
+
+## Wireless and performance
+
+When wired mirroring works, put both devices on the same Wi-Fi, switch to wireless and unplug only after seeing the wireless session. Android 11+ supports wireless debugging pairing codes with the matching IP/port. If lagging, try a performance preset or reduce resolution, frame rate or bitrate; changes apply to new sessions. Performance monitoring shows session frame rates; no new frame on a static screen does not necessarily mean disconnection. See bundled instructions for recording and file transfer.
+
+
+
+---
+url: /en/projects/form-pilot.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# FormPilot: fill, review and remember forms
+
+[Project README and source](https://github.com/rockbenben/form-pilot)
+
+[Install the Chrome extension](https://chromewebstore.google.com/detail/formpilot/hhmmkjhbonceogplepkeildfepmcjaah).
+
+## Fill your first form
+
+1. Open Edit profile; enter details or import a PDF/Word resume. Check education and work dates.
+2. On supported recruiting sites, use the floating Fill button. Elsewhere use Fill current page in the extension popup.
+3. Review colors: green means profile data, yellow needs review, red needs manual entry; purple, pink and cyan indicate restored answers, cross-site memory or drafts. Colors indicate origin, not correctness.
+4. Verify contact details, position, attachments and declarations, then submit yourself. Filled fields are not proof of submission.
+
+## Save carefully
+
+- Save draft: return to the same form.
+- Save to profile: correct reusable personal details.
+- Remember page: learn and potentially reuse answers across sites. Review job-specific salary, visa and eligibility answers each time.
+
+Choose among multiple field candidates and optionally remember a domain default. See the [resume import guide](https://github.com/rockbenben/form-pilot/blob/main/docs/resume-import.md).
+
+
+
+---
+url: /en/projects/hotkey-chain.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Hotkey Chain: from one action to a workflow
+
+[Project README and source](https://github.com/rockbenben/hotkey-chain)
+
+[Install the extension](https://chromewebstore.google.com/detail/hotkey-chain/kcinhmiihahdgckoonemglanjpggdldb).
+
+## Build your first chain
+
+1. Open Options and choose a simple template, such as copying page information, or create a chain.
+2. Arrange actions in execution order and run manually. Verify active page, selection and output.
+3. Bind Ctrl+Shift+H to the default chain or choose another shortcut. If an upgrade breaks it, check chrome://extensions/shortcuts and bind Run default action chain, not Activate extension.
+4. Enable scheduled or URL triggers only after testing. Start with a specific URL.
+
+## Variables and branches
+
+Reference earlier output through `{output}` or `{prev.output}`. Conditions can stop or route to a fallback; success chaining, failure fallback and passOutput enable multi-step workflows. Add confirmation to sensitive actions and test narrowly. Browser permissions correspond to available actions; AI requests follow provider usage and privacy terms.
+
+
+
+---
+url: /en/projects/scene-anchor.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# SceneAnchor: organize an OBS scene tree
+
+[Project README and source](https://github.com/rockbenben/scene-anchor)
+
+Check the project's supported OBS version before installing (it targets OBS 32). Start with a disposable scene collection, not during a live broadcast.
+
+1. Install following the project guide and open the SceneAnchor panel.
+2. Create a folder, drag in test scenes and apply color labels. Use search to test discoverability.
+3. Review panel options for double-click behavior, click-to-switch and recent scenes. If you only intend to organize, configure selection behavior first.
+4. Switch collections and return to confirm the tree persists. Verify actual and preview scenes before going live.
+
+The tree is stored in the OBS scene collection; this does not back up all OBS settings or media. Export a production collection with OBS before renaming, duplicating or deleting scenes.
+
+
+
+---
+url: /en/projects/batch-download-list.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Batch downloading: from template to a link list
+
+## Generate a list
+
+Enter a pure link template in [Brace Expander](/en/guide/text/brace-expander.md):
+
+```text
+https://example.com/report-{001..003}.pdf
+```
+
+This is only an example for checking the list. Verify the first/last links and count. Paste one direct link per line into [Native Batch Downloader](https://github.com/rockbenben/native-batch-downloader). For index,URL output, import CSV instead; the index is not a filename, and URL cells containing commas or semicolons need quoting.
+
+## Validate before expanding
+
+1. Use direct file links you are authorized to access, signing in normally where required. A web page URL is not a direct file link.
+2. Import two or three links first. Verify download location, file type and batch status before increasing the workload. Use suitable intervals and respect site limits.
+3. Downloads can continue with the popup closed. Use the batch dashboard to pause, inspect failures or retry failed items. Fix expired login or HTML returned instead of a file before retrying. Browser safety prompts require user confirmation.
+
+
+
+---
+url: /en/projects/lark-export-check.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Feishu / Lark: verify batch exports and backups
+
+## First export
+
+1. Follow the [extension instructions](https://github.com/rockbenben/feishu-lark-batch-export) and select two authorized documents, one containing images. Do not start with the entire knowledge base.
+2. Selecting a parent includes its children; Alt-click selects only that entry. A partial check means descendants are selected; the parent itself is not exported. Disabled types cannot be exported.
+3. Export Markdown. Multiple documents are bundled into ZIP; one downloads directly. Extract and check text, then open the image document offline to confirm local assets load.
+4. Inspect failed items and their source URLs before retrying. Stopping a run retains completed exports.
+
+## Incremental backup
+
+Select documents modified in the last 7/30/90 days. Keep original ZIPs and separate dated folders instead of overwriting previous exports. Verify actual references and content when titles or images change. The extension relies on the browser's login and document permissions, not a server-side full knowledge-base backup.
+
+
+
+---
+url: /en/projects/ai-job-search-cn.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# AI Job Search CN: find, assess and review jobs
+
+[Project README and source](https://github.com/rockbenben/ai-job-search-cn)
+
+## First use
+
+1. Download the repository and open it in an AI assistant supporting its workflows. Follow README and SETUP.
+2. In the AI chat, not the terminal, run /job-setup; use the matching skill in Codex. Enter true experience, target location, jobs and constraints.
+3. Run /job-auto to search, score and prepare material; review current listing status, responsibility match and unresolved requirements.
+4. Adapt greetings to real experience and the job description. Field relevance is not proof of responsibility experience; do not invent missing facts.
+5. Send manually by default. Automated submission is a separate choice: verify account, material and scope. Handle login or verification yourself. Record outcomes with /job-outcome.
+
+Platform fields and status differ. Access restrictions, CAPTCHA or timeouts do not mean a vacancy is closed; retain links and recheck. Keep resumes, sessions and records in a trusted local environment, not a public repository.
+
+
+
+---
+url: /en/projects/free-llm-intel.md
+---
+
+> For AI agents: the complete documentation index is available at /en/llms.txt, the full documentation bundle is available at /en/llms-full.txt.
+
+# Free LLM Intel: find quotas, track changes and subscribe
+
+[Project README and source](https://github.com/rockbenben/free-llm-intel)
+
+## Choose an API
+
+Open [Quotas and offers](https://free-llm-intel.aishort.top/?tab=quotas) and filter by long-term or limited offers, card requirements and API compatibility.
+
+1. Inspect whether free access is an API or web product, eligible models, expiration, region and billing conditions.
+2. Follow the official source and confirm terms before making requests.
+3. Recheck changed provider terms; a historical promotion is not a permanent quota.
+
+## Choose a feed
+
+- [Quota changes](https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml): entitlement adjustments.
+- [All vendor news in English](https://free-llm-intel.aishort.top/feeds/llm-news-all.en.xml): announcements and articles.
+- [Weekly and monthly digests](https://free-llm-intel.aishort.top/digest.html): periodic highlights.
+
+Information is an inspection snapshot, not an entitlement. Actual offers may vary by account, region, model and time.
 
 
 

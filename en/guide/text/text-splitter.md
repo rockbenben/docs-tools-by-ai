@@ -99,7 +99,7 @@ Use this one for mixed Chinese/English too — it recognizes both CJK (`。！�
 
 ### 4. English
 
-Uses the browser's built-in **Intl.Segmenter** English sentence algorithm, one sentence per segment. Good for documents, emails, and papers. No extra config.
+Use **By sentence** for multilingual input and set how many sentences go in each segment. For example, enter 9 to group a transcript in sets of nine.
 
 ## Merge separator
 
@@ -113,7 +113,7 @@ The **merge separator** decides what joins the segments for _Copy merged text_ a
 Want a single CSV line? Use `,`. Want continuous text with no blank lines? Use `\n`.
 
 :::tip Merged output isn't your original layout
-Length and the Chinese / English paragraph modes normalize newlines to spaces and drop blank lines first, so merging gives you re-joined text rather than the original formatting. When you need an exact round-trip, use **Symbol** mode — it keeps the separators, so merging restores the source.
+Length and the Chinese / By sentence modes normalize newlines to spaces and drop blank lines first, so merging gives you re-joined text rather than the original formatting. When you need an exact round-trip, use **Symbol** mode — it keeps the separators, so merging restores the source.
 :::
 
 ## Output settings
@@ -123,21 +123,7 @@ Length and the Chinese / English paragraph modes normalize newlines to spaces an
 
 ## Results and export
 
-The top of the result area is a summary bar:
-
-- **Segment count badge**: how many segments were produced
-- **Segment-length stats**: shortest, average, and longest, in characters
-- **Copy progress**: "Copied N / M" while copying segment by segment
-- **View switch**: grid / list layout (hidden when the preview is hidden)
-- **Three actions**:
-
-| Button                   | What it does                                                                         |
-| ------------------------ | ------------------------------------------------------------------------------------ |
-| **Copy merged text**     | Joins every segment with the merge separator and copies the whole text               |
-| **Export merged text**   | The same document, saved as a single `.txt`                                          |
-| **Export segment files** | One file per segment; **over 3 segments** are zipped as `<filename>_split_files.zip` |
-
-Each segment card shows `#index`, its character count, and a preview, with **Download segment** and **Copy** buttons in the header; copying flips the icon to a checkmark and counts toward the copy progress. Above 500 segments the preview hides automatically with a notice, and "Show anyway" forces a render.
+Use **By sentence** for multilingual input and set how many sentences go in each segment. For example, enter 9 to group a transcript in sets of nine. Export one combined file or one per segment in TXT, Markdown, JSON, CSV or TSV. ZIP is optional for two or three separate segments and automatic from four. After a failure, **Save remaining segments** skips files you already saved.
 
 ## Recipes
 

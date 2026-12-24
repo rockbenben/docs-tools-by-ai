@@ -2,7 +2,7 @@ Subtitle Translator · Markdown Translator · JSON i18n Tools — Tools By AI Do
 
 ## Guide
 
-- [Tools By AI](/en/guide/index.md): Tools By AI is a suite of free, AI-assisted online tools covering subtitle translation, Markdown translation, i18n JSON processing, text cleanup, and more. Browser-local processing — your data never leaves your machine.
+- [Tools By AI](/en/guide/index.md): Tools By AI is a suite of free, AI-assisted online tools covering subtitle translation, Markdown translation, i18n JSON processing, text cleanup, and more. Files are parsed and cached in your browser. Online translation sends selected text to the configured service, sometimes via a proxy or relay.
 - [Translation Tools](/en/guide/translation/index.md): A free translation suite for developers and creators, covering subtitle, Markdown, and JSON i18n files. Supports LLM endpoints and classic translation APIs across 130+ languages.
 - [Subtitle Translator Guide](/en/guide/translation/subtitle-translator/index.md): Free SRT/ASS/SSA/VTT/LRC/SBV batch subtitle translator with MT APIs and LLMs: DeepSeek, Claude, GPT, DeepL, Google. 130+ languages, preserved timecodes, bilingual output.
 - [Subtitle Translator Deployment](/en/guide/translation/subtitle-translator/deploy.md): Complete deployment guide for Subtitle Translator, including local deployment, Vercel one-click, Cloudflare Pages, and Docker image deployment.
@@ -18,11 +18,12 @@ Subtitle Translator · Markdown Translator · JSON i18n Tools — Tools By AI Do
 - [Text Tools](/en/guide/text/index.md): Eight complementary text processing tools covering Simplified-Traditional Chinese conversion, novel formatting and ad removal, smart text splitting, template-based column joining, brace expansion into lists, two-pane file comparison, regex matching and bulk line operations, and spreadsheet batch processing. Browser-local processing — sensitive data stays on your machine.
 - [Chinese Converter Guide](/en/guide/text/chinese-conversion.md): Browser-local Chinese converter. Simplified ↔ Traditional, Taiwan/HK regional vocabulary, Japanese Shinjitai, plus batch files, smart line break, and user-editable custom replacement rules (terms that won't be converted). Compare changes with the highlight-diff view. Nothing uploaded.
 - [Chinese Novel Formatter Guide](/en/guide/text/novel-processor.md): Web novel layout messy and full of ads? One-click fix for line breaks, chapter titles, Trad/Simp conversion, ad removal — plus chapter reorder and custom replacement rules. Batch processing, runs locally in your browser.
-- [Text Splitter](/en/guide/text/text-splitter.md): Split long text by separator, by character count, or by Chinese/English paragraph. Set how many separators go into each segment, then copy the merged text or export one file per segment — for AI input prep, threaded posting, and per-sentence translation.
+- [Text Splitter](/en/guide/text/text-splitter.md): Split long text by separator, by character count, or by Chinese/By sentence. Set how many separators go into each segment, then copy the merged text or export one file per segment — for AI input prep, threaded posting, and per-sentence translation.
 - [Text Joiner](/en/guide/text/text-joiner.md): Merge multiple text columns row by row using a template. Placeholders define each line's format, plus a line separator and overall prefix/suffix — one click produces CSV, SQL, JSON, or Markdown. Runs locally in your browser.
 - [Brace Expander](/en/guide/text/brace-expander.md): Turn one template into a complete list — write f{1..100}pd_ever_od30_{tag,bal} and get every field name at once. The syntax is compatible with Bash brace expansion, line for line, with ranges, steps, zero-padding, letter ranges and lists; multiple groups combine on their own. Runs in your browser, nothing uploaded.
 - [Text Diff](/en/guide/text/text-diff.md): Compare two texts or files side by side, highlight every difference, and get a plain-language pointer to the first one. Supports plain text, CSV/TSV, INI, auto-detects UTF-8 / GBK / Big5 / UTF-16LE, and exports a standard .patch.
 - [Multi-Function Text Processor](/en/guide/text/text-toolbox.md): An all-in-one text toolbox. Regex match, delete lines, dedupe, sort, merge, batch prefix/suffix, letter case, JSON beautify and smart splitting can be chained into a step pipeline and saved as presets. Runs entirely in your browser — nothing is uploaded.
+- [Data batch processor](/en/guide/text/data-batch.md): Open the tool. Deduplicate spreadsheet text, extract columns and generate prefixed links; this is not a full Excel editor.
 - [JSON Tools](/en/guide/json/index.md): Seven complementary JSON tools covering extraction, batch editing, node insertion, sort-and-group, field swap, field mapping, and cross-dataset sync. Everything runs in your browser — your data never leaves your machine.
 - [JSON Field Value Extractor Guide](/en/guide/json/json-value-extractor.md): Free online tool to pull values out of complex JSON. Paste JSON to discover every scalar field, click a chip to extract, then use JSONPath, per-rule prefixes and suffixes, and Lines / Comma / SQL IN / JSON array output with dedupe, empty-value skipping and table preview.
 - [JSON Node Bulk Edit Guide](/en/guide/json/json-node-edit.md): Batch-edit JSON string values live. Paste JSON to discover every string field, click a chip to target it, then add prefixes and suffixes, run find and replace or regex, overwrite values, or swap language codes for names - with a live JSON result, a node-by-node before/after diff, and one-click apply back to the source.
@@ -31,3 +32,44 @@ Subtitle Translator · Markdown Translator · JSON i18n Tools — Tools By AI Do
 - [JSON Value Swapper Guide](/en/guide/json/json-value-swapper.md): Free online tool to swap two JSON field values. Paste JSON to auto-detect the target array or object and list its fields, click two fields to pair Field A / Field B, and preview every swap live. Supports multiple pairs, skip / move / fill-null missing-key policies, indentation, a swap preview and export.
 - [JSON Field Value Mapper Guide](/en/guide/json/json-value-transformer.md): Free online JSON field value mapper. Paste JSON to auto-discover every path, click chips to pair source and target fields, use the AIShort preset for 11 language prompt fields, pick always-overwrite or fill-only-empty targets, skip empty sources, choose indentation and review a per-mapping comparison.
 - [JSON Match Update Guide](/en/guide/json/json-match-update.md): Free online JSON match update tool. Paste source and lookup JSON side by side, auto-discover nested arrays and fields, get suggested join keys, and backfill lookup values into the source records live — with multi-field mappings, fuzzy matching, duplicate-key and write policies, and a row-by-row match preview.
+- [Data conversion](/en/guide/data/index.md): IMGPrompt Data GeneratorFlare Bookmark Converter
+- [IMGPrompt tag-data builder](/en/guide/data/img-prompt-data.md): Open the data builder. It prepares custom prompt-tag libraries, not generated images. For importing and using them in IMGPrompt, see its separate official documentation.
+- [Flare bookmark converter](/en/guide/data/flare.md): Open the bookmark converter. Convert browser bookmark HTML into Flare YAML entries, or convert existing App/Bookmark entries.
+
+## All projects
+
+- [Open-source project documentation](/en/projects/index.md): Find tools by category, or start with a practical task. Site guides cover workflows, suitability and limits; project repositories remain the source for full configuration, version details and development instructions. Projects with their own official documentation link there directly.
+- [Tools By AI web suite (complete index)](/en/projects/web-tools.md)
+- [Web and self-hosted tools](/en/projects/web.md)
+- [Desktop and mobile apps](/en/projects/desktop.md)
+- [Browser and app extensions](/en/projects/extension.md)
+- [CLI, development and automation](/en/projects/dev.md)
+- [Interactive works and reading](/en/projects/interactive.md)
+- [Legend Talk: turn a roundtable into useful advice](/en/projects/legend-talk.md): Project README and source Start a conversation. Use it for decisions with competing viewpoints, such as whether a small open-source tool should pursue adoption or revenue first.
+- [Json2Card: generate shareable cards from JSON](/en/projects/json2card.md): Project README and source Use this for conversation, quote, changelog or FAQ cards.
+- [JuFlow: aggregate subscriptions and notifications](/en/projects/juflow.md): Project README and source Follow several content platforms in one reader.
+- [launchbay: self-hosted bookmarks and safe backups](/en/projects/launchbay.md): Project README and source
+- [OnePage: publish a personal website without a terminal](/en/projects/onepage.md): Project README and source
+- [EventPrep: turn an agenda into a preparation checklist](/en/projects/event-prep.md): Project README and source
+- [ReflowPDF: mobile reading, column splitting and offline HTML](/en/projects/reflowpdf.md): Open the tool · Project documentation.
+- [minday: first capture, backup and restore](/en/projects/minday-backup.md)
+- [FillDuck: fill extension store listings in batches](/en/projects/fillduck.md): Project README and source Use FillDuck to maintain multilingual store listings. Filling a form does not submit it for review.
+- [QuickText: reusable snippets and templates](/en/projects/quicktext.md): Project README and source
+- [Zhengyin: phoneme-level pronunciation practice](/en/projects/zhengyin.md): Project README and source
+- [Shiye: turn quick captures into actionable tasks](/en/projects/shiye.md): Project README and source
+- [StashBay: stage files and write back safely](/en/projects/stashbay.md): Project README and source
+- [EasyVoice: choose a package and synthesize speech](/en/projects/easyvoice.md): Project README and source
+- [Repo Radar: organize work across repositories](/en/projects/repo-radar.md): Project README and source
+- [WindowShuttle: move windows across displays and undo](/en/projects/windowshuttle.md): Project README and source
+- [Fanqie Publisher: upload, schedule and verify chapters](/en/projects/fanqie-publisher.md): Project README and source
+- [Create bilingual subtitles from audio and video](/en/projects/subtitle-workflow.md)
+- [Rclone Deck: preview before copying](/en/projects/rclone-first-copy.md): Use this when copying a local folder to cloud storage for the first time or reviewing differences between existing folders.
+- [md-publisher: fill, save and publish are distinct](/en/projects/publisher-draft-check.md)
+- [scrcpy Helper: wired, wireless and quick input](/en/projects/scrcpy-first-session.md)
+- [FormPilot: fill, review and remember forms](/en/projects/form-pilot.md): Project README and source Install the Chrome extension.
+- [Hotkey Chain: from one action to a workflow](/en/projects/hotkey-chain.md): Project README and source Install the extension.
+- [SceneAnchor: organize an OBS scene tree](/en/projects/scene-anchor.md): Project README and source Check the project's supported OBS version before installing (it targets OBS 32). Start with a disposable scene collection, not during a live broadcast. Install following the project guide and open the SceneAnchor panel.Create a folder, drag in test scenes and apply color labels. Use search to test discoverability.Review panel options for double-click behavior, click-to-switch and recent scenes. If you only intend to organize, configure selection behavior first.Switch collections and return to confirm the tree persists. Verify actual and preview scenes before going live. The tree is stored in the OBS scene collection; this does not back up all OBS settings or media. Export a production collection with OBS before renaming, duplicating or deleting scenes.
+- [Batch downloading: from template to a link list](/en/projects/batch-download-list.md)
+- [Feishu / Lark: verify batch exports and backups](/en/projects/lark-export-check.md)
+- [AI Job Search CN: find, assess and review jobs](/en/projects/ai-job-search-cn.md): Project README and source
+- [Free LLM Intel: find quotas, track changes and subscribe](/en/projects/free-llm-intel.md): Project README and source

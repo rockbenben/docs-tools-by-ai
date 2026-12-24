@@ -2,9 +2,9 @@
 
 ## 指南
 
-- [Tools By AI](/guide/index.md): Tools By AI 是一套 AI 辅助开发的免费在线工具集，覆盖字幕翻译、Markdown 翻译、i18n JSON 处理、文本清洗等开发与办公场景，浏览器本地运行，原文不上传服务器。
+- [Tools By AI](/guide/index.md): Tools By AI 是一套 AI 辅助开发的免费在线工具集，覆盖字幕翻译、Markdown 翻译、i18n JSON 处理、文本清洗等开发与办公场景，文件解析与缓存主要在浏览器本地进行；使用在线翻译时，待译文本会发送至所选服务，部分配置会经代理或中转。
 - [翻译工具](/guide/translation/index.md): 一套面向开发者与内容创作者的免费翻译工具，覆盖字幕、Markdown、JSON i18n 三种格式，支持大语言模型接口与经典机器翻译 API，130+ 语言批量翻译。
-- [字幕翻译器使用指南](/guide/translation/subtitle-translator/index.md): 免费在线字幕翻译工具：批量处理 SRT、ASS/SSA、VTT、LRC、SBV 六种格式，接入 DeepSeek、Claude、GPT、Gemini、DeepL、Google 等全部翻译接口，覆盖 130+ 语言。自动保留时间轴与 ASS 位置标签，一键生成中英双语字幕，YouTube、B 站、Premiere、DaVinci Resolve 全平台兼容。
+- [字幕翻译器使用指南](/guide/translation/subtitle-translator/index.md): 免费在线字幕翻译工具：批量处理 SRT、ASS/SSA、VTT、LRC、SBV 六种格式，支持多种机器翻译与 AI 大模型接口，语言选择器覆盖 130+ 种目标语言，保留时间轴并支持双语字幕。
 - [Subtitle Translator 部署](/guide/translation/subtitle-translator/deploy.md): 字幕翻译工具的完整部署指南，包含本地部署、Vercel 一键部署、Cloudflare Pages 和 Docker 镜像部署。
 - [Markdown 翻译工具使用指南](/guide/translation/md-translator/index.md): 免费 Markdown 文档翻译工具：智能保留代码块、LaTeX 公式、链接、表格与 Front Matter 元数据。支持 DeepSeek、Claude、GPT、Gemini 等 AI 引擎批量翻译，一键发布到 Hugo、Jekyll、Hexo、VitePress、Docusaurus 等博客和文档站。
 - [MD Translator 部署](/guide/translation/md-translator/deploy.md): Markdown 翻译工具的完整部署指南，包含本地部署、Vercel 一键部署、Cloudflare Pages 和 Docker 镜像部署。
@@ -23,6 +23,7 @@
 - [格式批量生成](/guide/text/brace-expander.md): 一行模板批量展开成完整清单：写 f{1..100}pd_ever_od30_{tag,bal} 一次得到全部字段名。语法兼容 Bash 花括号展开，支持区间、步长、零填充、字母区间与枚举，多组自动做笛卡尔积。浏览器本地运行，数据不外发。
 - [文本对照](/guide/text/text-diff.md): 在线双栏对比两段文本或文件，高亮所有差异并一句话告诉你「第几行、第几个字段起不同」。支持纯文本、CSV/TSV、INI，自动识别 UTF-8 / GBK / Big5 / UTF-16LE 编码，可导出标准 .patch。
 - [多功能文本处理](/guide/text/text-toolbox.md): 一站式文本处理工具箱。正则匹配、删行、去重、排序、合并、批量加前后缀、大小写转换、JSON 美化、智能分段都能串成一条步骤链反复执行，还能把常用的链存成预设。浏览器本地运行，敏感数据不外发。
+- [数据批处理](/guide/text/data-batch.md): 打开工具。用于从电子表格文本中去重、抽取列、生成一批带前缀的链接，不是整套 Excel 编辑器。
 - [JSON 工具集](/guide/json/index.md): 七款互补的 JSON 处理工具，覆盖提取、批量编辑、节点插入、排序分组、字段互换、字段映射、跨数据集同步。全部在浏览器本地运行，原文不上传服务器。
 - [JSON 字段值提取使用指南](/guide/json/json-value-extractor.md): 从复杂 JSON 中提取字段值的免费在线工具：粘贴 JSON 自动发现所有标量字段，点芯片即可提取；支持 JSONPath、每条规则独立前后缀、逐行 / 逗号 / SQL IN / JSON 数组四种输出，以及去重、跳过空值、表格预览与导出。
 - [JSON 节点批量编辑使用指南](/guide/json/json-node-edit.md): 实时批量编辑 JSON 字符串节点：粘贴 JSON 自动发现字符串字段，点芯片即可定位；支持添加前后缀、查找替换与正则、整值覆盖、语言代码转语言名，右侧实时预览修改结果与逐条改前改后对比，并可一键回填原文继续处理。
@@ -31,3 +32,44 @@
 - [JSON 字段值互换使用指南](/guide/json/json-value-swapper.md): 免费在线 JSON 字段值互换工具：粘贴 JSON 自动识别目标数组或对象并列出字段，点两下完成字段 A / 字段 B 配对，实时预览逐条交换结果；支持多对字段、跳过缺键 / 迁移已有值 / 补 null 三种策略、缩进、交换对比与导出。
 - [JSON 字段值映射使用指南](/guide/json/json-value-transformer.md): 免费在线 JSON 字段值映射工具：粘贴 JSON 自动发现全部路径，点芯片即可配对原字段与目标字段；支持 AIShort 预设一键复制语言字段、总是覆盖或仅填充空目标、跳过空原值、JSON 缩进，以及逐条映射对比预览。
 - [JSON 匹配更新使用指南](/guide/json/json-match-update.md): 免费在线 JSON 匹配更新工具：并排粘贴源 JSON 与参考 JSON，自动发现嵌套数组与字段、智能推荐关联键，把参考字段的值按匹配键实时回填到源数据；支持多字段映射、宽容匹配、重复键与写入策略、逐条匹配预览。
+- [数据转换](/guide/data/index.md): IMGPrompt 数据生成Flare 书签转换
+- [IMGPrompt 数据生成](/guide/data/img-prompt-data.md): 打开数据生成器。用于整理自定义提示词标签库，不是生成图像工具。IMGPrompt 的使用和词库导入请参阅独立官方文档。
+- [Flare 书签转换](/guide/data/flare.md): 打开书签转换器。把浏览器导出的书签 HTML 转为 Flare 使用的 YAML 条目，也可转换已有的 App/Bookmark 条目。
+
+## 全部项目
+
+- [开源项目文档](/projects/index.md): 按用途查找工具，或直接选一个实际任务开始。站内指南以操作步骤、适用场景和边界为主；完整配置、版本差异和开发说明仍以项目仓库为准。拥有独立官方文档的项目直接链接原文档。
+- [Tools By AI 网页工具（完整清单）](/projects/web-tools.md)
+- [网页工具与自托管](/projects/web.md)
+- [桌面与移动应用](/projects/desktop.md)
+- [浏览器与应用扩展](/projects/extension.md)
+- [命令行、开发与自动化](/projects/dev.md)
+- [互动作品与阅读](/projects/interactive.md)
+- [Legend Talk：让圆桌从观点走向结论](/projects/legend-talk.md): 项目说明与源码 开始对话。适合需要多角度判断的问题，例如「小型开源工具应该先做增长还是收费？」
+- [Json2Card：从 JSON 生成可分享卡片](/projects/json2card.md): 项目说明与源码 适合对话、语录、更新日志或 FAQ。
+- [JuFlow：聚合订阅与通知](/projects/juflow.md): 项目说明与源码 适合集中跟踪多个内容平台。
+- [launchbay：自托管书签与安全备份](/projects/launchbay.md): 项目说明与源码
+- [OnePage：不用终端发布个人主页](/projects/onepage.md): 项目说明与源码
+- [EventPrep：从议程到行前清单](/projects/event-prep.md): 项目说明与源码
+- [ReflowPDF：手机阅读、分栏裁切与离线 HTML](/projects/reflowpdf.md): 打开工具 · 项目说明。
+- [minday：第一条记录、备份与恢复](/projects/minday-backup.md)
+- [FillDuck：批量填写扩展商店文案](/projects/fillduck.md): 项目说明与源码 适合维护同一扩展的多语言商店文案；填表不等于提交审核。
+- [QuickText：常用片段与复用模板](/projects/quicktext.md): 项目说明与源码
+- [正音：用音素评测改进英语发音](/projects/zhengyin.md): 项目说明与源码
+- [办事师爷：从随手记到可执行待办](/projects/shiye.md): 项目说明与源码
+- [StashBay：文件中转与安全写回](/projects/stashbay.md): 项目说明与源码
+- [易声 EasyVoice：选择模型与生成语音](/projects/easyvoice.md): 项目说明与源码
+- [Repo Radar：用看板整理多仓库工作](/projects/repo-radar.md): 项目说明与源码
+- [WindowShuttle：多屏换位与撤销](/projects/windowshuttle.md): 项目说明与源码
+- [番茄发布助手：章节上传、排期与缺口检查](/projects/fanqie-publisher.md): 项目说明与源码
+- [从音视频生成双语字幕](/projects/subtitle-workflow.md)
+- [Rclone Deck：先预览，再复制](/projects/rclone-first-copy.md): 适合首次把本地目录复制到云端，或两端都有文件时核对会改动什么。
+- [md-publisher：填稿、保存与发布的区别](/projects/publisher-draft-check.md)
+- [scrcpy 投屏助手：有线、无线与快捷输入](/projects/scrcpy-first-session.md)
+- [FormPilot：填表、核对与记忆](/projects/form-pilot.md): 项目说明与源码 安装 Chrome 扩展。
+- [Hotkey Chain：从单个动作到自动化流程](/projects/hotkey-chain.md): 项目说明与源码 安装扩展。
+- [SceneAnchor：整理 OBS 场景树](/projects/scene-anchor.md): 项目说明与源码 安装前核对 OBS 版本与项目支持范围（项目针对 OBS 32）。先在一个可丢弃的场景集合试用，不在直播进行时进行首次配置。 按仓库安装指南加载插件，打开 SceneAnchor 面板。新建文件夹，将测试场景拖入并添加颜色标签。用搜索检验场景是否容易找到。在面板选项中核对双击行为、点击是否切换场景及最近使用条。若只想整理，不希望点击就切换，先配置行为。切换到另一场景集合再回来，确认结构仍在。开始直播前再检查当前实际场景与预览。 树结构存入 OBS 场景集合，不代表其它 OBS 配置与媒体文件已备份。生产集合先按 OBS 自身方式导出备份，再做重命名、复制或删除。
+- [批量下载：从模板到链接清单](/projects/batch-download-list.md)
+- [飞书 / Lark：批量导出和备份验收](/projects/lark-export-check.md)
+- [AI 求职助手：搜岗、匹配与人工复核](/projects/ai-job-search-cn.md): 项目说明与源码
+- [Free LLM Intel：查额度、追变化与订阅](/projects/free-llm-intel.md): 项目说明与源码

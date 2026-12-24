@@ -3,7 +3,7 @@
 # Tools By AI
 
 :::tip 一句话介绍
-[Tools By AI](https://tools.newzone.top/zh) 是一套**完全免费、浏览器本地运行**的在线工具集，覆盖翻译、文本处理、JSON 处理与数据转换。所有数据在你的浏览器里完成处理——敏感内容不会上传到服务器。
+[Tools By AI](https://tools.newzone.top/zh) 是一套**免费开源**的在线工具集，覆盖翻译、文本处理、JSON 处理与数据转换。文件读取、解析与缓存均在浏览器本地处理；翻译时，待译文本及必要凭据会发送至所选服务，或经配置的代理及中转发送。使用在线服务时请核对其隐私与计费条款。
 :::
 
 ## 工具一览
@@ -29,7 +29,7 @@
 - [**格式批量生成**](/guide/text/brace-expander.md) — 一行模板展开成完整清单，语法照抄 bash
 - [**文本对照**](/guide/text/text-diff.md) — 双栏 diff，定位首处差异，导出 .patch
 - [**多功能文本处理**](/guide/text/text-toolbox.md) — 正则匹配、去重、批量加前后缀、行操作
-- [**数据批处理**](https://tools.newzone.top/zh/data-batch) — 表格实时去重、按列提取、表格预览（暂无独立指南）
+- [**数据批处理**](/guide/text/data-batch.md) — 表格实时去重、按列提取、表格预览
 
 [→ 进入文本工具集](/guide/text.md)
 
@@ -56,9 +56,9 @@
 
 ## 三步上手
 
-1. **不需要注册**：所有工具都是免费 + 纯前端，打开就能用
-2. **不需要 API Key**（翻译工具）：默认走免费的 GTX 接口，想要高质量可在工具页的「翻译服务设置」中切到 DeepSeek / Claude / GPT 等接口并填入密钥
-3. **数据不出本机**：API Key 和翻译缓存都只存在浏览器 localStorage / IndexedDB
+1. **不需要注册**：网页工具本身免费；接入第三方翻译服务可能需要注册或付费
+2. **选择翻译服务**：默认 GTX 接口无需 API Key；也可在「翻译服务设置」中选择其他接口并按需配置密钥，费用与实际可用性取决于服务商
+3. **注意隐私**：API Key 和设置保存在浏览器 localStorage，缓存与历史使用 IndexedDB；发起翻译时所需文本及凭据会随请求发送，详见[翻译工具说明](/guide/translation.md)
 
 ***
 
@@ -73,3 +73,10 @@
 我更喜欢的方式是：将具体任务"工具化"。借助 AI 的能力，开发出一个个可控、可用的独立工具，确保每一步流程都符合预期。
 
 [Tools By AI](https://tools.newzone.top/zh) 正是基于这一理念而构建的。它利用 AI 辅助编程的方式，把灵感变成可以落地的实用工具。而本文档，正是对这些工具的使用方法与实现逻辑的详细说明。
+
+## 数据转换
+
+- [IMGPrompt 数据生成](/guide/data/img-prompt-data.md)
+- [Flare 书签转换](/guide/data/flare.md)
+
+[查看全部网页工具](/projects/web-tools.md)

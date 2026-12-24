@@ -8,7 +8,7 @@
 
 Translate the same file into multiple languages in a single run — perfect for multilingual subtitles or i18n projects. For example, translate an English subtitle file into Chinese, Japanese, German, and French at once and download all versions packaged. 130+ languages supported, with more added regularly.
 
-- **Multi-language ZIP packaging**: export runs with multiple target languages can be downloaded in a single `.zip` bundle, avoiding dozens of individual browser download popups.
+- **Multi-language ZIP packaging**: enable **Download as ZIP** to group multiple outputs; large batches may be split into several ZIPs and oversized files are saved separately.
 - **Source language exclusion**: when targeting multiple languages, if the source file's language is among the selected targets, the tool automatically skips translating into itself to avoid redundant billing and noise.
 - **Export summary**: displays a breakdown of successfully downloaded languages once batch exports complete, reporting success only for languages actually written.
 
@@ -17,9 +17,9 @@ Translate the same file into multiple languages in a single run — perfect for 
 Translation results are saved locally in your browser. When parameters match, the tool returns the cached result and skips the API call:
 
 - **Persistent**: survives refreshes and browser restarts
-- **High capacity**: holds millions of records without bloating memory
+- **Browser storage**: IndexedDB stores translation results locally, subject to browser storage quotas.
 - **Toggle off**: disable temporarily when debugging prompts or model settings. With the cache off there is no checkpoint, so the end-of-run button reads "Translate again" instead of "Resume"
-- **One-click clear**: wipe every cached translation from **Translation service settings**
+- **Clear cache**: Beside **Use translation cache** in Advanced settings, **Clear cache** shows an estimated cache size before confirmation. Clearing deletes cached translations but keeps translation history and all settings; it cannot be undone. Browser storage quotas apply.
 - **Hit conditions**: source text + source/target language + service-specific key params must all match (LLMs key off prompt / temperature / thinking effort; Qwen-MT off `domains`; traditional MT mostly off the source text). Changing temperature, editing prompts, toggling thinking, or editing glossary terms will miss the cache. For GTX / DeepL / DeepLX / Qwen-MT, a **non-default endpoint URL** is part of the cache key too, so pointing at a self-hosted mirror or relay never replays translations produced by a different address; the built-in default address does not participate.
 
 ### Glossary
@@ -118,7 +118,7 @@ For bilingual ASS export, Persian (fa), Urdu (ur), Pashto (ps), Dari (prs), Sora
 
 The tool switches modes based on what you upload:
 
-- **Batch mode** (default): drop multiple files, they queue up automatically and download as a bundle when done.
+- **Batch mode** (default): select or drop several files, then start translation. Outputs are saved separately by default; turn on **Download as ZIP** to group multiple outputs.
 - **Single-file mode**: upload one file or paste text — review line-by-line, edit before exporting. In Subtitle Translator, open the Bilingual Review Panel for side-by-side editing:
   - **Side-by-side proofreading**: original and translated lines align vertically, editable directly in the translation cells. Automatically uses a fixed two-column layout on narrow screens to eliminate horizontal scrollbars.
   - **Search and edited-only**: the panel header searches the original or translated text, and "Edited only (n)" hides every untouched row; each row has **Reset row**, and the header shows the live edited count.
@@ -128,9 +128,7 @@ The tool switches modes based on what you upload:
 
 Advanced settings let you lock to single-file mode if you prefer.
 
-:::tip
-JSON Translate is single-file mode only.
-:::
+All three tools support single-file and multi-file workflows. The ZIP preference for multi-file batches is independent of the single-file multi-language preference.
 
 ### One-Click Source/Target Swap
 
@@ -164,11 +162,11 @@ The whole card locks while a translation is running, so configuration can't chan
 
 Click **Translation service settings** at the bottom right of the status card to open the settings drawer (not available while a run is in progress). The layout is now a two-column master–detail:
 
-- **Service list on the left**: search providers, filter by **All / Configured** (with a configured count); subscription-tier endpoints (Volcengine Ark Coding Plan, Alibaba Bailian Token Plan) stay hidden by default — expand **Advanced settings** below and turn on **Show subscription plan endpoints**
+- **Service list on the left**: search providers, filter by **All / Configured** (with a configured count); subscription-tier endpoints (Volcengine Ark Coding Plan, Alibaba Bailian Token Plan) stay hidden by default — visible in **Advanced settings** if enabled. Check each vendor’s usage policy; choose metered APIs for general translation
 - **Service configuration tab on the right**: **Credentials** (API URL, API key, relay switch, …), **Model** (dropdown + free text, temperature, thinking effort, domain hint, …) and a collapsible **Call parameters** section (chunk size, concurrent lines, context lines, context concurrency, delay)
 - **LLM prompts (global) tab**: system / user prompts and Prompt presets shared by every LLM service — switching services never resets them
 - **Top actions**: **Reset defaults** restores the current service's config, **Test API** verifies connectivity immediately, and the **API docs** link next to the service name opens the documentation for the currently selected endpoint (hidden when you enter a custom URL)
-- **Bottom**: **Clear cache** wipes every cached translation in this browser
+- **Bottom**: **Clear translation cache** also opens the cache-size estimate and confirmation; history and settings are kept.
 
 Services and models move with app releases: for example OpenCode's upstream renamed Zen to Console, so the entry here is **OpenCode Console** (endpoint and keys stay compatible).
 
@@ -216,7 +214,7 @@ Both file kinds import across devices. After importing shareable settings you'll
 
 ### General Options
 
-- **Use translation cache**: enabled by default. Reads cached results when parameters match. Disable temporarily while debugging.
+- **Use translation cache**: enabled by default. Reads cached results when parameters match. Disable temporarily while debugging; **Clear cache** is next to this switch.
 - **Retry count**: maximum retries on failure. Bump it up on shaky networks or rate-limited free endpoints.
 - **Timeout**: per-request timeout in seconds. Increase for slow models or long text. The Test Connection buttons use the same threshold - the test is never stricter than the translation it guards.
 - **Max tokens (Custom OpenAI-compatible only)**: optional output cap to prevent local small models from getting stuck in repetition loops — 2048–4096 recommended for local models. Default 0 (unlimited). When a response truncates (`finish_reason=length`), the line is marked failed and won't retry — same params would truncate again. Cloud LLMs rely on the server-side default and don't expose this control.
@@ -253,22 +251,22 @@ Defaults per service (reference)
 - GTX (Free): translates in batched chunks (\~5000 chars/block), not line-by-line concurrency
 - Edge (Free): 100
 - Commercial MT (Google / Azure / DeepL): 20-100
-- Cloud LLMs (Claude / Gemini / OpenAI / Qwen, etc.): 20
+- Cloud LLMs (Claude / Gemini / OpenAI / Alibaba Bailian / Qwen AI Platform, etc.): 20
 - Custom local LLM / TranslateGemma / MiLMMT / DeepLX: 10
 
 #### Context mode concurrency
 
 - **Default**: 3 (1 for some providers)
-- **What it does**: in context-aware mode, how many "target lines" go into a single request. Each request also carries the surrounding context.
-- **Trade-off**: larger values give higher throughput but force the model to emit more lines per response, raising the chance of formatting drift. Smaller values are steadier but use more requests. Stick with 3 for documents/subtitles, push to 5 for plain text.
+- **What it does**: in context-aware mode, the maximum number of translation batches processed concurrently.
+- **Trade-off**: higher concurrency may improve throughput but increase request load and rate-limit errors. Lower it if requests are throttled; it does not change the number of lines in each batch.
 
 #### Context lines
 
-How many surrounding lines accompany each batch sent to the model — more = more coherent, but heavier requests. **The default is tuned**, normally no need to change. Drop it if you hit "context length exceeded"; raise it for better dialogue flow.
+Number of text lines grouped into each context-aware translation batch. Larger batches give the model more context but use more tokens and can increase formatting errors; lower this value for context-length or output-format failures.
 
 
 Defaults per service (reference)
 
 - Cloud LLMs (Claude / Gemini / Nvidia / Azure OpenAI, …): 50
-- Custom local LLM: 30 (models under 14B tend to drop lines in long batches, hence the smaller default)
+- Custom local LLM: 30 (reduce batch size if output is incomplete)
 Earlier versions defaulted cloud LLMs to 100. In practice an over-long context made models more likely to treat context lines as content to translate, shifting the output by a line, so the default was lowered to 50.

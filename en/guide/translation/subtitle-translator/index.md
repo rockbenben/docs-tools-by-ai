@@ -3,28 +3,28 @@
 # Subtitle Translator | Batch AI Translation for SRT, ASS/SSA, VTT, LRC, SBV
 
 :::tip Quick summary
-Subtitle Translator is a free online batch subtitle translator supporting SRT, ASS, SSA, VTT, LRC, and SBV formats across 130+ languages. Block-compression plus parallel translation finishes a full TV episode in \~1 second. It also offers context-aware translation, a live line-by-line result stream, local cache reuse, and both free and commercial translation APIs plus AI LLM endpoints (including local Ollama / LM Studio / koboldcpp and the translation-specialized TranslateGemma / MiLMMT). The redesigned workbench splits input, configuration and results into distinct areas and adds a local translation history, result comparisons, and per-file / per-language timings.
+Subtitle Translator is a free online batch subtitle translator supporting SRT, ASS, SSA, VTT, LRC, and SBV. The language picker offers 130+ target languages; actual availability varies by service. Batching and parallel translation reduce request overhead, while speed depends on file length, the chosen service and its rate limits. The workbench supports context-aware translation, live results, local cache and history, result comparisons, and per-file / per-language timings.
 :::
 
 :::tip 30-second quickstart
 
 1. **Drag** or **paste** your subtitle file (`.srt` / `.ass` / `.ssa` / `.vtt` / `.lrc` / `.sbv`)
 2. Pick the **target language** (source defaults to Auto-detect) and the **output mode** (Translated / Bilingual / Both)
-3. Click **Translate** — exported in seconds; for multi-language output the filename auto-appends the language code (e.g. `movie.zh.srt`, `movie.fr.srt`)
+3. Click **Translate** and export when finished; for multi-language output the filename auto-appends the language code (e.g. movie.zh.srt, movie.fr.srt).
 
-No API key required — runs on free **GTX** by default. For higher quality, open **Translation service settings** on the right and switch to **DeepSeek** (best value) / DeepL / Claude; see the [API guide](/en/guide/translation/api.md).
+The default GTX service does not require an API key. Choose another service in **Translation service settings** based on language coverage and sample quality; see the [API guide](/en/guide/translation/api.md).
 :::
 
 In recent years, with the rise of online video, translations of popular foreign films and series are mostly handled by video platforms, while the once-active fansub groups have gradually faded from public view. However, the demand for subtitles for niche and self-made videos has not been effectively met, leading to a continuous increase in the number of videos without subtitles. To solve this problem, the Whisper tool can be used to automatically generate subtitles for these "raw" videos, which can then be translated into other languages using a translation API. For specific steps, you can refer to the article: [Can't find subtitles? Whisper lets you understand Japanese dramas even if you don't know the language](https://newzone.top/posts/2022-11-18-whisper_ai_subtitles.html).
 
-To address issues in the market such as slow translation speeds, lack of batch processing, and the need for manual intervention, I developed a free and comprehensive subtitle translation tool—[Subtitle Translator](https://tools.newzone.top/en/subtitle-translator). The tool supports multiple subtitle formats, including `.srt`, `.ass`, `.ssa`, `.vtt`, `.lrc`, and `.sbv`, and features second-level translation speeds to significantly improve efficiency. I have successfully transcribed over 500 videos, and the translated subtitle files can be viewed at [whisper-subtitles](https://github.com/rockbenben/whisper-subtitles).
+[Subtitle Translator](https://tools.newzone.top/en/subtitle-translator) processes several subtitle formats and supports batch translation. Examples of translated subtitles are available in [whisper-subtitles](https://github.com/rockbenben/whisper-subtitles).
 
 ## Special Features
 
 !["Batch Translation"](/img/subtitle-translator-en.webp "Batch Translation")
 
-- **Second-level Translation**: Utilizes chunk compression and parallel processing of subtitle text to finish an episode in seconds (the GTX interface is slightly slower).
-- **Batch Translation**: Process hundreds of subtitle files at once. When the run finishes you get an aggregated success/failure summary (e.g. "Exported (3/5)") — no need to check each file individually.
+- **Parallel translation**: Batching and concurrency reduce request overhead; speed varies by service, file size and rate limits.
+- **Batch translation**: Select multiple subtitle files and review the aggregated success/failure summary after the run.
 - **Translation Cache**: Automatically caches translation results locally to avoid redundant calls, saving time and API costs.
 - **Context-Aware Translation** (AI models only): The AI translates based on context, improving the coherence and accuracy of dialogue.
 - **Format Compatibility**: Automatically matches major subtitle formats (.srt / .ass / .ssa / .vtt / .lrc / .sbv). Exports preserve the original filename; when translating into multiple languages, the language code is automatically appended as a suffix (e.g. `movie.zh.srt`, `movie.fr.srt`).
@@ -123,37 +123,41 @@ Pick the language and service in the Configuration panel, then open **Translatio
 - The export button on the configuration card splits into two actions: Export shareable settings (no credentials — safe to share) and Back up with credentials (contains API keys in plain text, with a confirmation warning). The import button next to it restores a configuration file
 - For the full settings and cache reference, see the [Feature Guide](/en/guide/translation/info.md) and [API guide](/en/guide/translation/api.md).
 
+Beside Use translation cache in Advanced settings, **Clear cache** opens a confirmation showing the estimated cache size. Clearing deletes cached translations, not translation history or settings, and cannot be undone.
+
 ## Context-Aware Translation
 
 _Context-Aware Translation_ (exclusive to AI models) sends subtitles to the Large Language Model in batches, accompanied by a small amount of preceding and succeeding context, ensuring more coherent character dialogue and a more natural tone.
 
-Two parameters under Translation service settings → Service config → Call parameters fine-tune this process:
+Under Translation service settings → Service config → Call parameters:
 
-- **Concurrent lines**: Determines the number of main content lines to be translated in each batch.
-- **Context lines**: Controls the number of preceding and succeeding lines included as context.
+- **Concurrent lines**: concurrent requests when context mode is off (usually 20).
+- **Context mode concurrency**: concurrent context batches (usually 3).
+- **Context lines**: target lines per batch (usually 50); surrounding context is added automatically. Defaults vary by provider.
 
-### Tuning Strategy
+### Tuning strategy
 
-- **Increase Values**: Faster throughput and richer context, but heavier requests. More likely to hit API rate limits, token limits, or context caps. Requires high-performance API/LLMs.
-- **Decrease Values**: Lighter individual requests and higher fault tolerance, but the immediate context available for the model to reference will be reduced.
-- **Error Handling**: If you encounter errors such as 429, empty responses, or "context length exceeded," try lowering these parameters or increasing the request interval.
-
-⚠️ **Small local model tip**: Local models under 14B are prone to misaligned output or dropped lines in context mode (dropped lines fall back to the original text). Two solutions:
-
-- **Simple fix**: Turn off the "Context-Aware Translation" toggle to switch to line-by-line concurrent mode (default 10 concurrent). Fast and reliable, at the cost of slightly reduced consistency between adjacent lines.
-- **Keep context**: Lower "Context lines" to 20-30, and use a 14B+ instruction-tuned model (Qwen3-14B/32B, Gemma 3 27B-it, etc.).
+Lower concurrency when rate-limited, and reduce context lines if the model returns incomplete output or exceeds its context limit. If output still misses or misaligns rows, try disabling context mode or another model.
 
 For pure translation needs, also consider the standalone **TranslateGemma** or **MiLMMT** services in the service list (not by entering a model name under "Custom OpenAI-compatible") — they are seq2seq line-by-line services with no marker structure, the most reliable option for local deployment. Which one depends on the languages you need — see [FAQ: which model for local translation](/en/guide/translation/faq.md#which-model-should-i-pick-for-local-translation).
+
+## Batch export and recovery
+
+Translation batches save files separately by default. Turn on **Download as ZIP** to package multiple outputs. A single output saves directly. Large batches can span multiple ZIP files, and oversized outputs save separately. The export folder only controls where files are saved.
+
+If a batch ZIP fails to save, use **Retry export** to save the pending output without translating again. Use **Resume translation** for unfinished translation work; use **Retry export** when the translations are ready and only saving failed.
+
+Bilingual and translated-only versions count as separate outputs when both are selected. Review edits are reflected in the exported subtitles.
 
 ## Frequently Asked Questions
 
 ### Which subtitle formats are supported? Can it translate SRT, ASS, VTT, and LRC?
 
-Six formats supported: SRT, ASS, SSA, VTT, LRC, and SBV. SRT/VTT fit YouTube, HTML5 players, and creator dashboards (export YouTube captions with yt-dlp); ASS/SSA fit Aegisub and anime fansubs, with line-leading position tags (e.g. `\an8`) auto-restored after translation; LRC fits music lyrics; SBV is what YouTube's caption editor exports. File encoding (UTF-8 / UTF-16 / GBK / Shift-JIS) is auto-detected via jschardet. Complex inline ASS effect tags (colors, animation, karaoke) are simplified during translation.
+Six formats supported: SRT, ASS, SSA, VTT, LRC, and SBV. ASS/SSA line-leading position tags (e.g. \an8) are restored after translation; complex inline effects may be simplified. The tool tries to detect encoding, but if uncertain, save the source as UTF-8 before uploading.
 
 ### Should I use machine translation or an AI/LLM for subtitles? Which is best quality, which is cheapest?
 
-For subtitle dialogue, AI/LLM clearly wins on naturalness. **DeepSeek** is the value pick for larger batches; **Claude** or **GPT** give natural dialogue; **Gemini**'s long context handles book-length subtitles. For zero-cost quick previews use **Google**, for European languages **DeepL**. Full engine comparison and signup links in the [API guide](/en/guide/translation/api.md); configs are shared across all three translation tools.
+Machine translation can be suitable for straightforward subtitles, while LLMs can use context for dialogue and terminology. Compare sample output, language coverage, cost and latency before choosing. See the [API guide](/en/guide/translation/api.md).
 
 ### How do I preserve names, brands, and proper nouns so they aren't mistranslated?
 
@@ -165,7 +169,7 @@ No. The tool extracts structural metadata (timecodes, cue numbers, ASS headers, 
 
 ### How do I create bilingual subtitles for YouTube or language learning?
 
-Set Translation output → Output mode to Bilingual, then use Bilingual order to put the translation above (recommended for language learning) or below (recommended for watching foreign shows). For SRT/VTT sources, Bilingual format lets you choose ASS (separate font/color styling) or SRT. Upload the result to Bilibili's subtitle system or YouTube community captions, or embed ASS in Premiere/DaVinci Resolve. Choose Both to keep a translated-only copy as well.
+Set Output mode to Bilingual and choose the bilingual order. For SRT/VTT sources, Bilingual format offers ASS (separate font/color styling) or SRT. For YouTube, export UTF-8 SRT and upload it in YouTube Studio; SRT does not retain ASS styling. For other editors or platforms, check accepted subtitle formats. Choose Both to keep a translated-only copy as well.
 
 ### How do I proofread and revise the translation after translating? Can I edit it line by line?
 
@@ -173,7 +177,7 @@ In single-file Translated mode with no failed lines, a side-by-side Bilingual re
 
 ### How many subtitle files can I batch translate at once? What about a whole season of episodes?
 
-Batch upload an entire season's subtitles for simultaneous translation with no hard file limit (actual limit depends on your translation engine's concurrency and API quota). Each file translates and caches independently (IndexedDB), so refreshing the page doesn't lose translated files. Per-run timings appear under Translation timings, and the output plus run metadata are written to the local translation history so you can compare models. For shared terminology across episodes, keep a Glossary — all files use the same term base.
+Select multiple subtitle files. Each file is processed independently; matching translations can be reused from the local cache. Files export separately by default, with optional ZIP packaging. Actual capacity and speed depend on browser storage and resources, file sizes, API quotas and service limits. Per-file and per-language timings and local history help review results. Use a glossary to maintain terminology.
 
 ### How do I convert SRT to ASS? Do I need a separate subtitle format converter?
 
@@ -193,7 +197,7 @@ Every translation tool keeps its own local history (browser IndexedDB). Multiple
 
 ### Are subtitle files uploaded to your server? Is it private and secure?
 
-Fully client-side: file reading, parsing, and translation requests all happen in your browser — original content never touches our servers. LLM engine requests normally go directly from your browser to your configured API endpoint (OpenAI, DeepSeek, etc.); DeepL / Nvidia NIM go through the built-in proxy by default, and YandexGPT, OpenCode, TokenHub and friends enable **API relay** by default — those channels only forward requests and never record content. API keys and settings live only in local browser storage (localStorage) and travel with requests to the selected service or relay. Translation cache and local translation history both use browser IndexedDB and persist across sessions.
+File reading, parsing, output generation, settings, cache and history run locally in the browser. Translation requires sending the selected text and any required API credentials to the configured service, directly or via an enabled relay. Some providers use the built-in proxy or API relay by default, so the relay also receives request contents. Review the provider and relay privacy policies for sensitive text. API keys and settings are stored in browser localStorage; the translation cache and history use IndexedDB. They remain available after closing the page, subject to browser storage settings.
 
 :::tip Two kinds of settings export
 **Export shareable settings** strips API keys, API URLs and other credentials, so it is safe to share; **Back up with credentials** carries keys in plain text and is meant for private backups only.

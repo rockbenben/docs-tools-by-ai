@@ -8,7 +8,7 @@ JsonTranslate is a multilingual JSON translation tool built for i18n localizatio
 
 :::tip 30-second quickstart
 
-1. Drag or paste your JSON file (or click Load sample); click Format JSON if indentation is messy
+1. Paste JSON text or upload one or more files; click Format JSON if indentation is messy
 2. Check the input inspector: `X / Y strings matched` expands a preview of the fields to translate, while the placeholder badge and number warning chips flag risks
 3. Pick a **mode** card:
    - Translate every string → **All strings**
@@ -17,9 +17,9 @@ JsonTranslate is a multilingual JSON translation tool built for i18n localizatio
    - i18n project (adds target-language fields to each object) → **i18n merge**
    - Entry lists (logs, error messages) → **By entry**
 4. Keep Placeholder syntax on the default **Auto Detect**; pick source/target languages, click **Translate**
-5. In the result area, switch between **JSON / Key-value / Compare** to verify — edit inline in Key-value, then copy or export
+5. For a single file, switch between **JSON / Key-value / Compare** to verify — edit inline in Key-value, then copy or export. In multi-file mode, completed outputs save automatically.
 
-> JSON Translate is single-file only (no batch) — built for careful, targeted edits.
+> Paste or upload one JSON file for targeted edits, or select several files to translate them as a batch. Batch outputs save separately by default; turn on Download as ZIP to group them.
 
 :::
 
@@ -41,7 +41,7 @@ Translation modes are laid out as five cards in the Configuration panel — clic
 
 Numbers, booleans, and null are never translated because they are not string values — the All strings card also states that numbers, booleans, and null values are skipped automatically while keys and structure stay intact.
 
-Below the cards sits the Placeholder syntax selector; in multi-language mode (except i18n merge) a Download as one ZIP switch appears too, followed by the collapsible Advanced settings. Switching mode or placeholder syntax clears the current results, so old translations cannot be paired with a new configuration.
+Below the cards sits the Placeholder syntax selector. When there are multiple outputs, **Download as ZIP** is available. In Advanced settings, Clear cache next to the translation-cache switch shows an estimated size before confirmation; history and settings are kept. Switching mode or placeholder syntax clears the current results.
 
 ### All strings (all keys)
 
@@ -167,7 +167,7 @@ The input card header holds Upload file / Clear, and the text box footer shows t
 - **Number warning chip**: either `Unsafe number precision` (red; hover to see the `line:column: number` location) or `High-precision decimal` (amber), whichever is detected
 - **Configuration hints**: before fields are filled in it shows Select or enter fields to translate; when the configuration matches nothing it shows No strings match current settings, sometimes with a suggestion button such as Switch to i18n merge
 
-When the input is empty, **Load sample** fills in a mode-specific example JSON — handy for learning each mode structure requirement. **Format JSON** appears while the input is not yet two-space indented (and has no unsafe numbers); clicking it clears old results first, then reformats.
+**Format JSON** appears while the input is not yet two-space indented (and has no unsafe numbers); clicking it clears old results first, then reformats.
 
 :::tip
 The inspector is a live preview only. For very large or deeply nested input it pauses with a notice, and translation still works.
@@ -248,12 +248,11 @@ JSON numbers pass through JavaScript number handling when parsed and exported, s
 
 ## Export and ZIP
 
-- **Result card and language tabs**: in multi-language mode a language tab strip appears above the result card (edited languages carry a dot) to switch between target languages; i18n merge produces a single merged output. The card header holds Copy / Copy node / Export, plus Export all for multiple languages
-- **Copy / Copy node**: Copy yields the full JSON; Copy node strips the outermost `{}` or `[]` and copies the inner content, ready to paste into a host object
-- **Export / Export all**: export one language at a time or every language at once; filenames follow the custom template in Advanced settings
-- **Auto export** (Advanced settings): downloads immediately after processing and skips the result preview — handy for multi-language runs
-- **ZIP packaging** (multi-language, non-i18n merge): collects all translations of the same file into one archive so the browser does not block repeated downloads. If packaging fails during auto export the page shows ZIP export failed. Translations were kept. with a **Retry ZIP export** button; retry rebuilds the archive from the current reviewed translations, never reverting to old ones, and does not re-run the translation. Manual Export all packages with the same toggle, but a failure there has no retry button — click Export all again
-- **i18n merged output**: a single file whose name carries the `.i18n` segment (e.g. `data.i18n.json`), so it never collides with the source
+Translation batches save files separately by default. Turn on **Download as ZIP** to package multiple outputs. A single output saves directly. Large batches can span multiple ZIP files, and oversized outputs save separately. The export folder only controls where files are saved.
+
+If a batch ZIP fails to save, use **Retry export** to save the pending output without translating again. Use **Resume translation** for unfinished translation work; use **Retry export** when the translations are ready and only saving failed.
+
+Single-source runs keep the preview even with **Auto export** enabled. i18n merge produces one JSON file; an invalid draft stays available for correction.
 
 ## Local translation history and timings
 
@@ -315,11 +314,11 @@ JSON stores data as key-value pairs, and the key uniquely identifies each item �
 
 ### Which translation engines and file sizes does this JSON translator support?
 
-Browser-side JSON i18n translator: source never leaves your machine, and the API key is saved in this browser and sent with requests to the selected service. Built-in services include Google free tier (zero config), DeepSeek, Claude, GPT, Gemini, DeepL, Azure, and Qwen-MT, plus any OpenAI-compatible endpoint (Ollama / LM Studio / vLLM self-hosted). Five modes: All strings, Selected fields, Specific paths (JSONPath), i18n merge, and By entry, with a live workbench inspector and three result views. IndexedDB cache gives incremental builds — only changed keys re-call the API.
+JSON Translate runs in your browser, supports single-file and multi-file batches and offers 130+ target languages; availability varies by service and model. Choose from GTX, Edge, DeepL(X), Google, Azure, Qwen-MT, LLMs and compatible local endpoints. Parsing and export stay local; translation requests and required credentials go to the selected provider or relay. File handling is subject to browser resources and service limits. Matching cached results are reused when caching is enabled.
 
 ### Should I use machine translation or AI/LLM for translating JSON? How do I choose?
 
-Pick by JSON value length: short UI strings (button labels, menu items, error messages) — machine translation works (**Google free tier** costs nothing, 5000 chars/call limit); longer text (product descriptions, tutorials) — use AI/LLM (**DeepSeek** value pick; **Claude** for terminology consistency; add a glossary in the System prompt to lock brand names, SKUs, and API terms). Full engine comparison in the [API guide](/en/guide/translation/api.md); configs are shared across all three translation tools.
+For short UI strings, machine translation is often suitable. Try GTX or Edge for keyless translation, subject to availability and rate limits. For longer text or terminology-sensitive content, consider an LLM with context and glossary. Compare sample output, supported languages, cost and latency. See the [API guide](/en/guide/translation/api.md).
 
 ### Does it support next-intl, i18next, vue-i18n, and react-intl JSON formats?
 
@@ -327,7 +326,7 @@ Yes to all. next-intl and vue-i18n nested object structures, i18next flat-key na
 
 ### How do I translate JSON into multiple languages at once?
 
-Enable Multi-Language Mode to select multiple target languages. Outside i18n merge, a language tab strip appears above the result card so you can switch between each language translation; Export saves the current language and Export all saves every language at once. i18n merge combines all target languages into one JSON whose filename carries an `.i18n` segment (e.g. `data.i18n.json`) so it never collides with the source. Auto export downloads immediately, and multi-language runs can be packaged as a ZIP; if ZIP packaging fails the translations are kept and Retry ZIP export rebuilds the archive from the current reviewed translations.
+Enable Multi-Language Mode to select multiple target languages. Outside i18n merge, a language tab strip appears above the result card so you can switch between each language translation; Export saves the current language and Export all saves every language at once. i18n merge combines all target languages into one JSON whose filename carries an `.i18n` segment (e.g. `data.i18n.json`) so it never collides with the source. Auto export downloads immediately, and multi-language runs can be packaged as a ZIP; if ZIP packaging fails the translations are kept and a failed batch export can be retried.
 
 ### How do I use JSONPath to translate only specific nodes? For example, only product name fields.
 
@@ -343,13 +342,13 @@ For Markdown documents (.md, .mdx), use [Markdown Translator](/en/guide/translat
 
 ### Are JSON contents uploaded to your server? Is privacy safe for large files?
 
-Fully client-side: file reading, parsing, and translation requests all happen in your browser — original content never touches our servers. LLM engine requests normally go directly from your browser to your configured API endpoint (OpenAI, DeepSeek, etc.); DeepL / Nvidia NIM go through the built-in proxy by default, and YandexGPT, OpenCode, TokenHub and friends enable **API relay** by default — those channels only forward requests and never record content. API keys and settings live only in local browser storage (localStorage) and travel with requests to the selected service or relay. Translation cache and local translation history both use browser IndexedDB and persist across sessions.
+File reading, parsing, output generation, settings, cache and history run locally in the browser. Translation requires sending the selected text and any required API credentials to the configured service, directly or via an enabled relay. Some providers use the built-in proxy or API relay by default, so the relay also receives request contents. Review the provider and relay privacy policies for sensitive text. API keys and settings are stored in browser localStorage; the translation cache and history use IndexedDB. They remain available after closing the page, subject to browser storage settings.
 
 :::tip Two kinds of settings export
 **Export shareable settings** strips API keys, API URLs and other credentials, so it is safe to share; **Back up with credentials** carries keys in plain text and is meant for private backups only.
 :::
 
-The IndexedDB cache also supports incremental updates across builds — only changed keys trigger new API calls, saving cost. Source code is open on GitHub at [rockbenben/json-translate](https://github.com/rockbenben/json-translate) for self-hosting or auditing.
+The IndexedDB cache reuses results when the source text, languages and service-specific parameters match and caching is enabled. Source code is open on GitHub at [rockbenben/json-translate](https://github.com/rockbenben/json-translate) for self-hosting or auditing.
 
 ## Configuration
 

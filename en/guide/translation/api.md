@@ -47,10 +47,10 @@ For more reliable service, apply for a commercial API key — see the [API appli
 ## Large Language Models (LLMs)
 
 
-26 LLM endpoints are supported, in two groups:
+27 LLM endpoints are supported, in two groups:
 
-- **Direct vendors (16)**: DeepSeek, OpenAI, Claude, Gemini, Qwen, Kimi (Moonshot), Doubao (Volcengine), Xiaomi MiMo, Zhipu GLM, MiniMax, StepFun (阶跃星辰), Baidu ERNIE (Qianfan), Mistral, xAI (Grok), Cohere, YandexGPT (AI Studio)
-- **Aggregators & self-hosted (10)**: OpenRouter, OpenCode Console, OpenCode Go, TokenHub (Tencent), Groq, Cerebras, SiliconFlow, Nvidia NIM, Azure OpenAI, plus **Custom (OpenAI-compatible)**
+- **Direct vendors (16)**: DeepSeek, OpenAI, Claude, Gemini, Qwen AI Platform, Kimi (Moonshot), Doubao (Volcengine), Xiaomi MiMo, Zhipu GLM, MiniMax, StepFun (阶跃星辰), Baidu ERNIE (Qianfan), Mistral, xAI (Grok), Cohere, YandexGPT (AI Studio)
+- **Aggregators & self-hosted (11)**: OpenRouter, Alibaba Bailian, TokenHub (Tencent), SiliconFlow, OpenCode Console, OpenCode Go, Groq, Cerebras, Nvidia NIM, Azure OpenAI, plus **Custom (OpenAI-compatible)**
 
 The **Custom (OpenAI-compatible)** entry at the end is the catch-all: any OpenAI-protocol third-party aggregator, relay, or local runtime can be configured there, with quick-pick URLs listed right above the field (see [Custom Third-Party APIs](#custom-third-party-apis) and [Local Model Setup](#local-model-setup)).
 
@@ -63,43 +63,40 @@ LLMs work best for:
 Key parameters:
 
 - **Model**: pick from the dropdown or type your own. Each dropdown row shows the friendly name above the real SKU, and the provider's default model carries a `default` tag; a SKU too new to be listed can simply be typed in. For Azure OpenAI, enter the deployment name — the tool speaks the **v1 GA** API: put your resource root in the URL field and the tool appends the fixed `/openai/v1` suffix, so there is no `apiVersion` field to fill anymore.
-- **Temperature**: defaults to 0.7. Try 0.2 for technical content, 0.9 for marketing or creative paraphrasing.
-  - **Five providers have no temperature control**: OpenAI (its reasoning models such as the GPT-5.x / 6.x line return 400 on any non-default value), Claude (adaptive/extended thinking on the listed SKUs rejects temperature), Gemini (officially recommends keeping the default 1.0 — lowering it can trigger looping output), Kimi (Moonshot) (reasoning models lock it server-side), and Azure OpenAI. For these the parameter is never sent and the input is hidden, so the server default applies — steer the tone with the system prompt or thinking effort instead.
-- **Thinking mode**: lets the AI think before translating — higher quality, slower and pricier. Supported models get an extra dropdown below **Model**, and the choice is **stored per model**, so switching models preserves each one's setting. Four shapes:
-  - **Two levels (Off / On)**: DeepSeek (ON always uses the top tier — the API's middle tiers add nothing for translation), Doubao, Zhipu GLM, Xiaomi MiMo, MiniMax M3, Baidu ERNIE 5.0 Thinking, Mistral (Medium 3.5 / Small), Cohere Command A Reasoning, SiliconFlow — these APIs accept on/off but not an effort value
-  - **Four levels (Off / Low / Medium / High)**: every other thinking-capable provider, including Claude, OpenAI, Qwen, Kimi (Moonshot), xAI Grok, GPT-OSS on Groq and Cerebras, Azure OpenAI, and the thinking-tagged models on OpenRouter. Whether thinking can actually be switched off is decided per SKU from the official declaration — if it can, the bottom level is Off; if not, see the next bullet
-  - **The lowest level reads Min, not Off**: when the vendor ships no "off" value at all, the bottom entry is labelled **Min** — the model still reasons and still bills, so calling it Off would be a lie. Which models belong to this group changes with the vendor's catalog; trust the labels in the **Model** dropdown
-  - **Three-state (Off / On / Auto)**: when you type an **unlisted custom model** on a thinking-capable provider. Auto omits the thinking param to follow the model's built-in default — a fallback for strict providers that error on a non-thinking SKU; defaults to Off
-  - **No thinking control at all**: StepFun, YandexGPT, OpenCode Console / Go, TokenHub, Nvidia NIM, Custom (OpenAI-compatible). Aggregators front many upstreams whose "can thinking be disabled?" answer differs per model, so a blanket disable would hit models that don't accept one — they all follow the upstream model's server-side default instead
+- **Temperature**: shown only where the selected service and model support it. Try lower values for technical text and higher values for creative text. Models with fixed temperature omit this parameter.
+- **Thinking effort**: shown only for verified model IDs and official endpoints. Choices are saved per model, with buttons for short sets and a dropdown for longer sets. **Auto** omits dedicated thinking parameters and leaves the server default; **Off** appears only when disabling thinking is supported. **Min/Low** still reasons and may incur thinking charges. Trust the current control for other levels. Unverified manual model IDs and custom endpoints do not get guessed thinking parameters.
 
 ### Provider-Specific Notes
 
-- **TokenHub (Tencent)**: Tencent Hunyuan has moved to TokenHub, which resells DeepSeek / GLM / Kimi / MiniMax / MiMo alongside its own hy3 / hy4. ⚠ **An API key alone is not enough** — each model must first be enabled on the console's "Online Inference" page (free trial or pay-as-you-go), otherwise every call returns 400 `401006` ("service ID does not exist"). The official endpoint only sends CORS headers on successful responses and answers every preflight with 405, so direct browser calls always fail and **API relay is ON by default**.
+- **TokenHub (Tencent)**: Tencent Hunyuan has moved to TokenHub, which resells DeepSeek / GLM / Kimi / MiniMax / MiMo alongside Hunyuan models. ⚠ **An API key alone is not enough** — each model must first be enabled on the console's "Online Inference" page (free trial or pay-as-you-go), otherwise every call returns 400 `401006` ("service ID does not exist"). The official endpoint only sends CORS headers on successful responses and answers every preflight with 405, so direct browser calls always fail and **API relay is ON by default**.
 - **OpenCode Console** (formerly OpenCode Zen): an aggregator whose `(free)`-suffixed SKUs cost nothing to use — an account with billing details on file is required, but there is no prepayment. The upstream sends no CORS headers and answers preflights with a 404 page, so **API relay is ON by default** here too.
-- **OpenCode Go**: same host, same account, same API key as OpenCode Console — only three things differ: the request path (`/zen/go/v1` vs `/zen/v1`), the SKUs on offer, and the billing model. Go is a **monthly subscription allowance** with per-model monthly caps, while Console is a prepaid balance — so never describe Go as "top up and go". One workspace can have exactly one Go subscriber. The upstream sends no CORS headers either, so **API relay is ON by default**.
-- **Cerebras**: included for **speed**, not for its catalogue (gpt-oss-120b is also available on Groq). Cerebras is built for speed, which is very noticeable for the short, frequent requests line-by-line translation produces; it also has a free tier (see the vendor site).
+- **OpenCode Go**: uses separate subscription model availability and billing from Console. The current Chat API bases are `/inference/go/openai/v1` and `/inference/openai/v1` respectively; older Zen URLs remain compatible. Check [Go plans and limits](https://opencode.ai/docs/console/go/) for current workspace entitlements. The API relay is enabled by default.
+- **Cerebras**: a high-throughput inference service that can be useful for frequent short translation requests. Check [official pricing](https://www.cerebras.ai/pricing) and eligibility for current credits before using it; do not assume a free tier.
 - **YandexGPT (AI Studio)**: needs a **Folder ID** in addition to the API key (grab it from the folders page in the Yandex AI Studio console). For the model field, enter a SKU name (e.g. `yandexgpt-5.1`; Alice AI, Qwen3 and DeepSeek SKUs are also offered) or paste a full `gpt://<folder_id>/<model>/latest` URI. Yandex's API sends no CORS headers, so **API relay is ON by default** (the switch stays user-controllable, and you can point the URL at your own relay instead).
 - **Removed from the service list**: GitHub Models (retired by GitHub), Perplexity Sonar (chat/completions shut down), the old Tencent Hunyuan endpoint (migrated to TokenHub), and Atlas Cloud. **LiteLLM** is no longer a separate entry — it is now a URL quick-pick under Custom (OpenAI-compatible); see [Self-hosted gateways and third-party inference platforms](#self-hosted-gateways-and-third-party-inference-platforms).
 
 ### Regional Endpoint Switcher
 
-Many providers run separate endpoints for Mainland China, International, and US regions. The official endpoints appear as quick-pick chips above the URL field — click to switch:
+Choose providers by model catalog and product role: Alibaba Bailian aggregates multiple model vendors, while Qwen AI Platform concentrates on Qwen models. They have separate entries. Regional or billing endpoints sharing the same model catalog stay under one provider. The docs and API key links follow the selected endpoint where needed; switching endpoints does not automatically change your credentials.
 
-| Provider           | Available regions                                       |
-| :----------------- | :------------------------------------------------------ |
-| Qwen               | Mainland CN / International / US / Hong Kong            |
-| Qwen-MT            | Mainland CN / International / US                        |
-| Kimi (Moonshot)    | Mainland CN / International                             |
-| Zhipu GLM          | Mainland CN / International (Z.ai)                      |
-| MiniMax            | Mainland CN / International (including the legacy host) |
-| TokenHub (Tencent) | Mainland CN / International                             |
-| Xiaomi MiMo        | Pay-as-you-go / Token Plan (CN / Singapore / Europe)    |
+| Provider           | Endpoints and official documentation                                                                                                                                                                        |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Alibaba Bailian    | [Multi-vendor Chat API](https://help.aliyun.com/model-studio/qwen-api-via-openai-chat-completions): Mainland CN / International / US / Hong Kong, plus verified workspace regions                           |
+| Qwen AI Platform   | [Qwen Chat API](https://platform.qianwenai.com/docs/api-reference/chat/openai-chat): Beijing, Singapore, Hong Kong, US, Germany and Japan; [its own API keys](https://platform.qianwenai.com/home/api-keys) |
+| Qwen-MT            | [Bailian machine translation](https://help.aliyun.com/model-studio/machine-translation), separate translation protocol                                                                                      |
+| Zhipu GLM          | [BigModel China](https://docs.bigmodel.cn/cn/guide/start/model-overview) / [Z.ai International](https://docs.z.ai/guides/overview/quick-start)                                                              |
+| Kimi (Moonshot)    | [Mainland CN](https://platform.kimi.com/docs/get-api-key) / [International](https://platform.kimi.ai/docs/get-your-api-key)                                                                                 |
+| MiniMax            | [Mainland CN](https://platform.minimax.cn/docs/api-reference/api-overview) / [International](https://platform.minimax.io/docs/api-reference/api-overview)                                                   |
+| TokenHub (Tencent) | Mainland CN / International                                                                                                                                                                                 |
+| Xiaomi MiMo        | [Pay-as-you-go API](https://mimo.mi.com/docs/api/chat/openai-api) / Token Plan (CN, Singapore, Europe)                                                                                                      |
+
+The old Bailian service ID has changed to `bailian`, while Qwen AI Platform uses `qwenPlatform`. Older Bailian settings are not migrated automatically: reselect the service and check the endpoint and key. Existing Kimi, Zhipu, MiniMax and MiMo IDs remain unchanged. MiMo Token Plan, Bailian Token Plan and Volcengine Coding Plan are restricted subscription products, not intended for general batch translation. Review the [MiMo subscription restrictions](https://mimo.mi.com/docs/tokenplan/subscription), [Bailian usage policy](https://help.aliyun.com/en/model-studio/token-plan-permissions-and-usage), and [Volcengine plan rules](https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh); choose metered API access for general translation.
 
 ### URL Auto-Completion
 
-Claude and every OpenAI-protocol provider (including Custom, TranslateGemma, MiLMMT, Qwen / Qwen-MT, Nvidia, and YandexGPT) complete the URL to its full path the moment focus leaves the field; for the rest, a custom URL is normalized automatically before each request is sent. Paste `http://host:port` or `http://host:port/v1` and the tool fills in the rest — the classic "missing `/v1/chat/completions` → connection failure" mistake can't happen.
+Claude and every OpenAI-protocol provider (including Custom, TranslateGemma, MiLMMT, Alibaba Bailian / Qwen AI Platform / Qwen-MT, Nvidia, and YandexGPT) complete the URL to its full path the moment focus leaves the field; for the rest, a custom URL is normalized automatically before each request is sent. Paste `http://host:port` or `http://host:port/v1` and the tool fills in the rest — the classic "missing `/v1/chat/completions` → connection failure" mistake can't happen.
 
-The **API docs** link next to the service name in the settings drawer follows **the endpoint currently selected**: switch to Qwen's international endpoint or MiMo's Token Plan and it points at that endpoint's own documentation. With a manually entered custom URL it's hidden, so you're never sent to docs that don't match what you're calling.
+The **API docs** link next to the service name in the settings drawer follows **the endpoint currently selected**: switch MiniMax between mainland and international endpoints and both the docs and API key link follow the selected region. With a manually entered custom URL it's hidden, so you're never sent to docs that don't match what you're calling.
 
 ## Free machine translation essentials
 
@@ -173,9 +170,9 @@ Some providers' official endpoints block direct browser calls (CORS). The tool o
 ### API relay (user-controlled)
 
 
-Every LLM provider except Gemini, Nvidia NIM, Azure OpenAI — 23 in total: DeepSeek, OpenAI, Claude, Qwen, Kimi (Moonshot), Doubao (Volcengine), Xiaomi MiMo, Zhipu GLM, MiniMax, StepFun (阶跃星辰), Baidu ERNIE (Qianfan), Mistral, xAI (Grok), Cohere, YandexGPT (AI Studio), OpenRouter, OpenCode Console, OpenCode Go, TokenHub (Tencent), Groq, Cerebras, SiliconFlow, Custom (OpenAI-compatible) — offers an **API relay** toggle in settings. When enabled, requests are forwarded through the built-in Cloudflare worker (request body and auth headers only):
+Every LLM provider except Gemini, Nvidia NIM, Azure OpenAI — 24 in total: DeepSeek, OpenAI, Claude, Qwen AI Platform, Kimi (Moonshot), Doubao (Volcengine), Xiaomi MiMo, Zhipu GLM, MiniMax, StepFun (阶跃星辰), Baidu ERNIE (Qianfan), Mistral, xAI (Grok), Cohere, YandexGPT (AI Studio), OpenRouter, Alibaba Bailian, TokenHub (Tencent), SiliconFlow, OpenCode Console, OpenCode Go, Groq, Cerebras, Custom (OpenAI-compatible) — offers an **API relay** toggle in settings. When enabled, requests are forwarded through the built-in Cloudflare worker (request body and auth headers only):
 
-YandexGPT (AI Studio), OpenCode Console, OpenCode Go, TokenHub (Tencent) **default to ON** because upstream sends no CORS headers or fails preflight. The rest start on direct and can be switched on when you hit a CORS wall.
+YandexGPT (AI Studio), TokenHub (Tencent), OpenCode Console, OpenCode Go **default to ON** because upstream sends no CORS headers or fails preflight. The rest start on direct and can be switched on when you hit a CORS wall.
 
 - **The exceptions named above have no such switch**: Azure OpenAI points at your own resource root, so there is no fixed upstream for a relay to target; Nvidia NIM goes through the built-in proxy described in the next section; and Gemini puts the model name in the URL path, which a pass-through relay can't forward
 - **Custom (OpenAI-compatible) has the switch, but does not relay arbitrary URLs**: the built-in public relay is not an open proxy — for `llm` it only forwards the two declared public quick-picks (**Together AI** and **Fireworks AI**). Custom third-party URLs you enter and local/private addresses (`127.0.0.1`, etc.) are never sent to the built-in relay and go direct instead
@@ -333,7 +330,7 @@ That's it — local models should work now. If you're still stuck, check for por
 The tool translates between 130+ languages, grouped by region. When configuring multiple languages at once, use the codes below (e.g. `en, zh, ja, ko`):
 
 
-### Common
+### undefined
 
 | Code      | Native             | English               | 中文       |
 | --------- | ------------------ | --------------------- | -------- |
@@ -354,7 +351,7 @@ The tool translates between 130+ languages, grouped by region. When configuring 
 | `it`      | Italiano           | Italian               | 意大利语     |
 | `yue`     | 粵語                 | Cantonese             | 粤语       |
 
-### Europe
+### undefined
 
 | Code    | Native               | English               | 中文        |
 | ------- | -------------------- | --------------------- | --------- |
@@ -401,7 +398,7 @@ The tool translates between 130+ languages, grouped by region. When configuring 
 | `la`    | Latina               | Latin                 | 拉丁语       |
 | `eo`    | Esperanto            | Esperanto             | 世界语       |
 
-### Middle East
+### undefined
 
 | Code  | Native | English            | 中文    |
 | ----- | ------ | ------------------ | ----- |
@@ -414,7 +411,7 @@ The tool translates between 130+ languages, grouped by region. When configuring 
 | `ckb` | کوردی  | Kurdish (Sorani)   | 中库尔德语 |
 | `kmr` | Kurdî  | Kurdish (Kurmanji) | 北库尔德语 |
 
-### Central Asia
+### undefined
 
 | Code | Native     | English     | 中文    |
 | ---- | ---------- | ----------- | ----- |
@@ -429,7 +426,7 @@ The tool translates between 130+ languages, grouped by region. When configuring 
 | `tt` | Татар теле | Tatar       | 鞑靼语   |
 | `ug` | ئۇيغۇرچە   | Uyghur      | 维吾尔语  |
 
-### South Asia
+### undefined
 
 | Code  | Native    | English      | 中文     |
 | ----- | --------- | ------------ | ------ |
@@ -451,7 +448,7 @@ The tool translates between 130+ languages, grouped by region. When configuring 
 | `dv`  | ދިވެހި    | Dhivehi      | 迪维希语   |
 | `or`  | ଓଡ଼ିଆ     | Odia (Oriya) | 奥里亚语   |
 
-### Southeast Asia
+### undefined
 
 | Code  | Native             | English            | 中文         |
 | ----- | ------------------ | ------------------ | ---------- |
@@ -468,7 +465,7 @@ The tool translates between 130+ languages, grouped by region. When configuring 
 | `pam` | Kapampangan        | Kapampangan        | 邦板牙语       |
 | `ceb` | Cebuano            | Cebuano            | 宿务语        |
 
-### Africa
+### undefined
 
 | Code | Native            | English         | 中文    |
 | ---- | ----------------- | --------------- | ----- |
@@ -496,7 +493,7 @@ The tool translates between 130+ languages, grouped by region. When configuring 
 | `tw` | Twi               | Twi             | 契维语   |
 | `yo` | Yorùbá            | Yoruba          | 约鲁巴语  |
 
-### Americas & Oceania
+### undefined
 
 | Code | Native         | English        | 中文      |
 | ---- | -------------- | -------------- | ------- |

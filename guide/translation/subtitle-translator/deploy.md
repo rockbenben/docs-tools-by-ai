@@ -53,7 +53,7 @@ node scripts/buildWithLang.js zh-hant
 4. 配置构建和部署参数：
    - **构建命令**：`npm run build`
    - **构建输出目录**：`out`
-   - **环境变量**：添加变量 `NODE_VERSION`，值设为 `22.14.0`
+   - **环境变量**：添加变量 `NODE_VERSION`，值设为 `24`
 5. 点击部署按钮，开始构建！
 
 🎉 完成后即可访问你的字幕翻译器页面！
